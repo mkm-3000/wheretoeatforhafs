@@ -203,6 +203,8 @@ def score(rec: dict, payer: str, people: int, day: str, start: str, duration_min
 
     total = (cap * w.capacity + bud * w.budget + hrs * w.hours + dist * w.distance + rep * w.reputation + stat * w.status)
     total = total / (w.capacity + w.budget + w.hours + w.distance + w.reputation + w.status) * 100
+    if rec.get("same_building_adult"):
+        cautions.append("같은 건물에 유흥주점이 있어요 (다른 업소)")
     if rec["alcohol"]["level"] == "common":
         cautions.append(rec["alcohol"]["label"])
         if mode.exclude_alcohol_heavy:

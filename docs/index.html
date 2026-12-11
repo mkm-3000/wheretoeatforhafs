@@ -132,6 +132,12 @@ select,input[type=number],input[type=time]{min-height:46px;border:1.5px solid va
 <table class="stack"><thead><tr><th>가게</th><th>분류</th><th>가이드에 적힌 말</th><th>상태</th></tr></thead><tbody id="gone"></tbody></table>
 </div></section>
 
+<section class="band gone" id="adultBand" hidden><div class="wrap">
+<h2>모현읍에서 영업 중인 유흥·단란주점</h2>
+<p style="max-width:70ch;margin-top:0" id="adultNote"></p>
+<table class="stack"><thead><tr><th>업소</th><th>업종</th><th>주소</th><th>같은 건물 식당</th></tr></thead><tbody id="adult"></tbody></table>
+</div></section>
+
 <style>
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 footer ul{padding-left:18px;margin:8px 0 0;max-width:80ch}
@@ -142,7 +148,7 @@ footer ul{padding-left:18px;margin:8px 0 0;max-width:80ch}
 <li>가게 목록: '모현어제훈민정식' 가이드에 있는 48곳과, 학교 주변 카카오맵 검색으로 새로 찾은 곳.</li>
 <li>영업시간, 메뉴 가격, 매장 정보, 후기 키워드와 최근 후기 날짜: 카카오맵 장소 페이지(<span id="asof"></span> 확인). 후기 본문은 옮기지 않았어요.</li>
 <li>'영업 중으로 보임'은 지도에 영업시간이 있고 최근 1년 안에 후기나 블로그 글이 있다는 뜻이에요. 폐업을 확정하려면 공식 인허가 자료가 필요해요.</li>
-<li>술집(호프·요리주점)은 기본으로 빼요. 유흥·단란주점 여부는 인허가 자료를 넣었을 때만 확인돼요.</li>
+<li id="licLine">술집(호프·요리주점)은 기본으로 빼요. 유흥·단란주점 여부는 인허가 자료를 넣었을 때만 확인돼요.</li>
 </ul>
 </div></footer>
 
@@ -264,6 +270,17 @@ const mapRO = new ResizeObserver(draw); mapRO.observe(svg);
 
 $("gone").innerHTML = D.restaurants.filter(r => !r.kakao_id).map(r =>
   `<tr><td data-l="가게">${esc(r.name)}</td><td data-l="분류">${esc(r.guide.section)}</td><td data-l="가이드">${esc(r.guide.note)}</td><td data-l="상태">${esc(r.status.label)}</td></tr>`).join("");
+
+if (D.adult_venues && D.license_checked) {
+  const same = b => D.restaurants.filter(r => (r.same_building_adult || []).some(v => b.includes(v.name))).map(r => r.name);
+  $("adultBand").hidden = false;
+  const kinds = D.license_kinds || [], missing = ["유흥주점", "단란주점"].filter(k => !kinds.includes(k));
+  $("adultNote").textContent = `공식 인허가 자료(행정안전부 식품 인허가 중 ${kinds.join("·")}, ${D.license_checked} 반영)에서`
+    + (missing.length ? ` 확인했어요. ${missing.join("·")} 자료는 아직 반영하지 않았어요. 아래는` : "")
+    + ` 모현읍 주소로 영업 중인 업소예요. 청소년이 들어갈 수 없는 곳이라 추천에 나오지 않아요. 같은 건물에 있는 식당은 다른 업소지만 카드에 주의로 표시해요.`;
+  $("adult").innerHTML = D.adult_venues.length ? D.adult_venues.map(v => `<tr><td data-l="업소">${esc(v.name)}</td><td data-l="업종">${esc(v.service)}${v.biz_type ? " · " + esc(v.biz_type) : ""}</td><td data-l="주소">${esc(v.address.split(" 경기도")[0])}</td><td data-l="같은 건물">${esc(same(v.name).join(", ") || "-")}</td></tr>`).join("") : `<tr><td colspan="4">모현읍 주소의 영업 중인 업소가 없어요.</td></tr>`;
+  $("licLine").textContent = `술집(호프·요리주점)은 기본으로 빼요. 유흥·단란주점은 공식 인허가 자료(${D.license_checked} 반영)로 확인해요.`;
+}
 
 $("payer").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { state.payer = b.dataset.k; $("budget").value = ""; run(); } });
 for (const id of ["people", "day", "start", "dur", "budget", "walk", "needSeat"]) $(id).addEventListener("input", run);

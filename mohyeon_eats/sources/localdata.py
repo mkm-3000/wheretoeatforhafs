@@ -28,9 +28,11 @@ COLUMN_CANDIDATES = {
     "closed_on": ["폐업일자", "CLSBIZ_YMD", "dcbYmd"],
     "pause_from": ["휴업시작일자", "TCBIZ_BGNG_YMD", "clgStdt"],
     "pause_to": ["휴업종료일자", "TCBIZ_END_YMD", "clgEnddt"],
-    "addr_jibun": ["소재지전체주소", "지번주소", "LOTNO_ADDR", "siteWhlAddr"],
+    "addr_jibun": ["소재지전체주소", "지번주소", "소재지주소", "LOTNO_ADDR", "siteWhlAddr"],
     "addr_road": ["도로명전체주소", "도로명주소", "ROAD_NM_ADDR", "rdnWhlAddr"],
     "biz_type": ["업태구분명", "위생업태명", "BZSTAT_SE_NM", "uptaeNm"],
+    "opened_on": ["인허가일자", "LCPMT_YMD", "apvPermYmd"],
+    "updated_at": ["데이터갱신시점", "DAT_UPDT_PNT", "updateDt"],
 }
 
 # 영업상태코드 (인허가 자료 공통 코드). 이름 열이 없을 때만 씁니다.
@@ -110,6 +112,8 @@ def load(paths: list[Path], area_keyword: str = "모현읍") -> list[dict]:
                 "pause_to": get("pause_to"),
                 "address": addr,
                 "biz_type": get("biz_type"),
+                "opened_on": get("opened_on"),
+                "updated_at": get("updated_at"),
             })
     return rows
 
@@ -160,3 +164,21 @@ def verdict(matches: list[dict]) -> dict | None:
         latest = max(closed, key=lambda m: m["closed_on"])
         return {"state": "closed", "label": f"인허가상 폐업 ({latest['closed_on'] or '날짜 미상'})", "rows": closed}
     return {"state": "unknown", "label": "인허가 상태 불명", "rows": matches}
+
+
+def building_key(address: str | None) -> str | None:
+    """'경기도 용인시 처인구 모현읍 외대로 20, 지층' → '외대로20'. 같은 건물인지 비교할 때 씁니다."""
+    if not address:
+        return None
+    m = re.search(r"([가-힣0-9]+(?:로|길))\s*([0-9]+(?:-[0-9]+)?)", address)
+    return f"{m[1]}{m[2]}" if m else None
+
+
+def adult_venues(rows: list[dict]) -> list[dict]:
+    """영업 중이거나 휴업 중인 유흥·단란주점 목록."""
+    out = []
+    for r in rows:
+        if any(a in r["service"] for a in ADULT_SERVICES) and "폐업" not in r["state"]:
+            out.append({"name": r["name"], "service": r["service"], "state": r["state"], "biz_type": r["biz_type"],
+                        "address": r["address"], "building": building_key(r["address"]), "opened_on": r["opened_on"]})
+    return out

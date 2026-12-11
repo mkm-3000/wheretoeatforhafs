@@ -45,6 +45,19 @@ def run(records: list[dict], localdata_paths: list[Path] | None = None, as_of: d
     if localdata_paths:
         from .sources import localdata
         rows = localdata.load(localdata_paths)
+        venues = localdata.adult_venues(rows)
+        report["adult_venues"] = venues
+        report["license_files"] = [Path(p).name for p in localdata_paths]
+        by_building: dict[str, list[dict]] = {}
+        for v in venues:
+            if v["building"]:
+                by_building.setdefault(v["building"], []).append(v)
+        report["same_building"] = {}
+        for r in records:
+            b = localdata.building_key(r.get("address"))
+            if b and b in by_building:
+                report["same_building"][r.get("kakao_id") or r["name"]] = [
+                    {"name": v["name"], "service": v["service"], "address": v["address"]} for v in by_building[b]]
         for r in records:
             v = localdata.verdict(localdata.match(r["name"], r.get("address"), rows))
             if v:
@@ -70,6 +83,12 @@ def apply_report(records: list[dict], report: dict) -> None:
         if key in delisted:
             r["status"] = {"code": "check", "label": "지도에서 내려감 · 확인 필요",
                            "evidence": r["status"]["evidence"] + ["다시 확인했을 때 카카오맵에서 찾을 수 없었어요."]}
+        sb = (report.get("same_building") or {}).get(key)
+        if sb:
+            names = ", ".join(f"{v['name']}({v['service']})" for v in sb)
+            r["same_building_adult"] = sb
+            r["alcohol"]["evidence"] = r["alcohol"]["evidence"] + [
+                f"공식 인허가 자료상 같은 건물에 영업 중인 {names}가 있어요. 이 가게와는 다른 업소예요."]
         ld = (report.get("localdata") or {}).get(key)
         if not ld:
             continue

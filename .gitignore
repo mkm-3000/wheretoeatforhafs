@@ -3,5 +3,4 @@ __pycache__/
 .env
 data/localdata/*.csv
 data/localdata/*.json
-data/processed/refresh_report.json
 data/processed/standalone.html

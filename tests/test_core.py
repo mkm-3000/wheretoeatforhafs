@@ -197,6 +197,27 @@ class PortalFormatTest(unittest.TestCase):
         self.assertEqual(len(calls), 2)
 
 
+class SameBuildingTest(unittest.TestCase):
+    def test_building_key(self):
+        self.assertEqual(localdata.building_key("경기도 용인시 처인구 모현읍 외대로 20, 지층"), "외대로20")
+        self.assertEqual(localdata.building_key("경기 용인시 처인구 모현읍 백옥대로2384번길 21-31"), "백옥대로2384번길21-31")
+        self.assertIsNone(localdata.building_key(None))
+
+    def test_same_building_adds_caution_not_exclusion(self):
+        from mohyeon_eats import refresh
+        r = _rec(address="경기 용인시 처인구 모현읍 외대로 20 신보빌딩 1층", kakao_id="1")
+        report = {"generated": "2026-12-11", "same_building": {"1": [{"name": "채플린유흥주점", "service": "유흥주점", "address": "x"}]}}
+        refresh.apply_report([r], report)
+        s = assess.score(r, "students", 6, "금", "18:00")
+        self.assertTrue(s["eligible"])
+        self.assertIn("같은 건물에 유흥주점이 있어요 (다른 업소)", s["cautions"])
+
+    def test_closed_adult_venues_are_not_listed(self):
+        rows = [{"name": "옛클럽", "service": "유흥주점", "state": "폐업", "biz_type": "", "address": "모현읍 외대로 1", "opened_on": ""},
+                {"name": "새클럽", "service": "유흥주점", "state": "영업/정상", "biz_type": "", "address": "모현읍 외대로 2", "opened_on": ""}]
+        self.assertEqual([v["name"] for v in localdata.adult_venues(rows)], ["새클럽"])
+
+
 class BuildTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

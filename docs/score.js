@@ -77,6 +77,7 @@
     if (st !== "active") cautions.push(rec.status.label);
     var total = cap * w.capacity + bud * w.budget + hrs * w.hours + dist * w.distance + rep * w.reputation + stat * w.status;
     total = total / (w.capacity + w.budget + w.hours + w.distance + w.reputation + w.status) * 100;
+    if (rec.same_building_adult && rec.same_building_adult.length) cautions.push("같은 건물에 유흥주점이 있어요 (다른 업소)");
     if (rec.alcohol.level === "common") { cautions.push(rec.alcohol.label); if (mode.exclude_alcohol_heavy) total *= 0.85; }
     return { score: Math.round(total * 10) / 10, eligible: true, reasons: reasons, cautions: cautions };
   }

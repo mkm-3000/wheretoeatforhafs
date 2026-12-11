@@ -187,8 +187,12 @@ def write_sqlite(records: list[dict], path: Path) -> None:
     con.close()
 
 
-def page_payload(records: list[dict]) -> dict:
+def page_payload(records: list[dict], report: dict | None = None) -> dict:
+    report = report or {}
     return {
+        "adult_venues": report.get("adult_venues") or [],
+        "license_checked": report.get("generated") if report.get("license_files") else None,
+        "license_kinds": sorted({k for f in report.get("license_files") or [] for k in ("유흥주점", "단란주점", "일반음식점", "휴게음식점") if k in f}),
         "generated": config.DATA_AS_OF.isoformat(),
         "school": {"name": config.SCHOOL_NAME, "lat": config.SCHOOL_LAT, "lon": config.SCHOOL_LON},
         "payers": {k: {"label": m.label, "budget": m.budget_per_person, "exclude_alcohol_heavy": m.exclude_alcohol_heavy, "note": m.note}
@@ -198,8 +202,8 @@ def page_payload(records: list[dict]) -> dict:
     }
 
 
-def write_page_data(records: list[dict], docs: Path) -> None:
-    payload = json.dumps(page_payload(records), ensure_ascii=False, separators=(",", ":"))
+def write_page_data(records: list[dict], docs: Path, report: dict | None = None) -> None:
+    payload = json.dumps(page_payload(records, report), ensure_ascii=False, separators=(",", ":"))
     (docs / "data.js").write_text("window.MOHYEON_DATA=" + payload + ";\n", encoding="utf-8")
     template = (docs / "index.html").read_text(encoding="utf-8")
     scorer = (docs / "score.js").read_text(encoding="utf-8")
@@ -215,14 +219,16 @@ def main() -> list[dict]:
     guide = load_guide(ROOT / "data" / "seed_guide.csv")
     records = assemble(details, geos, guide)
     refresh_path = OUT / "refresh_report.json"
+    report = None
     if refresh_path.exists():
         from .refresh import apply_report
-        apply_report(records, json.loads(refresh_path.read_text(encoding="utf-8")))
+        report = json.loads(refresh_path.read_text(encoding="utf-8"))
+        apply_report(records, report)
     (OUT / "restaurants.json").write_text(json.dumps(records, ensure_ascii=False, indent=1), encoding="utf-8")
     write_csv(records, OUT / "restaurants.csv")
     write_sqlite(records, OUT / "mohyeon_eats.sqlite")
     if (DOCS / "index.html").exists():
-        write_page_data(records, DOCS)
+        write_page_data(records, DOCS, report)
     return records
 
 
