@@ -201,7 +201,8 @@ def adult_venues(rows: list[dict]) -> list[dict]:
         if any(a in r["service"] for a in ADULT_SERVICES) and "폐업" not in r["state"]:
             out.append({"name": r["name"], "service": r["service"], "state": r["state"], "biz_type": r["biz_type"],
                         "address": r["address"], "building": building_key(r["address"]), "opened_on": r["opened_on"]})
-    return out
+    # 자료 형식(CSV·API)에 따라 순서가 달라져 불필요한 변경 커밋이 생기지 않도록 정렬합니다
+    return sorted(out, key=lambda v: (v["name"], v["address"]))
 
 
 def fit_affine(pairs: list[tuple[float, float, float, float]]):
