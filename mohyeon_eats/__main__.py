@@ -38,6 +38,10 @@ def main(argv=None) -> None:
     rf.add_argument("--localdata", nargs="*", default=[], help="인허가 자료 경로들 (CSV 또는 JSON)")
     rf.add_argument("--localdata-dir", help="이 폴더의 CSV·JSON을 모두 인허가 자료로 씁니다")
 
+    ig = sub.add_parser("ingest-issue", help="승인된 후기·상태 제보 이슈를 데이터에 더합니다 (GitHub Actions용)")
+    ig.add_argument("event", help="GitHub 이벤트 JSON 경로 ($GITHUB_EVENT_PATH)")
+    ig.add_argument("--out", help="결과 문장을 저장할 파일")
+
     df = sub.add_parser("diff", help="두 시점의 restaurants.json을 비교해 바뀐 점을 요약합니다")
     df.add_argument("before")
     df.add_argument("after")
@@ -81,6 +85,14 @@ def main(argv=None) -> None:
         items = data_go_kr.fetch(endpoint, key, a.area)
         path = data_go_kr.save(items, a.kind, build.ROOT / "data" / "localdata")
         print(f"{a.area} 업소 {len(items)}건을 저장했어요 → {path}")
+    elif a.cmd == "ingest-issue":
+        from datetime import date
+        from . import community
+        msg = community.ingest_event(a.event, date.today().isoformat())
+        build.main()
+        if a.out:
+            Path(a.out).write_text(msg, encoding="utf-8")
+        print(msg)
     elif a.cmd == "diff":
         from . import diff
         text, changed = diff.summarize(a.before, a.after, build.OUT / "refresh_report.json")

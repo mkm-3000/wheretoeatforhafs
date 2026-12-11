@@ -352,3 +352,94 @@ class MonthlyCheckTest(unittest.TestCase):
             self.assertEqual(n, 1)
             self.assertIn("영업 중으로 보임 → 인허가상 폐업", text)
             self.assertEqual(diff.summarize(pa, pa)[1], 0)
+
+
+class CommunityTest(unittest.TestCase):
+    BODY = """### 가게
+
+리오브리또
+
+### 별점
+
+★★★★ (4)
+
+### 함께 간 인원
+
+6
+
+### 1인 실제 비용
+
+9,000원
+
+### 여럿이 앉기
+
+어려웠다
+
+### 저녁 분위기
+
+조용했다
+
+### 방문 시기
+
+2026-11
+
+### 한 줄 후기
+
+맛있어요! 사장님 번호 010-1234-5678 로 예약했어요 https://example.com
+"""
+
+    def _records(self):
+        return [assess.enrich({"kakao_id": "1245898045", "name": "리오브리또", "match": "guide", "category": "멕시칸",
+                               "hours": "월화수목금일 09:00-19:30; 토 휴무", "menu": "브리또=4000", "rating": 4.8,
+                               "rating_count": 31, "last_review": "2026-10-07"}, AS_OF)]
+
+    def test_parse_and_private_info_removed(self):
+        from mohyeon_eats import community
+        f = community.parse_body(self.BODY)
+        row = community.review_row({"number": 7, "labels": ["후기", "익명"]}, f, self._records()[0], "2026-12-11")
+        self.assertEqual((row["rating"], row["people"], row["cost"], row["seating"], row["vibe"], row["visited"]),
+                         (4, 6, 9000, "bad", "quiet", "2026-11"))
+        self.assertNotIn("010-1234-5678", row["text"])
+        self.assertNotIn("example.com", row["text"])
+        self.assertEqual(row["channel"], "익명")
+
+    def test_summary_feeds_judgment(self):
+        from mohyeon_eats import community
+        reviews = [{"issue": str(i), "kakao_id": "1", "rating": "5", "people": "6", "cost": str(c), "seating": "good",
+                    "vibe": "drinking", "visited": "2026-11", "text": "", "channel": "GitHub"} for i, c in ((1, 11000), (2, 13000))]
+        com = community.summarize(reviews)["1"]
+        self.assertEqual((com["count"], com["cost_median"], com["group_ok"], com["drinking"]), (2, 12000, 2, 2))
+        r = _rec(kakao_id="1", community=com)
+        self.assertEqual(r["capacity"]["level"], "confirmed")
+        self.assertEqual(r["estimate"]["per_person"], 12000)
+        self.assertIn("후기", r["estimate"]["method"])
+        self.assertEqual(r["alcohol"]["level"], "common")
+        self.assertGreater(r["rating_count_combined"], r["rating_count"])
+
+    def test_resolve_place(self):
+        from mohyeon_eats import community
+        recs = self._records()
+        self.assertEqual(community.resolve_place("리오브리또", None, recs)["kakao_id"], "1245898045")
+        self.assertEqual(community.resolve_place(None, "1245898045", recs)["name"], "리오브리또")
+        self.assertIsNone(community.resolve_place("없는가게", None, recs))
+
+
+class WorkerTest(unittest.TestCase):
+    """익명 후기 중계 서버(worker/)의 테스트와, 서버가 만든 이슈 본문을 파이썬이 읽는지 확인합니다."""
+
+    def test_worker_and_round_trip(self):
+        import shutil
+        import subprocess
+        if not shutil.which("node"):
+            self.skipTest("node 없음")
+        root = build.ROOT
+        subprocess.run(["node", "--test", str(root / "worker" / "review-worker.test.mjs")], check=True, capture_output=True)
+        script = ("import('" + (root / "worker" / "review-worker.js").as_uri() + "').then(m=>{const v=m.validate({kakao_id:'1245898045',"
+                  "name:'리오브리또',rating:4,people:7,cost:'12000',seating:'편했다',vibe:'술손님 많았다',visited:'2026-10',"
+                  "text:'여럿이 가기 좋아요',hp:'',elapsed:9000});process.stdout.write(m.issueBody(v.clean))})")
+        body = subprocess.run(["node", "--input-type=module", "-e", script], check=True, capture_output=True, text=True).stdout
+        from mohyeon_eats import community
+        f = community.parse_body(body)
+        row = community.review_row({"number": 1, "labels": ["후기", "익명"]}, f, None, "2026-12-11")
+        self.assertEqual(f["kakao_id"], "1245898045")
+        self.assertEqual((row["rating"], row["people"], row["cost"], row["seating"], row["vibe"]), (4, 7, 12000, "good", "drinking"))

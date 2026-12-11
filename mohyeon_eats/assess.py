@@ -84,6 +84,13 @@ def capacity(rec: dict, people: int = 6) -> dict:
         if m.get("group", 0) >= 2 or m.get("spacious", 0) >= 1:
             ev.append(f"보이는 후기에 단체·모임 언급 {m.get('group', 0)}회, 넓다는 언급 {m.get('spacious', 0)}회가 있어요.")
             level = "likely"
+    com = rec.get("community") or {}
+    if com.get("group_ok"):
+        ev.append(f"승인된 후기 {com['group_ok']}건: 5명 이상이 가서 자리가 괜찮았대요.")
+        level = "confirmed"
+    if com.get("seating_bad") and com.get("seating_bad", 0) > com.get("group_ok", 0):
+        ev.append(f"승인된 후기 {com['seating_bad']}건: 여럿이 앉기 어려웠대요.")
+        level = "caution"
     if m.get("cramped", 0) > m.get("spacious", 0):
         ev.append("후기에 '좁다·협소·웨이팅' 같은 말이 더 많아요.")
         if level in ("unknown", "likely"):
@@ -119,6 +126,9 @@ def alcohol(rec: dict) -> dict:
         ev.append(f"보이는 후기에 술 관련 말이 {m['alcohol']}회 나와요.")
     if any(k in cat for k in config.ALCOHOL_COMMON_CATEGORIES):
         ev.append("저녁에 술 손님이 흔한 업종이에요.")
+    drinking = (rec.get("community") or {}).get("drinking", 0)
+    if drinking >= 2:
+        ev.append(f"승인된 후기 {drinking}건: 저녁에 술손님이 많았대요.")
     if ev:
         return {"level": "common", "label": "저녁엔 술 손님이 많을 수 있음", "evidence": ev}
     return {"level": "low", "label": "식사 위주", "evidence": ["술 위주라는 단서가 없어요."]}
@@ -137,7 +147,17 @@ def enrich(rec: dict, as_of: date, people: int = 6) -> dict:
     out["alcohol"] = alcohol(rec)
     items = menu.parse(rec.get("menu"))
     est = menu.estimate_per_person(rec.get("category") or "", items, people)
+    com = rec.get("community") or {}
+    if com.get("cost_n", 0) >= 2:
+        est = menu.Estimate(com["cost_median"], f"승인된 후기 {com['cost_n']}건의 실제 1인 비용 중앙값 (메뉴로 어림한 값: {est.per_person:,}원)" if est.per_person else f"승인된 후기 {com['cost_n']}건의 실제 1인 비용 중앙값")
     out["estimate"] = {"per_person": est.per_person, "method": est.method, "band": menu.price_band(est.per_person)}
+    r, n = rec.get("rating"), rec.get("rating_count") or 0
+    if com.get("rating_n"):
+        total = (r or 0) * (n if r is not None else 0) + com["rating_avg"] * com["rating_n"]
+        cnt = (n if r is not None else 0) + com["rating_n"]
+        out["rating_combined"], out["rating_count_combined"] = round(total / cnt, 2), cnt
+    else:
+        out["rating_combined"], out["rating_count_combined"] = r, n
     sched = hours.parse(rec.get("hours"))
     out["closed_days"] = "".join(sched.closed_days())
     out["weekday_close"] = hours.fmt(sched.weekday_close()) if sched.weekday_close() is not None else None
@@ -190,7 +210,7 @@ def score(rec: dict, payer: str, people: int, day: str, start: str, duration_min
     dist = 1.0 if walk <= 10 else 0.8 if walk <= 15 else 0.5 if walk <= 20 else 0.2
     reasons.append(f"학교에서 걸어서 약 {walk}분 (직선거리 {rec.get('distance_m', 0):,}m 기준 추정)")
 
-    r, n = rec.get("rating"), rec.get("rating_count") or 0
+    r, n = rec.get("rating_combined", rec.get("rating")), rec.get("rating_count_combined", rec.get("rating_count")) or 0
     if r is None:
         rep = 0.4
     else:

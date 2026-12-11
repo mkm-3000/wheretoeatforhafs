@@ -1,0 +1,30 @@
+name: 새 가게 알리기
+description: 목록에 없는 학교 근처 가게를 알려 주세요.
+title: "[새 가게] "
+labels: ["새 가게", "검토 대기"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: 가게 이름
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: 위치
+      description: 도로명주소나 '외대 정문 앞 ○○ 옆'처럼 적어 주세요. 카카오맵 링크도 좋아요.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 종류
+      options: ["한식", "고기", "분식", "중식", "일식·회", "양식", "치킨·피자·버거", "카페·후식", "기타"]
+  - type: dropdown
+    id: group
+    attributes:
+      label: 6명 정도 회식이 될까요?
+      options: ["될 것 같다", "어려울 것 같다", "모름"]
+  - type: textarea
+    id: note
+    attributes:
+      label: 메모

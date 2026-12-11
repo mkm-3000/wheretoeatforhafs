@@ -70,7 +70,8 @@
     var walk = rec.walk_min || 99;
     var dist = walk <= 10 ? 1 : walk <= 15 ? 0.8 : walk <= 20 ? 0.5 : 0.2;
     reasons.push("학교에서 걸어서 약 " + walk + "분 (직선거리 " + fmtWon(rec.distance_m || 0) + "m 기준 추정)");
-    var r = rec.rating, n = rec.rating_count || 0, rep;
+    var r = rec.rating_combined !== undefined ? rec.rating_combined : rec.rating;
+    var n = (rec.rating_count_combined !== undefined ? rec.rating_count_combined : rec.rating_count) || 0, rep;
     if (r == null) rep = 0.4;
     else { var sh = (r * n + 3.8 * 5) / (n + 5); rep = Math.min(1, Math.max(0, (sh - 3) / 2)); }
     var stat = { active: 1, likely: 0.6, check: 0.2 }[st];

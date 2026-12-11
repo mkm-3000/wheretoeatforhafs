@@ -86,8 +86,10 @@ def load_guide(path: Path) -> list[dict]:
         return list(csv.DictReader(f))
 
 
-def assemble(details: dict, geos: dict, guide: list[dict], as_of=config.DATA_AS_OF) -> list[dict]:
+def assemble(details: dict, geos: dict, guide: list[dict], as_of=config.DATA_AS_OF,
+             community: dict | None = None) -> list[dict]:
     by_id = {g["kakao_id"]: g for g in guide if g["kakao_id"]}
+    community = community or {}
     records = []
     for kid, d in details.items():
         rec = dict(d)
@@ -107,6 +109,8 @@ def assemble(details: dict, geos: dict, guide: list[dict], as_of=config.DATA_AS_
             })
             rec["distance_m"] = geo.from_school_m(lat, lon)
             rec["walk_min"] = geo.walk_minutes(rec["distance_m"])
+        if kid in community:
+            rec["community"] = community[kid]
         records.append(assess.enrich(rec, as_of))
     for g in guide:
         if g["kakao_id"]:
@@ -122,7 +126,7 @@ FLAT_COLUMNS = [
     "kakao_id", "name", "source", "category", "address", "tel", "lat", "lon", "distance_m", "walk_min",
     "status_code", "status_label", "capacity_level", "capacity_label", "alcohol_level", "alcohol_label",
     "est_per_person", "price_band", "weekday_close", "closed_days", "hours", "rating", "rating_count",
-    "last_review", "last_blog", "facilities", "parking", "pay_options", "good_price_shop", "guide_section",
+    "last_review", "last_blog", "community_reviews", "community_rating", "facilities", "parking", "pay_options", "good_price_shop", "guide_section",
     "guide_note", "kakao_url",
 ]
 
@@ -139,6 +143,8 @@ def flatten(r: dict) -> dict:
         "weekday_close": r.get("weekday_close"), "closed_days": r.get("closed_days"), "hours": r.get("hours"),
         "rating": r.get("rating"), "rating_count": r.get("rating_count"),
         "last_review": r.get("last_review"), "last_blog": r.get("last_blog"),
+        "community_reviews": (r.get("community") or {}).get("count", 0),
+        "community_rating": (r.get("community") or {}).get("rating_avg"),
         "facilities": ", ".join(r.get("facilities") or []), "parking": r.get("parking"),
         "pay_options": ", ".join(r.get("pay_options") or []), "good_price_shop": int(bool(r.get("good_price_shop"))),
         "guide_section": (r.get("guide") or {}).get("section"), "guide_note": (r.get("guide") or {}).get("note"),
@@ -209,6 +215,9 @@ def write_page_data(records: list[dict], docs: Path, report: dict | None = None)
     scorer = (docs / "score.js").read_text(encoding="utf-8")
     standalone = template.replace('<script src="data.js"></script>', "<script>window.MOHYEON_DATA=" + payload.replace("</", "<\\/") + ";</script>")
     standalone = standalone.replace('<script src="score.js"></script>', "<script>" + scorer + "</script>")
+    cfg = docs / "config.js"
+    if cfg.exists():
+        standalone = standalone.replace('<script src="config.js"></script>', "<script>" + cfg.read_text(encoding="utf-8") + "</script>")
     (OUT / "standalone.html").write_text(standalone, encoding="utf-8")
 
 
@@ -237,7 +246,8 @@ def main() -> list[dict]:
     details = load_details(RAW / "kakao_details_2026-12-11.jsonl")
     geos = load_geo(RAW / "kakao_geo_2026-12-11.psv")
     guide = load_guide(ROOT / "data" / "seed_guide.csv")
-    records = assemble(details, geos, guide)
+    from . import community as community_mod
+    records = assemble(details, geos, guide, community=community_mod.summarize(community_mod.load_reviews()))
     refresh_path = OUT / "refresh_report.json"
     report = None
     if refresh_path.exists():
@@ -245,6 +255,7 @@ def main() -> list[dict]:
         report = json.loads(refresh_path.read_text(encoding="utf-8"))
         apply_report(records, report)
     apply_manual(records, ROOT / "data" / "manual_status.csv")
+    community_mod.write_issue_templates(records)
     (OUT / "restaurants.json").write_text(json.dumps(records, ensure_ascii=False, indent=1), encoding="utf-8")
     write_csv(records, OUT / "restaurants.csv")
     write_sqlite(records, OUT / "mohyeon_eats.sqlite")

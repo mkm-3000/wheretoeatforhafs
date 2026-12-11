@@ -53,7 +53,7 @@ button,select,input{font:inherit;font-size:16px;color:var(--ink)}
 .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 @media(max-width:420px){.row3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-select,input[type=number],input[type=time]{min-height:46px;border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg);width:100%}
+select,input[type=number],input[type=time],input[type=month]{min-height:46px;border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg);width:100%}
 .chk{display:flex!important;align-items:center;gap:10px;font-weight:400!important;font-size:15px!important;min-height:44px}
 .chk input{width:20px;height:20px;accent-color:var(--red)}
 .payer-note{font-size:14px;color:var(--mute);margin:0}
@@ -119,6 +119,48 @@ select,input[type=number],input[type=time]{min-height:46px;border:1.5px solid va
 </div></section>
 
 <style>
+.rv{border-top:1px solid var(--line);background:var(--card)}
+.rvf{display:grid;gap:14px;max-width:760px}
+.rvf label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.rvf textarea{min-height:110px;border:1.5px solid var(--line);border-radius:8px;padding:10px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink);resize:vertical}
+.stars{display:flex;gap:6px;flex-wrap:wrap}
+.stars label{display:flex;align-items:center;justify-content:center;min-width:52px;min-height:44px;border:1.5px solid var(--line);border-radius:8px;cursor:pointer;font-weight:600;background:var(--bg)}
+.stars input{position:absolute;opacity:0;width:1px;height:1px}
+.stars input:checked+span{color:var(--red)}
+.stars label:has(input:checked){border-color:var(--red)}
+.stars input:focus-visible+span{outline:3px solid var(--yel);outline-offset:4px}
+.send{min-height:48px;border:0;border-radius:10px;background:var(--red);color:#fff;font-weight:700;font-size:16px;cursor:pointer;padding:0 22px;justify-self:start}
+.send:disabled{opacity:.6;cursor:wait}
+.rv a{color:var(--ink);font-weight:600}.msg{font-size:15px;margin:0}.msg.ok{color:var(--ok)}.msg.err{color:var(--bad)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cm{grid-column:2/4;font-size:14px;color:var(--ink)}
+.cm b{color:var(--red)}
+.rvbtn{grid-column:2/4;justify-self:start;min-height:40px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;padding:0 12px;font-size:14px}
+@media(max-width:600px){.cm,.rvbtn{grid-column:1/3}}
+</style>
+<section class="band rv" id="review"><div class="wrap">
+<h2>후기 남기기</h2>
+<p style="max-width:70ch;margin-top:0" id="rvIntro">로그인 없이 익명으로 남길 수 있어요. 관리자가 확인한 뒤 웹페이지에 반영되고, 모인 후기는 자리·실제 1인 비용·분위기 판단에 쓰여요. 전화번호, 이메일, 인터넷 주소는 자동으로 지워요.</p>
+<form class="rvf" id="rvForm" novalidate>
+<label>가게<select id="rvPlace" required></select></label>
+<div><div style="font-weight:600;font-size:15px;margin-bottom:6px">별점</div><div class="stars" role="radiogroup" aria-label="별점" id="rvStars"></div></div>
+<div class="row3">
+<label>함께 간 인원<input type="number" id="rvPeople" min="1" max="60" inputmode="numeric" placeholder="6"></label>
+<label>1인 실제 비용(원)<input type="number" id="rvCost" min="1000" max="200000" step="500" inputmode="numeric" placeholder="12000"></label>
+<label>방문 시기<input type="month" id="rvVisited"></label>
+</div>
+<div class="row">
+<label>여럿이 앉기<select id="rvSeat"><option>모름</option><option>편했다</option><option>보통</option><option>어려웠다</option></select></label>
+<label>저녁 분위기<select id="rvVibe"><option>모름</option><option>조용했다</option><option>보통</option><option>술손님 많았다</option></select></label>
+</div>
+<label>한 줄 후기<textarea id="rvText" maxlength="300" placeholder="동아리 여섯 명이 갔는데 자리가 넉넉했어요."></textarea><span class="note" id="rvCount">0 / 300</span></label>
+<div class="hp" aria-hidden="true"><label>홈페이지<input id="rvHp" tabindex="-1" autocomplete="off"></label></div>
+<button class="send" id="rvSend" type="submit">후기 보내기</button>
+<p class="msg" id="rvMsg" role="status"></p>
+</form>
+</div></section>
+
+<style>
 .gone{border-top:1px solid var(--line)}
 .gone table{width:100%;border-collapse:collapse;font-size:15px}
 .gone th,.gone td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -154,6 +196,7 @@ footer ul{padding-left:18px;margin:8px 0 0;max-width:80ch}
 
 <script src="data.js"></script>
 <script src="score.js"></script>
+<script src="config.js"></script>
 <script>
 {
 const D = window.MOHYEON_DATA, S = window.MohyeonScore;
@@ -211,15 +254,18 @@ function card({r, s}, n) {
 <div class="sc"><b>${Math.round(s.score)}</b><span>점 / 100</span></div>
 <div class="facts"><span>1인 약 <strong>${won(r.estimate.per_person)}</strong></span><span>도보 약 ${r.walk_min}분</span><span>${close}${off}</span><span>${rating}</span></div>
 <div class="badges">${badge(r.status.code, r.status.label, ST)}${badge(r.capacity.level, r.capacity.label.replace(/^\d+명/, opts().people + "명"), CAP)}${r.alcohol.level !== "low" ? badge(r.alcohol.level, r.alcohol.label, AL) : ""}${r.good_price_shop ? '<span class="bd g">착한가격업소</span>' : ""}</div>
+${r.community ? `<p class="cm">승인된 후기 <b>${r.community.count}건</b>${r.community.rating_avg ? ` · ★ ${r.community.rating_avg}` : ""}${r.community.cost_median ? ` · 실제 1인 약 ${won(r.community.cost_median)}` : ""}</p>` : ""}
 <ul class="why">${s.reasons.slice(1).map(x => `<li>${esc(x)}</li>`).join("")}${s.cautions.filter(x => x !== r.status.label && x !== r.alcohol.label).map(x => `<li class="c">${esc(x)}</li>`).join("")}</ul>
 ${g}
 <details class="more"><summary>판단 근거와 메뉴 보기</summary>
 ${ev("영업 상태", r.status.evidence)}${ev("자리", r.capacity.evidence)}${ev("술", r.alcohol.evidence)}
 <h4>가격</h4><ul><li>${esc(r.estimate.method)}</li>${(r.menu || "").split(";").filter(Boolean).map(m => { const i = m.lastIndexOf("="); return `<li>${esc(m.slice(0, i))} ${(+m.slice(i + 1)).toLocaleString("ko-KR")}원</li>`; }).join("")}</ul>
 <h4>영업시간</h4><ul><li>${esc(r.hours || "등록 안 됨")}</li></ul>
+${r.community ? `<h4>후기</h4><ul>${r.community.recent.map(v => `<li>${v.rating ? "★".repeat(+v.rating) + " " : ""}${esc(v.text || "")} <span class="note">${esc([v.visited, v.people ? v.people + "명" : "", v.cost ? (+v.cost).toLocaleString("ko-KR") + "원" : "", v.channel].filter(Boolean).join(" · "))}</span></li>`).join("")}</ul>` : ""}
 ${r.parking ? `<h4>주차</h4><ul><li>${esc(r.parking)}</li></ul>` : ""}
 ${r.pay_options && r.pay_options.length ? `<h4>결제</h4><ul><li>${esc(r.pay_options.join(", "))}</li></ul>` : ""}
 </details>
+<button type="button" class="rvbtn" data-rv="${esc(r.kakao_id)}">이 가게 후기 남기기</button>
 <div class="links"><a href="${esc(r.kakao_url)}" target="_blank" rel="noopener">카카오맵에서 보기</a>${r.tel ? `<span>전화 ${esc(r.tel)}</span>` : ""}<span class="note">${esc(r.address || "")}</span></div>
 </article>`;
 }
@@ -281,6 +327,61 @@ if (D.adult_venues && D.license_checked) {
   $("adult").innerHTML = D.adult_venues.length ? D.adult_venues.map(v => `<tr><td data-l="업소">${esc(v.name)}</td><td data-l="업종">${esc(v.service)}${v.biz_type && v.biz_type !== v.service ? " · " + esc(v.biz_type) : ""}</td><td data-l="주소">${esc(v.address.split(" 경기도")[0])}</td><td data-l="같은 건물">${esc(same(v.name).join(", ") || "-")}</td></tr>`).join("") : `<tr><td colspan="4">모현읍 주소의 영업 중인 업소가 없어요.</td></tr>`;
   $("licLine").textContent = `술집(호프·요리주점)은 기본으로 빼요. 유흥·단란주점은 공식 인허가 자료(${D.license_checked} 반영)로 확인해요.`;
 }
+
+// 후기 남기기
+const CFG = window.MOHYEON_CONFIG || {};
+const mapped = D.restaurants.filter(r => r.kakao_id).sort((a, b) => a.name.localeCompare(b.name, "ko"));
+$("rvPlace").innerHTML = `<option value="">가게를 골라 주세요</option>` + mapped.map(r => `<option value="${esc(r.kakao_id)}">${esc(r.name)}</option>`).join("");
+$("rvStars").innerHTML = [5, 4, 3, 2, 1].map(n => `<label><input type="radio" name="rvRating" value="${n}"><span>${"★".repeat(n)}</span></label>`).join("");
+const now = new Date(); $("rvVisited").value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+$("rvText").addEventListener("input", () => { $("rvCount").textContent = `${$("rvText").value.length} / 300`; });
+let rvShown = Date.now();
+const issueUrl = `https://github.com/${CFG.repo || "mkm-3000/wheretoeatforhafs"}/issues/new?template=1-review.yml`;
+if (!CFG.reviewEndpoint) {
+  $("rvIntro").innerHTML = `익명 후기 받기를 준비하고 있어요. 지금은 GitHub 계정으로 <a href="${issueUrl}" target="_blank" rel="noopener">후기 양식</a>에 남길 수 있어요. 관리자가 확인한 뒤 웹페이지에 반영되고, 모인 후기는 자리·실제 1인 비용·분위기 판단에 쓰여요.`;
+  $("rvSend").textContent = "GitHub 후기 양식 열기";
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-rv]"); if (!b) return;
+  $("rvPlace").value = b.dataset.rv; rvShown = Date.now();
+  $("review").scrollIntoView({behavior: "smooth", block: "start"});
+});
+$("rvForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const msg = $("rvMsg"); msg.className = "msg";
+  const place = mapped.find(r => r.kakao_id === $("rvPlace").value);
+  const rating = (document.querySelector('input[name="rvRating"]:checked') || {}).value;
+  if (!CFG.reviewEndpoint) {
+    // 익명 서버가 없으면, 적은 내용을 GitHub 후기 양식에 미리 채워서 엽니다
+    const q = new URLSearchParams({template: "1-review.yml"});
+    if (place) { q.set("place", place.name); q.set("title", "[후기] " + place.name); }
+    if (rating) q.set("rating", `${"★".repeat(+rating)} (${rating})`);
+    for (const [k, id] of [["people", "rvPeople"], ["cost", "rvCost"], ["visited", "rvVisited"], ["text", "rvText"]]) if ($(id).value) q.set(k, $(id).value);
+    if ($("rvSeat").value !== "모름") q.set("seating", $("rvSeat").value);
+    if ($("rvVibe").value !== "모름") q.set("vibe", $("rvVibe").value);
+    const url = `https://github.com/${CFG.repo || "mkm-3000/wheretoeatforhafs"}/issues/new?${q}`;
+    window.open(url, "_blank", "noopener");
+    msg.innerHTML = `적은 내용을 채운 GitHub 양식을 새 창으로 열었어요. 안 열리면 <a href="${esc(url)}" target="_blank" rel="noopener">여기</a>를 눌러 주세요.`;
+    return;
+  }
+  const text = $("rvText").value.trim();
+  if (!place) { msg.className = "msg err"; msg.textContent = "가게를 골라 주세요."; return; }
+  if (!rating) { msg.className = "msg err"; msg.textContent = "별점을 골라 주세요."; return; }
+  if (text.length < 5) { msg.className = "msg err"; msg.textContent = "후기를 다섯 글자 이상 적어 주세요."; return; }
+  $("rvSend").disabled = true; msg.textContent = "보내는 중이에요…";
+  try {
+    const res = await fetch(CFG.reviewEndpoint, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({
+      kakao_id: place.kakao_id, name: place.name, rating: +rating, people: $("rvPeople").value, cost: $("rvCost").value,
+      seating: $("rvSeat").value, vibe: $("rvVibe").value, visited: $("rvVisited").value, text, hp: $("rvHp").value, elapsed: Date.now() - rvShown})});
+    const out = await res.json().catch(() => ({}));
+    if (res.ok && out.ok) {
+      msg.className = "msg ok"; msg.textContent = "고마워요! 관리자가 확인한 뒤 반영돼요.";
+      $("rvForm").reset(); $("rvCount").textContent = "0 / 300"; rvShown = Date.now();
+    } else { msg.className = "msg err"; msg.textContent = out.error || "보내지 못했어요. 잠시 뒤 다시 시도해 주세요."; }
+  } catch (err) { msg.className = "msg err"; msg.textContent = "보내지 못했어요. 인터넷 연결을 확인해 주세요."; }
+  $("rvSend").disabled = false;
+});
+if (location.hash === "#review") setTimeout(() => $("review").scrollIntoView(), 300);
 
 $("payer").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { state.payer = b.dataset.k; $("budget").value = ""; run(); } });
 for (const id of ["people", "day", "start", "dur", "budget", "walk", "needSeat"]) $(id).addEventListener("input", run);

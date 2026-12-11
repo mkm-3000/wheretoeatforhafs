@@ -1,0 +1,23 @@
+name: 정보 고치기
+description: 영업시간, 가격, 위치, 판단(자리·술집 여부 등)이 틀렸다면 알려 주세요.
+title: "[정보 수정] "
+labels: ["정보 수정", "검토 대기"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: 가게 이름
+    validations:
+      required: true
+  - type: dropdown
+    id: what
+    attributes:
+      label: 틀린 부분
+      multiple: true
+      options: ["영업시간", "메뉴·가격", "위치·거리", "자리(단체석)", "술집·유흥업소 판단", "기타"]
+  - type: textarea
+    id: fix
+    attributes:
+      label: 맞는 내용
+    validations:
+      required: true

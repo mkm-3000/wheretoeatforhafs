@@ -1,0 +1,46 @@
+# 관리자가 후기·상태 제보 이슈에 '승인' 라벨을 붙이면 데이터에 반영하고 웹페이지를 다시 만듭니다.
+# 라벨은 저장소 쓰기(분류) 권한이 있는 사람만 붙일 수 있어서, 승인하지 않은 글은 사이트에 나오지 않아요.
+name: community
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: data-update
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    if: >-
+      github.event.label.name == '승인' &&
+      (contains(github.event.issue.labels.*.name, '후기') || contains(github.event.issue.labels.*.name, '상태 제보'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 이슈 내용을 데이터에 더하기
+        run: python -m mohyeon_eats ingest-issue "$GITHUB_EVENT_PATH" --out /tmp/result.txt
+      - name: 테스트
+        run: python -m unittest discover -s tests -t .
+      - name: 올리기
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data docs .github/ISSUE_TEMPLATE
+          if git diff --cached --quiet; then echo "바뀐 데이터 없음"; exit 0; fi
+          git commit -m "#${{ github.event.issue.number }} 반영: $(cat /tmp/result.txt | head -c 120)"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+      - name: 이슈에 결과 남기고 닫기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue comment ${{ github.event.issue.number }} --body "$(cat /tmp/result.txt) 웹페이지에는 1~2분 뒤에 보여요."
+          gh issue edit ${{ github.event.issue.number }} --remove-label "검토 대기" || true
+          gh issue close ${{ github.event.issue.number }}
