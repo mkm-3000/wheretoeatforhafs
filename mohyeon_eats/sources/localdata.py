@@ -212,10 +212,29 @@ def fit_affine(pairs: list[tuple[float, float, float, float]]):
     """
     if len(pairs) < 3:
         return None
-    import numpy as np
-    a = np.array([[x, y, 1.0] for x, y, _, _ in pairs])
-    lat = np.array([p[2] for p in pairs])
-    lon = np.array([p[3] for p in pairs])
-    clat, *_ = np.linalg.lstsq(a, lat, rcond=None)
-    clon, *_ = np.linalg.lstsq(a, lon, rcond=None)
-    return lambda x, y: (float(clat @ [x, y, 1.0]), float(clon @ [x, y, 1.0]))
+    # 최소제곱(정규방정식)을 표준 라이브러리만으로 풉니다. 큰 좌표값 때문에 먼저 평균을 뺍니다.
+    mx = sum(p[0] for p in pairs) / len(pairs)
+    my = sum(p[1] for p in pairs) / len(pairs)
+    rows = [(x - mx, y - my, 1.0) for x, y, _, _ in pairs]
+
+    def solve(target):
+        ata = [[sum(r[i] * r[j] for r in rows) for j in range(3)] for i in range(3)]
+        atb = [sum(r[i] * t for r, t in zip(rows, target)) for i in range(3)]
+        m = [ata[i] + [atb[i]] for i in range(3)]
+        for c in range(3):
+            piv = max(range(c, 3), key=lambda k: abs(m[k][c]))
+            if abs(m[piv][c]) < 1e-12:
+                return None
+            m[c], m[piv] = m[piv], m[c]
+            for k in range(3):
+                if k != c:
+                    f = m[k][c] / m[c][c]
+                    m[k] = [a - f * b for a, b in zip(m[k], m[c])]
+        return [m[i][3] / m[i][i] for i in range(3)]
+
+    clat = solve([p[2] for p in pairs])
+    clon = solve([p[3] for p in pairs])
+    if clat is None or clon is None:
+        return None
+    return lambda x, y: (clat[0] * (x - mx) + clat[1] * (y - my) + clat[2],
+                         clon[0] * (x - mx) + clon[1] * (y - my) + clon[2])
