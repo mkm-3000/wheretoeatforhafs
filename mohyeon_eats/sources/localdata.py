@@ -1,30 +1,40 @@
-"""행정안전부 지방행정 인허가 자료(LOCALDATA, 공공데이터)로 영업·휴업·폐업과 업종을 확인합니다.
+"""행정안전부 지방행정 인허가 자료로 영업·휴업·폐업과 업종을 확인합니다.
 
-- 받는 곳: https://www.localdata.go.kr (또는 공공데이터포털 data.go.kr의 '식품' 인허가 파일)
-- 필요한 파일: 일반음식점, 휴게음식점, 그리고 유흥주점·단란주점 (경기도 또는 전국 CSV)
-- '유흥주점·단란주점'은 청소년이 들어갈 수 없는 업소라, 이 파일에 이름이 있으면 회식 후보에서 뺍니다.
+- 받는 곳: 공공데이터포털 https://www.data.go.kr
+  (2026년 1월부터 옛 '지방행정 인허가데이터 개방 포털' 자료가 공공데이터포털로 통합됐어요)
+- 검색할 이름: 행정안전부_식품_유흥주점영업, 행정안전부_식품_단란주점영업,
+  행정안전부_식품_일반음식점, 행정안전부_식품_휴게음식점
+- 유흥주점·단란주점은 청소년이 들어갈 수 없는 업소라, 이 자료에 이름이 있으면 회식 후보에서 뺍니다.
 
-파일마다 열 이름이 조금씩 다를 수 있어, 아래 COLUMN_CANDIDATES 에서 찾을 수 있는 이름을 차례로 시도합니다.
+CSV(옛 형식, 한글 열 이름)와 공공데이터포털 API의 JSON(영문 코드 열 이름)을 모두 읽습니다.
+열 이름이 파일마다 다를 수 있어, COLUMN_CANDIDATES 에 있는 이름을 차례로 시도합니다.
+API 응답의 영문 코드 이름은 요청변수(BPLC_NM, ROAD_NM_ADDR, SALS_STTS_CD 등)에서 확인한 것과,
+같은 규칙으로 추정한 것이 섞여 있어요. 실제 파일과 다르면 여기에 이름을 더하면 됩니다.
 """
 
 from __future__ import annotations
 
 import csv
+import json
 import re
 from pathlib import Path
 
 COLUMN_CANDIDATES = {
-    "name": ["사업장명", "업소명"],
-    "service": ["개방서비스명", "업종명"],
-    "state": ["영업상태명", "영업상태"],
-    "state_detail": ["상세영업상태명"],
-    "closed_on": ["폐업일자"],
-    "pause_from": ["휴업시작일자"],
-    "pause_to": ["휴업종료일자"],
-    "addr_jibun": ["소재지전체주소", "지번주소"],
-    "addr_road": ["도로명전체주소", "도로명주소"],
-    "biz_type": ["업태구분명", "위생업태명"],
+    "name": ["사업장명", "업소명", "BPLC_NM", "bplcNm"],
+    "service": ["개방서비스명", "업종명", "OPN_SVC_NM", "opnSvcNm"],
+    "state": ["영업상태명", "영업상태", "SALS_STTS_NM", "trdStateNm"],
+    "state_code": ["영업상태코드", "영업상태구분코드", "SALS_STTS_CD", "trdStateGbn"],
+    "state_detail": ["상세영업상태명", "DTL_SALS_STTS_NM", "dtlStateNm"],
+    "closed_on": ["폐업일자", "CLSBIZ_YMD", "dcbYmd"],
+    "pause_from": ["휴업시작일자", "TCBIZ_BGNG_YMD", "clgStdt"],
+    "pause_to": ["휴업종료일자", "TCBIZ_END_YMD", "clgEnddt"],
+    "addr_jibun": ["소재지전체주소", "지번주소", "LOTNO_ADDR", "siteWhlAddr"],
+    "addr_road": ["도로명전체주소", "도로명주소", "ROAD_NM_ADDR", "rdnWhlAddr"],
+    "biz_type": ["업태구분명", "위생업태명", "BZSTAT_SE_NM", "uptaeNm"],
 }
+
+# 영업상태코드 (인허가 자료 공통 코드). 이름 열이 없을 때만 씁니다.
+STATE_CODES = {"01": "영업/정상", "02": "휴업", "03": "폐업", "04": "취소/말소/만료/정지/중지", "05": "제외/삭제/전출"}
 
 ADULT_SERVICES = ("유흥주점", "단란주점")
 ALCOHOL_BIZ_TYPES = ("호프", "감성주점", "정종", "대포집", "소주방", "라이브카페", "룸살롱", "노래")
@@ -42,32 +52,65 @@ def _open(path: Path):
     raise ValueError(f"인코딩을 알 수 없어요: {path}")
 
 
-def _pick(header: list[str]) -> dict[str, str | None]:
-    return {k: next((c for c in cands if c in header), None) for k, cands in COLUMN_CANDIDATES.items()}
+def _pick(header) -> dict[str, str | None]:
+    header = list(header)
+    lower = {h.lower(): h for h in header}
+    return {k: next((lower[c.lower()] for c in cands if c.lower() in lower), None) for k, cands in COLUMN_CANDIDATES.items()}
+
+
+def _json_records(path: Path) -> list[dict]:
+    """API 응답(JSON)에서 업소 목록을 찾아 꺼냅니다. 여러 쪽을 이어 붙인 목록([응답, 응답, ...])도 받습니다."""
+    data = json.loads(path.read_text(encoding="utf-8-sig"))
+    found: list[dict] = []
+
+    def walk(x):
+        if isinstance(x, list):
+            if x and all(isinstance(i, dict) for i in x) and any(_pick(i.keys())["name"] for i in x[:3]):
+                found.extend(x)
+            else:
+                for i in x:
+                    walk(i)
+        elif isinstance(x, dict):
+            if _pick(x.keys())["name"]:
+                found.append(x)
+            else:
+                for v in x.values():
+                    walk(v)
+
+    walk(data)
+    return found
+
+
+def _records(path: Path) -> list[dict]:
+    if path.suffix.lower() == ".json":
+        return _json_records(path)
+    with _open(path) as f:
+        return list(csv.DictReader(f))
 
 
 def load(paths: list[Path], area_keyword: str = "모현읍") -> list[dict]:
     rows = []
     for p in paths:
-        with _open(Path(p)) as f:
-            reader = csv.DictReader(f)
-            cols = _pick(reader.fieldnames or [])
-            service_from_name = next((s for s in ("유흥주점", "단란주점", "휴게음식점", "일반음식점") if s in Path(p).name), None)
-            for r in reader:
-                addr = " ".join(filter(None, [r.get(cols["addr_road"] or "", ""), r.get(cols["addr_jibun"] or "", "")]))
-                if area_keyword not in addr:
-                    continue
-                rows.append({
-                    "name": (r.get(cols["name"] or "", "") or "").strip(),
-                    "service": (r.get(cols["service"] or "", "") or service_from_name or "").strip(),
-                    "state": (r.get(cols["state"] or "", "") or "").strip(),
-                    "state_detail": (r.get(cols["state_detail"] or "", "") or "").strip(),
-                    "closed_on": (r.get(cols["closed_on"] or "", "") or "").strip(),
-                    "pause_from": (r.get(cols["pause_from"] or "", "") or "").strip(),
-                    "pause_to": (r.get(cols["pause_to"] or "", "") or "").strip(),
-                    "address": addr,
-                    "biz_type": (r.get(cols["biz_type"] or "", "") or "").strip(),
-                })
+        p = Path(p)
+        service_from_name = next((s for s in ("유흥주점", "단란주점", "휴게음식점", "일반음식점") if s in p.name), None)
+        for r in _records(p):
+            cols = _pick(r.keys())
+            get = lambda key: str(r.get(cols[key]) or "").strip() if cols[key] else ""
+            addr = " ".join(filter(None, [get("addr_road"), get("addr_jibun")]))
+            if area_keyword not in addr:
+                continue
+            state = get("state") or STATE_CODES.get(get("state_code").zfill(2) if get("state_code") else "", "")
+            rows.append({
+                "name": get("name"),
+                "service": get("service") or service_from_name or "",
+                "state": state,
+                "state_detail": get("state_detail"),
+                "closed_on": get("closed_on"),
+                "pause_from": get("pause_from"),
+                "pause_to": get("pause_to"),
+                "address": addr,
+                "biz_type": get("biz_type"),
+            })
     return rows
 
 
@@ -89,6 +132,8 @@ def match(name: str, address: str | None, rows: list[dict]) -> list[dict]:
     for r in rows:
         rn = _norm(r["name"])
         if key in rn or (len(rn) >= 2 and rn in key):
+            # 같은 이름이라도 도로명이 다르면서 영업 중이면 다른 지점으로 봅니다.
+            # 폐업한 행은 옛 자리일 수 있어 남겨 둡니다.
             if road and road not in r["address"].replace(" ", "") and r["state"].startswith("영업"):
                 continue
             out.append(r)
@@ -99,7 +144,8 @@ def verdict(matches: list[dict]) -> dict | None:
     """여러 행이 맞으면(같은 자리에 폐업 후 재개업 등) 영업 중인 행을 우선합니다."""
     if not matches:
         return None
-    adult = [m for m in matches if any(a in m["service"] for a in ADULT_SERVICES)]
+    # 폐업한 유흥·단란주점 기록은 지금 그 자리 가게를 빼는 근거로 쓰지 않습니다.
+    adult = [m for m in matches if any(a in m["service"] for a in ADULT_SERVICES) and "폐업" not in m["state"]]
     if adult:
         return {"state": "adult_venue", "label": f"인허가상 {adult[0]['service']}", "rows": adult}
     active = [m for m in matches if m["state"].startswith("영업") or "정상" in m["state_detail"]]

@@ -6,7 +6,7 @@ from datetime import date
 from pathlib import Path
 
 from mohyeon_eats import assess, build, geo, hours, menu, recommend
-from mohyeon_eats.sources import kakao_local, localdata, naver_blog
+from mohyeon_eats.sources import data_go_kr, kakao_local, localdata, naver_blog
 
 AS_OF = date(2026, 12, 11)
 
@@ -153,6 +153,48 @@ class SourcesTest(unittest.TestCase):
         v = localdata.verdict(localdata.match("한솔상회", "경기 용인시 처인구 모현읍 왕담로 160", rows))
         self.assertEqual(v["state"], "open")
         self.assertEqual(v["alcohol_biz_type"], "호프/통닭")
+
+
+class PortalFormatTest(unittest.TestCase):
+    """공공데이터포털 통합 이후 형식(영문 코드 열 이름, JSON 응답)도 읽는지 확인합니다."""
+
+    def test_json_with_code_columns_and_state_code(self):
+        import tempfile
+        page = {"response": {"body": {"items": {"item": [
+            {"BPLC_NM": "달빛노래클럽", "SALS_STTS_CD": "01", "ROAD_NM_ADDR": "경기도 용인시 처인구 모현읍 외대로 99"},
+            {"BPLC_NM": "서울가요", "SALS_STTS_CD": "01", "ROAD_NM_ADDR": "서울특별시 중구 세종대로 1"},
+        ]}}}}
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "유흥주점영업.json"
+            p.write_text(json.dumps([page], ensure_ascii=False), encoding="utf-8")
+            rows = localdata.load([p])
+        self.assertEqual(len(rows), 1, "모현읍 업소만 남아야 해요")
+        self.assertEqual(rows[0]["state"], "영업/정상")
+        self.assertEqual(rows[0]["service"], "유흥주점")
+        self.assertEqual(localdata.verdict(localdata.match("달빛노래클럽", None, rows))["state"], "adult_venue")
+
+    def test_csv_with_korean_columns_cp949(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "단란주점영업.csv"
+            p.write_text("사업장명,영업상태명,도로명전체주소\n별빛단란,폐업,경기도 용인시 처인구 모현읍 외대로 7\n",
+                         encoding="cp949")
+            rows = localdata.load([p])
+        self.assertEqual(rows[0]["service"], "단란주점")
+        self.assertEqual(localdata.verdict(rows)["state"], "closed", "폐업한 단란주점은 제외 근거가 아니에요")
+
+    def test_fetch_pages_until_short_page(self):
+        calls = []
+
+        def fake(url, params, headers):
+            calls.append(params)
+            n = 100 if params["pageNo"] == 1 else 3
+            return {"response": {"body": {"items": {"item": [{"BPLC_NM": f"x{i}"} for i in range(n)]}}}}
+
+        items = data_go_kr.fetch("https://example.invalid/api", "KEY", fetch_fn=fake)
+        self.assertEqual(len(items), 103)
+        self.assertEqual(calls[0]["cond[ROAD_NM_ADDR::LIKE]"], "모현읍")
+        self.assertEqual(len(calls), 2)
 
 
 class BuildTest(unittest.TestCase):

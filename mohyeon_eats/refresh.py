@@ -4,7 +4,7 @@
 
 - KAKAO_REST_API_KEY 가 있으면: 학교 반경 안 음식점을 새로 찾고, 기존 가게가 지도에 남아 있는지 봅니다.
 - NAVER_CLIENT_ID / NAVER_CLIENT_SECRET 가 있으면: 가게별 최근 블로그 후기 날짜와 '폐업' 언급을 셉니다.
-- --localdata 로 인허가 CSV를 주면: 영업·휴업·폐업과 유흥·단란주점 여부를 확인합니다.
+- --localdata 로 인허가 자료(CSV·JSON)를 주면: 영업·휴업·폐업과 유흥·단란주점 여부를 확인합니다.
 
 결과는 data/processed/refresh_report.json 에 저장되고, build 할 때 반영됩니다.
 """

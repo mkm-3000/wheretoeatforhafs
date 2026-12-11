@@ -2,13 +2,16 @@
 
     python -m mohyeon_eats build
     python -m mohyeon_eats recommend --payer students --people 6 --day 금 --time 18:00
-    python -m mohyeon_eats refresh --localdata 경로/일반음식점.csv 경로/유흥주점.csv
+    python -m mohyeon_eats fetch-licenses --kind 유흥주점영업 --endpoint https://apis.data.go.kr/1741000/...
+    python -m mohyeon_eats refresh --localdata data/localdata/유흥주점영업.json data/localdata/단란주점영업.csv
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
+import sys
 
 from . import build, config, recommend, refresh
 
@@ -31,7 +34,12 @@ def main(argv=None) -> None:
     rc.add_argument("--json", action="store_true")
 
     rf = sub.add_parser("refresh", help="공식 API·공공데이터로 다시 확인합니다")
-    rf.add_argument("--localdata", nargs="*", default=[], help="인허가 CSV 경로들")
+    rf.add_argument("--localdata", nargs="*", default=[], help="인허가 자료 경로들 (CSV 또는 JSON)")
+
+    fl = sub.add_parser("fetch-licenses", help="공공데이터포털 인허가 API에서 모현읍 업소를 받습니다")
+    fl.add_argument("--kind", required=True, help="저장할 이름. 예: 유흥주점영업, 단란주점영업, 일반음식점")
+    fl.add_argument("--endpoint", required=True, help="공공데이터포털 상세 페이지의 호출 주소")
+    fl.add_argument("--area", default="모현읍")
 
     a = ap.parse_args(argv)
     if a.cmd == "build":
@@ -55,6 +63,14 @@ def main(argv=None) -> None:
         print("\n확인할 것")
         for c in recommend.checklist(a.payer, a.people):
             print(f" - {c}")
+    elif a.cmd == "fetch-licenses":
+        from .sources import data_go_kr
+        key = os.environ.get("DATA_GO_KR_SERVICE_KEY")
+        if not key:
+            sys.exit("환경 변수 DATA_GO_KR_SERVICE_KEY 에 공공데이터포털 인증키(Decoding)를 넣어 주세요.")
+        items = data_go_kr.fetch(a.endpoint, key, a.area)
+        path = data_go_kr.save(items, a.kind, build.ROOT / "data" / "localdata")
+        print(f"{a.area} 업소 {len(items)}건을 저장했어요 → {path}")
     elif a.cmd == "refresh":
         path = refresh.main(a.localdata)
         print(f"다시 확인한 결과를 저장했어요 → {path}")

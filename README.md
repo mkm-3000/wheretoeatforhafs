@@ -54,12 +54,36 @@ python -m unittest discover -s tests -t .
 export KAKAO_REST_API_KEY=...        # 카카오 디벨로퍼스 REST API 키
 export NAVER_CLIENT_ID=...           # 네이버 개발자센터 검색 API
 export NAVER_CLIENT_SECRET=...
-python -m mohyeon_eats refresh --localdata data/localdata/일반음식점.csv data/localdata/유흥주점영업.csv
+python -m mohyeon_eats refresh --localdata data/localdata/유흥주점영업.json data/localdata/단란주점영업.json
 ```
 
 - **카카오 로컬 API**: 학교 반경 1.5km를 격자로 나눠 음식점을 모두 찾고(새 가게 발견), 기존 가게가 지도에서 내려갔는지 확인합니다.
 - **네이버 검색 API(블로그)**: 가게별 최근 블로그 글 날짜와 최근 1년 글 수, '폐업·휴업' 언급 수를 셉니다. 본문은 저장하지 않습니다.
-- **지방행정 인허가 자료(LOCALDATA)**: [localdata.go.kr](https://www.localdata.go.kr) 또는 공공데이터포털에서 '일반음식점', '휴게음식점', '유흥주점영업', '단란주점영업' CSV를 받아 `data/localdata/`에 넣습니다. 영업·휴업·폐업 상태와 업태(호프·감성주점 등)를 확인하고, 유흥·단란주점이면 후보에서 뺍니다.
+- **지방행정 인허가 자료**: 영업·휴업·폐업 상태와 업태(호프·감성주점 등)를 확인하고, 영업 중인 유흥·단란주점이면 후보에서 뺍니다. 자세한 방법은 아래에 있어요.
+
+### 인허가 자료 받기 (유흥·단란주점 제외, 폐업 확인)
+
+2026년 1월부터 옛 '지방행정 인허가데이터 개방 포털'(localdata.go.kr) 자료는 [공공데이터포털](https://www.data.go.kr)로 통합됐습니다. 공공데이터포털에서 아래 이름을 검색하세요.
+
+| 자료 이름 | 쓰는 곳 |
+|---|---|
+| 행정안전부_식품_유흥주점영업 | 청소년 출입이 안 되는 유흥주점을 후보에서 제외 |
+| 행정안전부_식품_단란주점영업 | 청소년 출입이 안 되는 단란주점을 후보에서 제외 |
+| 행정안전부_식품_일반음식점 | 지도에서 찾지 못한 가게의 폐업 여부, 업태(호프 등) 확인 |
+| 행정안전부_식품_휴게음식점 | 카페·분식 등 휴게음식점의 폐업 여부 확인 |
+
+받는 방법은 두 가지예요.
+
+1. **파일로 받기**: 상세 페이지에 파일(CSV) 내려받기가 있으면 받아서 `data/localdata/`에 넣습니다. 파일 이름에 '유흥주점', '단란주점' 같은 업종 이름이 들어가게 해 주세요.
+2. **API로 받기**: 공공데이터포털에 가입하고 해당 자료에 활용 신청을 한 뒤, 인증키(Decoding)와 상세 페이지의 '호출 주소'로 모현읍 업소만 받습니다.
+
+```bash
+export DATA_GO_KR_SERVICE_KEY=...    # 공공데이터포털 일반 인증키 (Decoding)
+python -m mohyeon_eats fetch-licenses --kind 유흥주점영업 --endpoint <상세 페이지의 호출 주소>
+python -m mohyeon_eats fetch-licenses --kind 단란주점영업 --endpoint <상세 페이지의 호출 주소>
+```
+
+CSV(한글 열 이름)와 API의 JSON(영문 코드 열 이름) 모두 읽습니다. 통합 이후 열 이름이 바뀌었을 수 있어, 처음 받은 자료로 한 번 확인한 뒤 필요하면 `mohyeon_eats/sources/localdata.py`의 `COLUMN_CANDIDATES`에 이름을 더해 주세요.
 
 키는 환경 변수로만 넘기고 저장소에 올리지 마세요(`.gitignore`에 `.env`가 들어 있어요). 결과는 `data/processed/refresh_report.json`에 저장되고, 다음 build부터 반영됩니다.
 
