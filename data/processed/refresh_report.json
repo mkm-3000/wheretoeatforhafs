@@ -2,7 +2,1244 @@
  "generated": "2026-12-11",
  "kakao": null,
  "naver": {},
- "localdata": {},
+ "localdata": {
+  "10482410": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "성수식당"
+   ],
+   "matched": [
+    {
+     "name": "성수식당",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 외대로54번길 11 (1층 101호)",
+     "biz_type": "한식",
+     "dist_m": 534
+    }
+   ]
+  },
+  "1071176094": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "한솔상회"
+   ],
+   "matched": [
+    {
+     "name": "한솔상회",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 왕담로 160, 1층",
+     "biz_type": "한식",
+     "dist_m": 540
+    }
+   ]
+  },
+  "102959137": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "낙지도가"
+   ],
+   "matched": [
+    {
+     "name": "낙지도가",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 외대로54번길 9 (1층 일부)",
+     "biz_type": "한식",
+     "dist_m": 558
+    }
+   ]
+  },
+  "1695382520": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "예떡분식까페"
+   ],
+   "matched": [
+    {
+     "name": "예떡분식까페",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 백옥대로2332번길 17, 1층 일부(103호)",
+     "biz_type": "분식",
+     "dist_m": 599
+    }
+   ]
+  },
+  "938812683": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "야미마라탕 용인점"
+   ],
+   "matched": [
+    {
+     "name": "야미마라탕 용인점",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 외대로 50, 1층 일부(102호)",
+     "biz_type": "중국식",
+     "dist_m": 642
+    }
+   ]
+  },
+  "1272117891": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "미쳐버린파닭"
+   ],
+   "matched": [
+    {
+     "name": "미쳐버린파닭",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 외대로 50, 2층",
+     "biz_type": "호프/통닭",
+     "dist_m": 642
+    }
+   ]
+  },
+  "2079689863": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "역전우동0410용인외대점"
+   ],
+   "matched": [
+    {
+     "name": "역전우동0410용인외대점",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 외대로 50 (,494-7)",
+     "biz_type": "한식",
+     "dist_m": 642
+    }
+   ]
+  },
+  "15395115": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "뚱바이 춘천집"
+   ],
+   "matched": [
+    {
+     "name": "뚱바이 춘천집",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 외대로 46",
+     "biz_type": "기타",
+     "dist_m": 652
+    }
+   ]
+  },
+  "621243441": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "깡우동 모현외대지점"
+   ],
+   "matched": [
+    {
+     "name": "깡우동 모현외대지점",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 외대로 42-1, 1층 일부",
+     "biz_type": "분식",
+     "dist_m": 657
+    }
+   ]
+  },
+  "18108567": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "샤브향"
+   ],
+   "matched": [
+    {
+     "name": "샤브향",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 외대로 42-1, 2층",
+     "biz_type": "한식",
+     "dist_m": 657
+    }
+   ]
+  },
+  "1484815076": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "선우네철판닭갈비"
+   ],
+   "matched": [
+    {
+     "name": "선우네철판닭갈비",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 백옥대로2332번길 21-25, 1층 일부",
+     "biz_type": "한식",
+     "dist_m": 656
+    }
+   ]
+  },
+  "521315598": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "외대갈매기(본점)"
+   ],
+   "matched": [
+    {
+     "name": "외대갈매기(본점)",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 외대로40번길 4, 2층",
+     "biz_type": "식육(숯불구이)",
+     "dist_m": 667
+    }
+   ]
+  },
+  "9481653": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "치킨마루"
+   ],
+   "matched": [
+    {
+     "name": "치킨마루",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 외대로40번길 4 (1층 101, 102호)",
+     "biz_type": "통닭(치킨)",
+     "dist_m": 667
+    }
+   ]
+  },
+  "314529108": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "이태리식당"
+   ],
+   "matched": [
+    {
+     "name": "이태리식당",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 백옥대로2366번길 9-4, 1층",
+     "biz_type": "경양식",
+     "dist_m": 664
+    }
+   ]
+  },
+  "27524193": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "미가초밥"
+   ],
+   "matched": [
+    {
+     "name": "미가초밥",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 백옥대로2366번길 10 (2층일부)",
+     "biz_type": "일식",
+     "dist_m": 668
+    }
+   ]
+  },
+  "280711596": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "족발예찬 용인모현점"
+   ],
+   "matched": [
+    {
+     "name": "족발예찬 용인모현점",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 외대로40번길 6-4, 102호",
+     "biz_type": "기타",
+     "dist_m": 677
+    }
+   ]
+  },
+  "1145405679": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "고인돌횟집"
+   ],
+   "matched": [
+    {
+     "name": "고인돌횟집",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 외대로26번길 11, 1층",
+     "biz_type": "횟집",
+     "dist_m": 681
+    }
+   ]
+  },
+  "266475046": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "기영이숯불두마리치킨 용인모현점"
+   ],
+   "matched": [
+    {
+     "name": "기영이숯불두마리치킨 용인모현점",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 백옥대로2366번길 8, 1층 일부",
+     "biz_type": "호프/통닭",
+     "dist_m": 682
+    }
+   ]
+  },
+  "841214258": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "진성곱창"
+   ],
+   "matched": [
+    {
+     "name": "진성곱창",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 백옥대로2384번길 20-13 (1층 일부)",
+     "biz_type": "한식",
+     "dist_m": 690
+    }
+   ]
+  },
+  "810808309": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "노랑통닭(용인모현점)"
+   ],
+   "matched": [
+    {
+     "name": "노랑통닭(용인모현점)",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 백옥대로2366번길 9-11, 1층 일부",
+     "biz_type": "호프/통닭",
+     "dist_m": 685
+    }
+   ]
+  },
+  "109299133": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "족보엔곱친구"
+   ],
+   "matched": [
+    {
+     "name": "족보엔곱친구",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 백옥대로2366번길 9-11, 1층 일부",
+     "biz_type": "한식",
+     "dist_m": 685
+    }
+   ]
+  },
+  "2105618159": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "왕십리야채곱창"
+   ],
+   "matched": [
+    {
+     "name": "왕십리야채곱창",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 외대로 36",
+     "biz_type": "기타",
+     "dist_m": 695
+    }
+   ]
+  },
+  "21274954": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "페리카나(모현)"
+   ],
+   "matched": [
+    {
+     "name": "페리카나(모현)",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 외대로 36",
+     "biz_type": "호프/통닭",
+     "dist_m": 695
+    }
+   ]
+  },
+  "944970560": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "맛나옹심이메밀칼국수"
+   ],
+   "matched": [
+    {
+     "name": "맛나옹심이메밀칼국수",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 백옥대로2366번길 7-1, 1층",
+     "biz_type": "한식",
+     "dist_m": 721
+    }
+   ]
+  },
+  "1085450321": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "동해동태찌개전문점"
+   ],
+   "matched": [
+    {
+     "name": "동해동태찌개전문점",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 외대로26번길 3, 1층 일부",
+     "biz_type": "한식",
+     "dist_m": 715
+    }
+   ]
+  },
+  "745740604": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "길동우동 용인외대점"
+   ],
+   "matched": [
+    {
+     "name": "길동우동 용인외대점",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 외대로 32, 1층 일부",
+     "biz_type": "식육(숯불구이)",
+     "dist_m": 737
+    }
+   ]
+  },
+  "968193146": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "이가명동찌개마을"
+   ],
+   "matched": [
+    {
+     "name": "이가명동찌개마을",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 외대로26번길 6 (1층 일부)",
+     "biz_type": "한식",
+     "dist_m": 736
+    }
+   ]
+  },
+  "475295602": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "엄마손칼국수"
+   ],
+   "matched": [
+    {
+     "name": "엄마손칼국수",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 백옥대로2384번길 18 (1층 외1필지)",
+     "biz_type": "한식",
+     "dist_m": 751
+    }
+   ]
+  },
+  "1285676138": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "옛날경성순대국 용인외대점"
+   ],
+   "matched": [
+    {
+     "name": "옛날경성순대국 용인외대점",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 외대로 28, 101호",
+     "biz_type": "한식",
+     "dist_m": 751
+    }
+   ]
+  },
+  "1166203852": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "육본향"
+   ],
+   "matched": [
+    {
+     "name": "육본향",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 외대로 28, 1층 일부(102호, 103호)",
+     "biz_type": "한식",
+     "dist_m": 751
+    }
+   ]
+  },
+  "97665736": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "불닭발동대문엽기떡볶이모현점"
+   ],
+   "matched": [
+    {
+     "name": "불닭발동대문엽기떡볶이모현점",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 백옥대로2384번길 20, 1층",
+     "biz_type": "분식",
+     "dist_m": 756
+    }
+   ]
+  },
+  "927011013": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "피자보이"
+   ],
+   "matched": [
+    {
+     "name": "피자보이",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 외대로26번길 2, 2층 일부",
+     "biz_type": "기타",
+     "dist_m": 771
+    }
+   ]
+  },
+  "1518575461": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "삼부자생고기"
+   ],
+   "matched": [
+    {
+     "name": "삼부자생고기",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 백옥대로 2324",
+     "biz_type": "한식",
+     "dist_m": 780
+    }
+   ]
+  },
+  "12088529": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "고향촌"
+   ],
+   "matched": [
+    {
+     "name": "고향촌",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 백옥대로 2324, 2동, 1층",
+     "biz_type": "한식",
+     "dist_m": 780
+    }
+   ]
+  },
+  "491622311": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "뼈해장국 순대국집"
+   ],
+   "matched": [
+    {
+     "name": "뼈해장국 순대국집",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 백옥대로2384번길 15, 1층 일부",
+     "biz_type": "한식",
+     "dist_m": 787
+    }
+   ]
+  },
+  "647795724": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "로뎀식당"
+   ],
+   "matched": [
+    {
+     "name": "로뎀식당",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 외대로 22, 102호 (원당프라자)",
+     "biz_type": "한식",
+     "dist_m": 794
+    }
+   ]
+  },
+  "1677387588": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "사다하루"
+   ],
+   "matched": [
+    {
+     "name": "사다하루",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 백옥대로2384번길 12, 202호",
+     "biz_type": "기타",
+     "dist_m": 796
+    }
+   ]
+  },
+  "1245898045": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "리오(Rio Burrito)"
+   ],
+   "matched": [
+    {
+     "name": "리오(Rio Burrito)",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 외대로 20",
+     "biz_type": "한식",
+     "dist_m": 814
+    }
+   ]
+  },
+  "248506532": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "병아리김밥 용인외대점"
+   ],
+   "matched": [
+    {
+     "name": "병아리김밥 용인외대점",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 외대로 20, 1층 일부",
+     "biz_type": "분식",
+     "dist_m": 814
+    }
+   ]
+  },
+  "1952523446": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "백채김치찌개용인외대점"
+   ],
+   "matched": [
+    {
+     "name": "백채김치찌개용인외대점",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 백옥대로2384번길 9, 1층 일부(4호)",
+     "biz_type": "한식",
+     "dist_m": 832
+    }
+   ]
+  },
+  "389741177": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "오육점 본점"
+   ],
+   "matched": [
+    {
+     "name": "오육점 본점",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 백옥대로2384번길 9, 1층 일부",
+     "biz_type": "한식",
+     "dist_m": 832
+    }
+   ]
+  },
+  "194667477": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "육회바른연어(모현점)"
+   ],
+   "matched": [
+    {
+     "name": "육회바른연어(모현점)",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 외대로 16 (1층 일부)",
+     "biz_type": "한식",
+     "dist_m": 843
+    }
+   ]
+  },
+  "2128693370": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "교촌치킨용인모현점"
+   ],
+   "matched": [
+    {
+     "name": "교촌치킨용인모현점",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 백옥대로2384번길 21-31, 1층 일부호",
+     "biz_type": "호프/통닭",
+     "dist_m": 852
+    }
+   ]
+  },
+  "597168241": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "모현각"
+   ],
+   "matched": [
+    {
+     "name": "모현각",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 외대로 16 (1층 일부)",
+     "biz_type": "중국식",
+     "dist_m": 843
+    }
+   ]
+  },
+  "190933309": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "하오츠양꼬치"
+   ],
+   "matched": [
+    {
+     "name": "하오츠양꼬치",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 외대로 16 (1층 일부)",
+     "biz_type": "식육(숯불구이)",
+     "dist_m": 843
+    }
+   ]
+  },
+  "1812563143": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "마라장룡&꼬치"
+   ],
+   "matched": [
+    {
+     "name": "마라장룡&꼬치",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 백옥대로2384번길 21-31, 1층 일부",
+     "biz_type": "중국식",
+     "dist_m": 852
+    }
+   ]
+  },
+  "814055467": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "신전떡볶이(용인모현점)"
+   ],
+   "matched": [
+    {
+     "name": "신전떡볶이(용인모현점)",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 백옥대로2384번길 21-31, 1층 일부",
+     "biz_type": "분식",
+     "dist_m": 852
+    }
+   ]
+  },
+  "1064448282": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "역전할머니맥주 용인외대점"
+   ],
+   "matched": [
+    {
+     "name": "역전할머니맥주 용인외대점",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 외대로 16 (1층 일부, 외1필지)",
+     "biz_type": "한식",
+     "dist_m": 843
+    }
+   ]
+  },
+  "52359577": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "우리할매떡볶이 용인모현점"
+   ],
+   "matched": [
+    {
+     "name": "우리할매떡볶이 용인모현점",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 백옥대로2384번길 1, 1층 일부",
+     "biz_type": "분식",
+     "dist_m": 871
+    }
+   ]
+  },
+  "955455327": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "철뚝집"
+   ],
+   "matched": [
+    {
+     "name": "철뚝집",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 백옥대로2384번길 21-26, 1층일부, 102호",
+     "biz_type": "한식",
+     "dist_m": 872
+    }
+   ]
+  },
+  "76043449": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "성화루"
+   ],
+   "matched": [
+    {
+     "name": "성화루",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 백옥대로2384번길 21-41, 1층 일부",
+     "biz_type": "중국식",
+     "dist_m": 890
+    }
+   ]
+  },
+  "611223485": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "제일남원추어탕"
+   ],
+   "matched": [
+    {
+     "name": "제일남원추어탕",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 백옥대로2402번길 13",
+     "biz_type": "한식",
+     "dist_m": 931
+    }
+   ]
+  },
+  "1597675461": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "BHC"
+   ],
+   "matched": [
+    {
+     "name": "BHC",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 외대로 6, 1층 일부",
+     "biz_type": "통닭(치킨)",
+     "dist_m": 942
+    }
+   ]
+  },
+  "1802381888": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "원할머니보쌈용인모현점"
+   ],
+   "matched": [
+    {
+     "name": "원할머니보쌈용인모현점",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 문현로 348, 용인소상공인회관 203호",
+     "biz_type": "한식",
+     "dist_m": 1114
+    }
+   ]
+  },
+  "953201626": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "마미쿡모현점"
+   ],
+   "matched": [
+    {
+     "name": "마미쿡모현점",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 문현로 348, 용인소상공인회관 103호",
+     "biz_type": "한식",
+     "dist_m": 1114
+    }
+   ]
+  },
+  "223510238": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "기울어진뚝배기 용인모현점"
+   ],
+   "matched": [
+    {
+     "name": "기울어진뚝배기 용인모현점",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 갈월로 8, 1층",
+     "biz_type": "한식",
+     "dist_m": 1142
+    }
+   ]
+  },
+  "342894989": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "짬백"
+   ],
+   "matched": [
+    {
+     "name": "짬백",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 갈월로 8, 가동 지면과맞닿은 지하1층",
+     "biz_type": "기타",
+     "dist_m": 1142
+    }
+   ]
+  },
+  "14102480": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "산채가"
+   ],
+   "matched": [
+    {
+     "name": "산채가",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 문현로 337, 1층",
+     "biz_type": "식육(숯불구이)",
+     "dist_m": 1223
+    }
+   ]
+  },
+  "260728463": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "용이네양꼬치"
+   ],
+   "matched": [
+    {
+     "name": "용이네양꼬치",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 백옥대로2432번길 1, 1층 일부",
+     "biz_type": "기타",
+     "dist_m": 1290
+    }
+   ]
+  },
+  "9775541": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "무안막갈비"
+   ],
+   "matched": [
+    {
+     "name": "무안막갈비",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 백옥대로2186번길 11",
+     "biz_type": "한식",
+     "dist_m": 1429
+    }
+   ]
+  },
+  "고기정원": {
+   "state": "closed",
+   "label": "인허가상 폐업 (2024-04-08)",
+   "matched_names": [
+    "고기정원"
+   ],
+   "matched": [
+    {
+     "name": "고기정원",
+     "state": "폐업",
+     "closed_on": "2024-04-08",
+     "address": "경기도 용인시 처인구 모현읍 외대로 16, 1층",
+     "biz_type": "기타",
+     "dist_m": 843
+    }
+   ]
+  },
+  "모현양꼬치": {
+   "state": "closed",
+   "label": "인허가상 폐업 (2024-04-08)",
+   "matched_names": [
+    "모현양꼬치"
+   ],
+   "matched": [
+    {
+     "name": "모현양꼬치",
+     "state": "폐업",
+     "closed_on": "2024-04-08",
+     "address": "경기도 용인시 처인구 모현읍 백옥대로2402번길 13, 1층 (1층 일부)",
+     "biz_type": "식육(숯불구이)",
+     "dist_m": 931
+    }
+   ]
+  },
+  "보쌈주는 족발집": {
+   "state": "closed",
+   "label": "인허가상 폐업 (2026-01-06)",
+   "matched_names": [
+    "보쌈주는족발집(용인외대점)"
+   ],
+   "matched": [
+    {
+     "name": "보쌈주는족발집(용인외대점)",
+     "state": "폐업",
+     "closed_on": "2026-01-06",
+     "address": "경기도 용인시 처인구 모현읍 외대로 42-1, 1층 일부",
+     "biz_type": "기타",
+     "dist_m": 657
+    }
+   ]
+  },
+  "상원중식": {
+   "state": "closed",
+   "label": "인허가상 폐업 (2026-04-27)",
+   "matched_names": [
+    "상원"
+   ],
+   "matched": [
+    {
+     "name": "상원",
+     "state": "폐업",
+     "closed_on": "2026-04-27",
+     "address": "경기도 용인시 처인구 모현읍 백옥대로2384번길 21-41, 1층",
+     "biz_type": "중국식",
+     "dist_m": 890
+    }
+   ]
+  },
+  "이백장": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "이백장돈가스"
+   ],
+   "matched": [
+    {
+     "name": "이백장돈가스",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 외대로 42-1 (외2필지 1층)",
+     "biz_type": "경양식",
+     "dist_m": 657
+    }
+   ]
+  },
+  "전설의치킨": {
+   "state": "closed",
+   "label": "인허가상 폐업 (2025-06-27)",
+   "matched_names": [
+    "전설의치킨 모현외대점"
+   ],
+   "matched": [
+    {
+     "name": "전설의치킨 모현외대점",
+     "state": "폐업",
+     "closed_on": "2025-06-27",
+     "address": "경기도 용인시 처인구 모현읍 백옥대로2384번길 9, 1층 일부",
+     "biz_type": "호프/통닭",
+     "dist_m": 832
+    }
+   ]
+  },
+  "중앙정육점식당": {
+   "state": "closed",
+   "label": "인허가상 폐업 (2025-02-28)",
+   "matched_names": [
+    "중앙정육점식당"
+   ],
+   "matched": [
+    {
+     "name": "중앙정육점식당",
+     "state": "폐업",
+     "closed_on": "2025-02-28",
+     "address": "경기도 용인시 처인구 모현읍 외대로 28",
+     "biz_type": "식육(숯불구이)",
+     "dist_m": 751
+    }
+   ]
+  },
+  "진성부대찌개": {
+   "state": "closed",
+   "label": "인허가상 폐업 (2025-07-02)",
+   "matched_names": [
+    "진성부대찌개"
+   ],
+   "matched": [
+    {
+     "name": "진성부대찌개",
+     "state": "폐업",
+     "closed_on": "2025-07-02",
+     "address": "경기도 용인시 처인구 모현읍 백옥대로2384번길 21-31, 1층 일부호",
+     "biz_type": "한식",
+     "dist_m": 852
+    }
+   ]
+  },
+  "호가그릴": {
+   "state": "open",
+   "label": "인허가상 영업 중",
+   "alcohol_biz_type": null,
+   "matched_names": [
+    "호가그릴"
+   ],
+   "matched": [
+    {
+     "name": "호가그릴",
+     "state": "영업/정상",
+     "closed_on": "",
+     "address": "경기도 용인시 처인구 모현읍 백옥대로2384번길 21-8",
+     "biz_type": "한식",
+     "dist_m": 785
+    }
+   ]
+  }
+ },
+ "coordinate_fit_points": 60,
  "adult_venues": [
   {
    "name": "팡팡",
@@ -34,7 +1271,8 @@
  ],
  "license_files": [
   "식품_유흥주점영업_경기용인시.csv",
-  "식품_단란주점영업_경기용인시.csv"
+  "식품_단란주점영업_경기용인시.csv",
+  "식품_일반음식점_경기용인시.csv"
  ],
  "same_building": {
   "1245898045": [

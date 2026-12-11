@@ -32,6 +32,8 @@ COLUMN_CANDIDATES = {
     "addr_road": ["도로명전체주소", "도로명주소", "ROAD_NM_ADDR", "rdnWhlAddr"],
     "biz_type": ["업태구분명", "위생업태명", "BZSTAT_SE_NM", "uptaeNm"],
     "opened_on": ["인허가일자", "LCPMT_YMD", "apvPermYmd"],
+    "x": ["좌표정보(X)", "좌표정보(x)", "CRD_INFO_X", "x"],
+    "y": ["좌표정보(Y)", "좌표정보(y)", "CRD_INFO_Y", "y"],
     "updated_at": ["데이터갱신시점", "DAT_UPDT_PNT", "updateDt"],
 }
 
@@ -39,7 +41,8 @@ COLUMN_CANDIDATES = {
 STATE_CODES = {"01": "영업/정상", "02": "휴업", "03": "폐업", "04": "취소/말소/만료/정지/중지", "05": "제외/삭제/전출"}
 
 ADULT_SERVICES = ("유흥주점", "단란주점")
-ALCOHOL_BIZ_TYPES = ("호프", "감성주점", "정종", "대포집", "소주방", "라이브카페", "룸살롱", "노래")
+# 술집으로 보는 업태. '호프/통닭'은 치킨집이 대부분 이 업태로 등록돼 있어 넣지 않습니다.
+ALCOHOL_BIZ_TYPES = ("감성주점", "정종", "대포집", "소주방", "라이브카페", "룸살롱", "노래")
 
 
 def _open(path: Path):
@@ -90,6 +93,13 @@ def _records(path: Path) -> list[dict]:
         return list(csv.DictReader(f))
 
 
+def _num(v: str) -> float | None:
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
 def load(paths: list[Path], area_keyword: str = "모현읍") -> list[dict]:
     rows = []
     for p in paths:
@@ -114,33 +124,43 @@ def load(paths: list[Path], area_keyword: str = "모현읍") -> list[dict]:
                 "biz_type": get("biz_type"),
                 "opened_on": get("opened_on"),
                 "updated_at": get("updated_at"),
+                "x": _num(get("x")),
+                "y": _num(get("y")),
             })
     return rows
 
 
 def _norm(s: str) -> str:
-    s = re.sub(r"\(.*?\)|\s+|용인|모현|외대|본점|점$", "", s or "")
-    return s.lower()
+    """상호에서 괄호 속 지점명과 끝의 '…점' 지점 표기, 띄어쓰기를 지웁니다.
+    '냉면 불타오르냉 용인모현점' → '냉면불타오르냉', '보쌈주는족발집(용인외대점)' → '보쌈주는족발집'"""
+    s = re.sub(r"\(.*?\)", "", s or "").strip()
+    toks = s.split()
+    while len(toks) > 1 and toks[-1].endswith("점"):
+        toks.pop()
+    return "".join(toks).lower()
 
 
-def match(name: str, address: str | None, rows: list[dict]) -> list[dict]:
-    """이름(지점명 제외)이 겹치고, 주소가 있으면 도로명이 같은 행을 찾습니다."""
-    key = _norm(name.split(" ")[0])
+def match(name: str, address: str | None, rows: list[dict], max_dist_m: int | None = None) -> list[dict]:
+    """같은 가게로 볼 인허가 행을 찾습니다.
+
+    - 주소를 아는 가게: 이름이 겹치고 같은 건물(도로명+번호)인 행만
+    - 주소를 모르는 가게(지도에서 못 찾은 곳): 이름이 겹치고 학교에서 max_dist_m 안인 행
+    """
+    key = _norm(name)
     if len(key) < 2:
         return []
-    road = None
-    if address:
-        m = re.search(r"([가-힣0-9]+(로|길)\s*[0-9-]+)", address)
-        road = m.group(1).replace(" ", "") if m else None
+    building = building_key(address)
     out = []
     for r in rows:
         rn = _norm(r["name"])
-        if key in rn or (len(rn) >= 2 and rn in key):
-            # 같은 이름이라도 도로명이 다르면서 영업 중이면 다른 지점으로 봅니다.
-            # 폐업한 행은 옛 자리일 수 있어 남겨 둡니다.
-            if road and road not in r["address"].replace(" ", "") and r["state"].startswith("영업"):
+        if not rn or not (key in rn or rn in key):
+            continue
+        if building:
+            if building_key(r["address"]) != building:
                 continue
-            out.append(r)
+        elif max_dist_m is not None and r.get("dist_m") is not None and r["dist_m"] > max_dist_m:
+            continue
+        out.append(r)
     return out
 
 
@@ -182,3 +202,20 @@ def adult_venues(rows: list[dict]) -> list[dict]:
             out.append({"name": r["name"], "service": r["service"], "state": r["state"], "biz_type": r["biz_type"],
                         "address": r["address"], "building": building_key(r["address"]), "opened_on": r["opened_on"]})
     return out
+
+
+def fit_affine(pairs: list[tuple[float, float, float, float]]):
+    """인허가 자료 좌표(EPSG:5174, 미터)를 위경도로 바꾸는 식을, 위치를 아는 가게들로 맞춥니다.
+
+    pairs: (x, y, 위도, 경도). 모현읍처럼 좁은 범위에서는 1차식(평행이동·회전·축척)으로 충분히 맞아요.
+    점이 3개 미만이면 None.
+    """
+    if len(pairs) < 3:
+        return None
+    import numpy as np
+    a = np.array([[x, y, 1.0] for x, y, _, _ in pairs])
+    lat = np.array([p[2] for p in pairs])
+    lon = np.array([p[3] for p in pairs])
+    clat, *_ = np.linalg.lstsq(a, lat, rcond=None)
+    clon, *_ = np.linalg.lstsq(a, lon, rcond=None)
+    return lambda x, y: (float(clat @ [x, y, 1.0]), float(clon @ [x, y, 1.0]))

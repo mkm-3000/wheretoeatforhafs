@@ -146,13 +146,13 @@ class SourcesTest(unittest.TestCase):
             {"name": "밤하늘", "service": "유흥주점영업", "state": "영업/정상", "state_detail": "영업", "closed_on": "",
              "pause_from": "", "pause_to": "", "address": "경기도 용인시 처인구 모현읍 외대로 12", "biz_type": ""},
             {"name": "한솔상회", "service": "일반음식점", "state": "영업/정상", "state_detail": "영업", "closed_on": "",
-             "pause_from": "", "pause_to": "", "address": "경기도 용인시 처인구 모현읍 왕담로 160", "biz_type": "호프/통닭"},
+             "pause_from": "", "pause_to": "", "address": "경기도 용인시 처인구 모현읍 왕담로 160", "biz_type": "정종/대포집/소주방"},
         ]
         self.assertEqual(localdata.verdict(localdata.match("호가그릴", None, rows))["state"], "closed")
         self.assertEqual(localdata.verdict(localdata.match("밤하늘", None, rows))["state"], "adult_venue")
         v = localdata.verdict(localdata.match("한솔상회", "경기 용인시 처인구 모현읍 왕담로 160", rows))
         self.assertEqual(v["state"], "open")
-        self.assertEqual(v["alcohol_biz_type"], "호프/통닭")
+        self.assertEqual(v["alcohol_biz_type"], "정종/대포집/소주방")
 
 
 class PortalFormatTest(unittest.TestCase):
@@ -280,3 +280,31 @@ class WebParityTest(unittest.TestCase):
             if r.get("kakao_id"):
                 py = assess.score(r, "teacher", 6, "토", "19:00", 120)["score"]
                 self.assertAlmostEqual(py, js[r["kakao_id"]], delta=0.11, msg=r["name"])
+
+
+class LicenseMatchTest(unittest.TestCase):
+    def _row(self, name, state, addr, dist=None, biz="한식"):
+        return {"name": name, "service": "일반음식점", "state": state, "state_detail": "", "closed_on": "2025-01-01" if state == "폐업" else "",
+                "pause_from": "", "pause_to": "", "address": addr, "biz_type": biz, "dist_m": dist}
+
+    def test_branch_suffix_and_building(self):
+        rows = [self._row("팔당냉면", "폐업", "경기도 용인시 처인구 모현읍 오포로 91", 7000),
+                self._row("냉면불타오르냉", "영업/정상", "경기도 용인시 처인구 모현읍 백옥대로2384번길 9", 830)]
+        m = localdata.match("냉면 불타오르냉 용인모현점", "경기 용인시 처인구 모현읍 백옥대로2384번길 9", rows)
+        self.assertEqual([r["name"] for r in m], ["냉면불타오르냉"], "'냉면'만 같은 다른 가게를 잡으면 안 돼요")
+
+    def test_missing_place_uses_distance_limit(self):
+        rows = [self._row("큰맘할매순대국", "영업/정상", "경기도 용인시 처인구 모현읍 오포로 101", 7023)]
+        self.assertEqual(localdata.match("큰맘할매순대국", None, rows, 2500), [])
+
+    def test_hof_chicken_is_not_a_bar(self):
+        rows = [self._row("페리카나", "영업/정상", "경기도 용인시 처인구 모현읍 외대로 36", 690, "호프/통닭")]
+        v = localdata.verdict(localdata.match("페리카나 모현점", "경기 용인시 처인구 모현읍 외대로 36", rows))
+        self.assertEqual(v["state"], "open")
+        self.assertIsNone(v["alcohol_biz_type"])
+
+    def test_affine_fit(self):
+        f = localdata.fit_affine([(0, 0, 37.0, 127.0), (1000, 0, 37.0, 127.011), (0, 1000, 37.009, 127.0)])
+        la, lo = f(500, 500)
+        self.assertAlmostEqual(la, 37.0045, places=4)
+        self.assertAlmostEqual(lo, 127.0055, places=4)

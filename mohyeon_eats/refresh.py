@@ -45,6 +45,23 @@ def run(records: list[dict], localdata_paths: list[Path] | None = None, as_of: d
     if localdata_paths:
         from .sources import localdata
         rows = localdata.load(localdata_paths)
+        # 위치를 아는 가게(이름·건물이 같은 행)로 좌표 변환식을 맞춰 모든 행에 학교까지 거리를 붙입니다
+        from . import geo
+        pairs = []
+        for r in records:
+            if r.get("lat") and r.get("address"):
+                b = localdata.building_key(r["address"])
+                for m in localdata.match(r["name"], r["address"], rows):
+                    if m["x"] and m["y"] and localdata.building_key(m["address"]) == b:
+                        pairs.append((m["x"], m["y"], r["lat"], r["lon"]))
+                        break
+        to_wgs = localdata.fit_affine(pairs)
+        if to_wgs:
+            for row in rows:
+                if row["x"] and row["y"]:
+                    la, lo = to_wgs(row["x"], row["y"])
+                    row["dist_m"] = geo.from_school_m(la, lo)
+        report["coordinate_fit_points"] = len(pairs)
         venues = localdata.adult_venues(rows)
         report["adult_venues"] = venues
         report["license_files"] = [Path(p).name for p in localdata_paths]
@@ -59,9 +76,15 @@ def run(records: list[dict], localdata_paths: list[Path] | None = None, as_of: d
                 report["same_building"][r.get("kakao_id") or r["name"]] = [
                     {"name": v["name"], "service": v["service"], "address": v["address"]} for v in by_building[b]]
         for r in records:
-            v = localdata.verdict(localdata.match(r["name"], r.get("address"), rows))
+            # 주소를 모르는 가게(지도에서 못 찾은 곳)는 학교 2.5km 안의 같은 이름만 같은 가게로 봅니다
+            limit = None if r.get("address") else 2500
+            v = localdata.verdict(localdata.match(r["name"], r.get("address"), rows, limit))
             if v:
-                v = {k: val for k, val in v.items() if k != "rows"} | {"matched_names": sorted({x["name"] for x in v["rows"]})}
+                v = {k: val for k, val in v.items() if k != "rows"} | {
+                    "matched_names": sorted({x["name"] for x in v["rows"]}),
+                    "matched": [{"name": x["name"], "state": x["state"], "closed_on": x["closed_on"],
+                                 "address": x["address"].split(" 경기도")[0], "biz_type": x["biz_type"],
+                                 "dist_m": x.get("dist_m")} for x in v["rows"]][:5]}
                 report["localdata"][r.get("kakao_id") or r["name"]] = v
     return report
 
