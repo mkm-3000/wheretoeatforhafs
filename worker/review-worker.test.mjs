@@ -1,7 +1,8 @@
 // 실행: node --test worker/review-worker.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
-import worker, { validate, issueBody } from "./review-worker.js";
+import worker from "./review-worker.js";
+const { validate, issueBody } = worker._test;
 
 const env = { GITHUB_TOKEN: "t", REPO: "mkm-3000/wheretoeatforhafs", ALLOWED_ORIGIN: "https://mkm-3000.github.io" };
 const good = { kakao_id: "1245898045", name: "리오브리또", rating: 5, people: 6, cost: "9,000", seating: "편했다",
@@ -50,4 +51,10 @@ test("미리 확인 요청(OPTIONS)에 CORS 머리글로 답한다", async () =>
   const r = await worker.fetch(req(null, "https://mkm-3000.github.io", "OPTIONS"), env);
   assert.equal(r.status, 204);
   assert.equal(r.headers.get("Access-Control-Allow-Origin"), "https://mkm-3000.github.io");
+});
+
+test("Cloudflare 진입점 규칙: default 하나만 내보낸다", async () => {
+  const mod = await import("./review-worker.js");
+  assert.deepEqual(Object.keys(mod), ["default"]);
+  assert.equal(typeof mod.default.fetch, "function");
 });

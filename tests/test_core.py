@@ -434,9 +434,9 @@ class WorkerTest(unittest.TestCase):
             self.skipTest("node 없음")
         root = build.ROOT
         subprocess.run(["node", "--test", str(root / "worker" / "review-worker.test.mjs")], check=True, capture_output=True)
-        script = ("import('" + (root / "worker" / "review-worker.js").as_uri() + "').then(m=>{const v=m.validate({kakao_id:'1245898045',"
+        script = ("import('" + (root / "worker" / "review-worker.js").as_uri() + "').then(m=>{const t=m.default._test;const v=t.validate({kakao_id:'1245898045',"
                   "name:'리오브리또',rating:4,people:7,cost:'12000',seating:'편했다',vibe:'술손님 많았다',visited:'2026-10',"
-                  "text:'여럿이 가기 좋아요',hp:'',elapsed:9000});process.stdout.write(m.issueBody(v.clean))})")
+                  "text:'여럿이 가기 좋아요',hp:'',elapsed:9000});process.stdout.write(t.issueBody(v.clean))})")
         body = subprocess.run(["node", "--input-type=module", "-e", script], check=True, capture_output=True, text=True).stdout
         from mohyeon_eats import community
         f = community.parse_body(body)

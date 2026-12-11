@@ -31,7 +31,7 @@ function json(body, status, headers) {
   return new Response(JSON.stringify(body), { status, headers: h });
 }
 
-export function validate(d) {
+function validate(d) {
   const errors = [];
   if (!d || typeof d !== "object") return { errors: ["형식이 올바르지 않아요."] };
   if (d.hp) errors.push("자동 입력으로 보여요.");
@@ -55,7 +55,7 @@ export function validate(d) {
   return { errors, clean: { kakaoId, name, rating, people, cost, seating, vibe, visited, text } };
 }
 
-export function issueBody(c) {
+function issueBody(c) {
   const stars = "★".repeat(c.rating);
   return [
     "### 가게", "", c.name, "",
@@ -78,7 +78,10 @@ async function hashIp(ip) {
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 32);
 }
 
+// Cloudflare Workers는 이 파일에서 내보낸(export) 것을 Worker 진입점으로 해석해요.
+// 그래서 default 하나만 내보내고, 테스트용 함수는 함수가 아닌 객체(_test) 안에 넣어 둡니다.
 export default {
+  _test: { validate, issueBody },
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
     const h = cors(env, origin);
