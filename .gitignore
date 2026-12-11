@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.env
+data/localdata/*.csv
+data/processed/refresh_report.json
+data/processed/standalone.html

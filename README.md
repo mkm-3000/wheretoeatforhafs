@@ -97,18 +97,16 @@ docs/                  GitHub Pages 웹페이지 (index.html, score.js, data.js)
 tests/                 테스트
 ```
 
-## GitHub에 올리고 웹페이지 공개하기
+## 저장소와 웹페이지
+
+- 저장소: https://github.com/mkm-3000/wheretoeatforhafs
+- 웹페이지: https://mkm-3000.github.io/wheretoeatforhafs/ (GitHub Pages, `main` 브랜치의 `/docs` 폴더)
 
 ```bash
-git init
-git add .
-git commit -m "모현 회식 맛집 찾기 첫 버전"
-git branch -M main
-git remote add origin https://github.com/<내 아이디>/mohyeon-eats.git
-git push -u origin main
+git clone https://github.com/mkm-3000/wheretoeatforhafs.git
+cd wheretoeatforhafs
+python -m mohyeon_eats recommend
 ```
-
-저장소 **Settings → Pages**에서 Branch를 `main`, 폴더를 `/docs`로 고르면 웹페이지가 공개됩니다.
 
 ## 만든 방법
 
