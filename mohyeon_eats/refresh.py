@@ -1,0 +1,104 @@
+"""공식 API와 공공데이터로 데이터를 다시 확인합니다.
+
+    python -m mohyeon_eats refresh --localdata data/localdata/*.csv
+
+- KAKAO_REST_API_KEY 가 있으면: 학교 반경 안 음식점을 새로 찾고, 기존 가게가 지도에 남아 있는지 봅니다.
+- NAVER_CLIENT_ID / NAVER_CLIENT_SECRET 가 있으면: 가게별 최근 블로그 후기 날짜와 '폐업' 언급을 셉니다.
+- --localdata 로 인허가 CSV를 주면: 영업·휴업·폐업과 유흥·단란주점 여부를 확인합니다.
+
+결과는 data/processed/refresh_report.json 에 저장되고, build 할 때 반영됩니다.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+from datetime import date
+from pathlib import Path
+
+from . import assess
+
+
+def run(records: list[dict], localdata_paths: list[Path] | None = None, as_of: date | None = None,
+        kakao_key: str | None = None, naver_id: str | None = None, naver_secret: str | None = None) -> dict:
+    as_of = as_of or date.today()
+    report: dict = {"generated": as_of.isoformat(), "kakao": None, "naver": {}, "localdata": {}}
+
+    if kakao_key:
+        from .sources import kakao_local
+        found = kakao_local.discover(kakao_key)
+        known = {r["kakao_id"] for r in records if r.get("kakao_id")}
+        report["kakao"] = {
+            "new_candidates": [v for k, v in found.items() if k not in known],
+            "delisted": [r["kakao_id"] for r in records
+                         if r.get("kakao_id") and r["kakao_id"] not in found
+                         and not kakao_local.still_listed(kakao_key, r["kakao_id"], r["name"])],
+        }
+
+    if naver_id and naver_secret:
+        from .sources import naver_blog
+        for r in records:
+            q = f"{r['name'].split(' ')[0]} 모현"
+            items = naver_blog.search(naver_id, naver_secret, q)
+            report["naver"][r.get("kakao_id") or r["name"]] = naver_blog.activity(items, r["name"], as_of)
+
+    if localdata_paths:
+        from .sources import localdata
+        rows = localdata.load(localdata_paths)
+        for r in records:
+            v = localdata.verdict(localdata.match(r["name"], r.get("address"), rows))
+            if v:
+                v = {k: val for k, val in v.items() if k != "rows"} | {"matched_names": sorted({x["name"] for x in v["rows"]})}
+                report["localdata"][r.get("kakao_id") or r["name"]] = v
+    return report
+
+
+def apply_report(records: list[dict], report: dict) -> None:
+    """refresh 결과를 각 가게 판단에 덧붙입니다. 공식 인허가 자료가 지도·후기보다 우선합니다."""
+    delisted = set((report.get("kakao") or {}).get("delisted") or [])
+    for r in records:
+        key = r.get("kakao_id") or r["name"]
+        nv = (report.get("naver") or {}).get(key)
+        if nv:
+            r["naver_blog"] = nv
+            if nv.get("latest_post") and (not r.get("last_blog") or nv["latest_post"] > r["last_blog"]):
+                r["last_blog"] = nv["latest_post"]
+            if nv.get("closed_mentions"):
+                r.setdefault("mentions", {})["closed"] = (r.get("mentions") or {}).get("closed", 0) + nv["closed_mentions"]
+            if r.get("match") not in ("not_found", "street_vendor"):
+                r["status"] = assess.status(r, date.fromisoformat(report["generated"]))
+        if key in delisted:
+            r["status"] = {"code": "check", "label": "지도에서 내려감 · 확인 필요",
+                           "evidence": r["status"]["evidence"] + ["다시 확인했을 때 카카오맵에서 찾을 수 없었어요."]}
+        ld = (report.get("localdata") or {}).get(key)
+        if not ld:
+            continue
+        r["license"] = ld
+        ev = r["status"]["evidence"] + [f"공식 인허가 자료: {ld['label']} (일치한 상호: {', '.join(ld['matched_names'])})"]
+        if ld["state"] == "adult_venue":
+            r["alcohol"] = {"level": "focused", "label": "유흥·단란주점 · 청소년 출입 불가",
+                            "evidence": [f"공식 인허가 자료에 {ld['label']}로 등록돼 있어요."]}
+        elif ld["state"] == "closed":
+            r["status"] = {"code": "closed", "label": ld["label"], "evidence": ev}
+        elif ld["state"] == "paused":
+            r["status"] = {"code": "paused", "label": ld["label"], "evidence": ev}
+        elif ld["state"] == "open":
+            if r["status"]["code"] == "missing":
+                r["status"] = {"code": "check", "label": "지도엔 없지만 인허가상 영업 중", "evidence": ev}
+            else:
+                r["status"]["evidence"] = ev
+            if ld.get("alcohol_biz_type"):
+                r["alcohol"] = {"level": "focused", "label": f"인허가 업태 '{ld['alcohol_biz_type']}' · 술집으로 봄",
+                                "evidence": [f"공식 인허가 자료의 업태가 '{ld['alcohol_biz_type']}'예요."]}
+
+
+def main(localdata_paths: list[str]) -> Path:
+    from .build import OUT, main as build_main
+    records = build_main()
+    report = run(records, [Path(p) for p in localdata_paths] if localdata_paths else None, as_of=date.today(),
+                 kakao_key=os.environ.get("KAKAO_REST_API_KEY"),
+                 naver_id=os.environ.get("NAVER_CLIENT_ID"), naver_secret=os.environ.get("NAVER_CLIENT_SECRET"))
+    path = OUT / "refresh_report.json"
+    path.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    build_main()
+    return path

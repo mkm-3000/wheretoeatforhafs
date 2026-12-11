@@ -1,0 +1,231 @@
+"""원자료(data/raw, data/seed_guide.csv)를 읽어 데이터베이스와 웹페이지용 데이터를 만듭니다."""
+
+from __future__ import annotations
+
+import csv
+import json
+import sqlite3
+from pathlib import Path
+
+from . import assess, config, geo
+
+ROOT = Path(__file__).resolve().parent.parent
+RAW = ROOT / "data" / "raw"
+OUT = ROOT / "data" / "processed"
+DOCS = ROOT / "docs"
+
+FACILITY_WORDS = {"단체석", "프라이빗룸", "유아의자", "키즈메뉴", "장애인 시설", "반려동물 동반", "채식 메뉴", "바테이블"}
+
+
+def _kv_counts(text: str, numeric_tail: bool = True) -> dict:
+    out = {}
+    for tok in (text or "").split(","):
+        tok = tok.strip()
+        if not tok:
+            continue
+        i = len(tok)
+        while i > 0 and tok[i - 1].isdigit():
+            i -= 1
+        if i < len(tok):
+            out[tok[:i]] = int(tok[i:])
+    return out
+
+
+def _blog_summary(text: str) -> dict:
+    out = {}
+    for part in (text or "").split("|"):
+        if not part.startswith("#") or ":" not in part:
+            continue
+        key, _, vals = part[1:].partition(":")
+        out[key.strip()] = [v.strip() for v in vals.split(",") if v.strip()]
+    return out
+
+
+def load_details(path: Path) -> dict[str, dict]:
+    recs = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        (kid, name, cat, hrs, store, good, menu_s, rating, nrev, kw, last_r, last_b, bsum, mention) = json.loads(line)
+        parts = [p.strip() for p in (store or "").split("/") if p.strip()]
+        facilities = [p for p in parts if p in FACILITY_WORDS]
+        parking = [p for p in parts if p not in FACILITY_WORDS]
+        hours_notes = [p for p in (hrs or "").split(";") if p.strip().startswith("※")]
+        recs[kid] = {
+            "kakao_id": kid,
+            "name": name,
+            "category": cat,
+            "hours": hrs or None,
+            "facilities": facilities,
+            "parking": "; ".join(parking) or None,
+            "good_price_shop": bool(good),
+            "menu": menu_s or None,
+            "rating": rating,
+            "rating_count": nrev,
+            "review_keywords": _kv_counts(kw),
+            "last_review": last_r,
+            "last_blog": last_b,
+            "blog_summary": _blog_summary(bsum),
+            "mentions": _kv_counts(mention),
+            "delivery_suspect": any("요기요" in n for n in hours_notes) and rating is None,
+            "kakao_url": f"https://place.map.kakao.com/{kid}",
+        }
+    return recs
+
+
+def load_geo(path: Path) -> dict[str, dict]:
+    out = {}
+    with path.open(encoding="utf-8") as f:
+        for row in csv.DictReader(f, delimiter="|"):
+            out[row["kakao_id"]] = row
+    return out
+
+
+def load_guide(path: Path) -> list[dict]:
+    with path.open(encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def assemble(details: dict, geos: dict, guide: list[dict], as_of=config.DATA_AS_OF) -> list[dict]:
+    by_id = {g["kakao_id"]: g for g in guide if g["kakao_id"]}
+    records = []
+    for kid, d in details.items():
+        rec = dict(d)
+        g = by_id.get(kid)
+        rec["source"] = "guide" if g else "discovered"
+        rec["match"] = g["match"] if g else "discovered"
+        rec["guide"] = {"name": g["guide_name"], "section": g["section"], "note": g["guide_note"]} if g else None
+        geo_row = geos.get(kid)
+        if geo_row:
+            lat, lon = float(geo_row["lat"]), float(geo_row["lon"])
+            rec.update({
+                "lat": lat, "lon": lon,
+                "address": "경기 용인시 처인구 모현읍 " + geo_row["road_address"],
+                "tel": geo_row["tel"] or None,
+                "kakao_group": geo_row["kakao_group"] or None,
+                "pay_options": [p for p in geo_row["pay_keywords"].split(";") if p],
+            })
+            rec["distance_m"] = geo.from_school_m(lat, lon)
+            rec["walk_min"] = geo.walk_minutes(rec["distance_m"])
+        records.append(assess.enrich(rec, as_of))
+    for g in guide:
+        if g["kakao_id"]:
+            continue
+        rec = {"kakao_id": None, "name": g["guide_name"], "source": "guide", "match": g["match"],
+               "guide": {"name": g["guide_name"], "section": g["section"], "note": g["guide_note"]}}
+        records.append(assess.enrich(rec, as_of))
+    records.sort(key=lambda r: (r.get("distance_m") is None, r.get("distance_m") or 0, r["name"]))
+    return records
+
+
+FLAT_COLUMNS = [
+    "kakao_id", "name", "source", "category", "address", "tel", "lat", "lon", "distance_m", "walk_min",
+    "status_code", "status_label", "capacity_level", "capacity_label", "alcohol_level", "alcohol_label",
+    "est_per_person", "price_band", "weekday_close", "closed_days", "hours", "rating", "rating_count",
+    "last_review", "last_blog", "facilities", "parking", "pay_options", "good_price_shop", "guide_section",
+    "guide_note", "kakao_url",
+]
+
+
+def flatten(r: dict) -> dict:
+    return {
+        "kakao_id": r.get("kakao_id"), "name": r["name"], "source": r["source"],
+        "category": r.get("category"), "address": r.get("address"), "tel": r.get("tel"),
+        "lat": r.get("lat"), "lon": r.get("lon"), "distance_m": r.get("distance_m"), "walk_min": r.get("walk_min"),
+        "status_code": r["status"]["code"], "status_label": r["status"]["label"],
+        "capacity_level": r["capacity"]["level"], "capacity_label": r["capacity"]["label"],
+        "alcohol_level": r["alcohol"]["level"], "alcohol_label": r["alcohol"]["label"],
+        "est_per_person": r["estimate"]["per_person"], "price_band": r["estimate"]["band"],
+        "weekday_close": r.get("weekday_close"), "closed_days": r.get("closed_days"), "hours": r.get("hours"),
+        "rating": r.get("rating"), "rating_count": r.get("rating_count"),
+        "last_review": r.get("last_review"), "last_blog": r.get("last_blog"),
+        "facilities": ", ".join(r.get("facilities") or []), "parking": r.get("parking"),
+        "pay_options": ", ".join(r.get("pay_options") or []), "good_price_shop": int(bool(r.get("good_price_shop"))),
+        "guide_section": (r.get("guide") or {}).get("section"), "guide_note": (r.get("guide") or {}).get("note"),
+        "kakao_url": r.get("kakao_url"),
+    }
+
+
+def write_csv(records: list[dict], path: Path) -> None:
+    with path.open("w", encoding="utf-8-sig", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=FLAT_COLUMNS)
+        w.writeheader()
+        for r in records:
+            w.writerow(flatten(r))
+
+
+def write_sqlite(records: list[dict], path: Path) -> None:
+    from . import menu as menu_mod
+
+    if path.exists():
+        path.unlink()
+    con = sqlite3.connect(path)
+    cols = ", ".join(f'"{c}"' for c in FLAT_COLUMNS)
+    con.execute(f"CREATE TABLE restaurants (id INTEGER PRIMARY KEY, {cols})")
+    con.execute("CREATE TABLE menu_items (restaurant_id INTEGER, name TEXT, price INTEGER)")
+    con.execute("CREATE TABLE review_keywords (restaurant_id INTEGER, keyword TEXT, votes INTEGER)")
+    con.execute("CREATE TABLE evidence (restaurant_id INTEGER, aspect TEXT, text TEXT)")
+    for i, r in enumerate(records, 1):
+        flat = flatten(r)
+        con.execute(f"INSERT INTO restaurants VALUES (?, {', '.join('?' for _ in FLAT_COLUMNS)})",
+                    [i] + [flat[c] for c in FLAT_COLUMNS])
+        for it in menu_mod.parse(r.get("menu")):
+            con.execute("INSERT INTO menu_items VALUES (?,?,?)", (i, it.name, it.price))
+        for k, v in (r.get("review_keywords") or {}).items():
+            con.execute("INSERT INTO review_keywords VALUES (?,?,?)", (i, k, v))
+        for aspect in ("status", "capacity", "alcohol"):
+            for t in r[aspect]["evidence"]:
+                con.execute("INSERT INTO evidence VALUES (?,?,?)", (i, aspect, t))
+        con.execute("INSERT INTO evidence VALUES (?,?,?)", (i, "price", r["estimate"]["method"]))
+    con.execute("""CREATE VIEW club_dinner_candidates AS
+        SELECT name, category, walk_min, est_per_person, capacity_label, weekday_close, status_label, tel
+        FROM restaurants
+        WHERE status_code IN ('active','likely') AND alcohol_level != 'focused'
+          AND capacity_level IN ('confirmed','likely')
+        ORDER BY walk_min""")
+    con.commit()
+    con.close()
+
+
+def page_payload(records: list[dict]) -> dict:
+    return {
+        "generated": config.DATA_AS_OF.isoformat(),
+        "school": {"name": config.SCHOOL_NAME, "lat": config.SCHOOL_LAT, "lon": config.SCHOOL_LON},
+        "payers": {k: {"label": m.label, "budget": m.budget_per_person, "exclude_alcohol_heavy": m.exclude_alcohol_heavy, "note": m.note}
+                   for k, m in config.PAYER_MODES.items()},
+        "weights": config.Weights().__dict__,
+        "restaurants": records,
+    }
+
+
+def write_page_data(records: list[dict], docs: Path) -> None:
+    payload = json.dumps(page_payload(records), ensure_ascii=False, separators=(",", ":"))
+    (docs / "data.js").write_text("window.MOHYEON_DATA=" + payload + ";\n", encoding="utf-8")
+    template = (docs / "index.html").read_text(encoding="utf-8")
+    scorer = (docs / "score.js").read_text(encoding="utf-8")
+    standalone = template.replace('<script src="data.js"></script>', "<script>window.MOHYEON_DATA=" + payload.replace("</", "<\\/") + ";</script>")
+    standalone = standalone.replace('<script src="score.js"></script>', "<script>" + scorer + "</script>")
+    (OUT / "standalone.html").write_text(standalone, encoding="utf-8")
+
+
+def main() -> list[dict]:
+    OUT.mkdir(parents=True, exist_ok=True)
+    details = load_details(RAW / "kakao_details_2026-12-11.jsonl")
+    geos = load_geo(RAW / "kakao_geo_2026-12-11.psv")
+    guide = load_guide(ROOT / "data" / "seed_guide.csv")
+    records = assemble(details, geos, guide)
+    refresh_path = OUT / "refresh_report.json"
+    if refresh_path.exists():
+        from .refresh import apply_report
+        apply_report(records, json.loads(refresh_path.read_text(encoding="utf-8")))
+    (OUT / "restaurants.json").write_text(json.dumps(records, ensure_ascii=False, indent=1), encoding="utf-8")
+    write_csv(records, OUT / "restaurants.csv")
+    write_sqlite(records, OUT / "mohyeon_eats.sqlite")
+    if (DOCS / "index.html").exists():
+        write_page_data(records, DOCS)
+    return records
+
+
+if __name__ == "__main__":
+    recs = main()
+    print(f"{len(recs)}곳을 정리했어요 → {OUT}")

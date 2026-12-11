@@ -1,0 +1,64 @@
+"""명령줄에서 쓰는 방법
+
+    python -m mohyeon_eats build
+    python -m mohyeon_eats recommend --payer students --people 6 --day 금 --time 18:00
+    python -m mohyeon_eats refresh --localdata 경로/일반음식점.csv 경로/유흥주점.csv
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+
+from . import build, config, recommend, refresh
+
+
+def main(argv=None) -> None:
+    ap = argparse.ArgumentParser(prog="mohyeon_eats", description="모현 맛집 탐색기")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("build", help="원자료로 데이터베이스와 웹페이지 데이터를 만듭니다")
+
+    rc = sub.add_parser("recommend", help="동아리 회식 조건으로 추천합니다")
+    rc.add_argument("--payer", choices=list(config.PAYER_MODES), default="students",
+                    help="students=학생 각자, club=동아리비, teacher=선생님(학교 예산)")
+    rc.add_argument("--people", type=int, default=6)
+    rc.add_argument("--day", default="금", help="요일 한 글자 (월~일)")
+    rc.add_argument("--time", default="18:00", help="시작 시각 HH:MM")
+    rc.add_argument("--hours", type=float, default=2, help="머무를 시간")
+    rc.add_argument("--budget", type=int, help="1인 예산(원). 비우면 결제자 기본값")
+    rc.add_argument("--max-walk", type=int, help="학교에서 걸어서 최대 몇 분")
+    rc.add_argument("--top", type=int, default=10)
+    rc.add_argument("--json", action="store_true")
+
+    rf = sub.add_parser("refresh", help="공식 API·공공데이터로 다시 확인합니다")
+    rf.add_argument("--localdata", nargs="*", default=[], help="인허가 CSV 경로들")
+
+    a = ap.parse_args(argv)
+    if a.cmd == "build":
+        recs = build.main()
+        print(f"{len(recs)}곳을 정리했어요 → {build.OUT}")
+    elif a.cmd == "recommend":
+        recs = build.main()
+        ranked = recommend.rank(recs, a.payer, a.people, a.day, a.time, int(a.hours * 60), a.budget, a.max_walk)[: a.top]
+        if a.json:
+            print(json.dumps(ranked, ensure_ascii=False, indent=1))
+            return
+        mode = config.PAYER_MODES[a.payer]
+        print(f"[{mode.label}] {a.people}명 · {a.day}요일 {a.time}부터 {a.hours:g}시간 · 1인 예산 {(a.budget or mode.budget_per_person):,}원\n")
+        for i, r in enumerate(ranked, 1):
+            est = f"{r['est']:,}원" if r["est"] else "가격 미상"
+            print(f"{i:2d}. {r['name']} ({r['category']}) {r['score']:.0f}점 · 도보 약 {r['walk_min']}분 · 1인 약 {est}")
+            print(f"    좋은 점: {' / '.join(r['reasons'])}")
+            if r["cautions"]:
+                print(f"    주의: {' / '.join(r['cautions'])}")
+            print(f"    전화 {r['tel'] or '정보 없음'} · {r['kakao_url']}")
+        print("\n확인할 것")
+        for c in recommend.checklist(a.payer, a.people):
+            print(f" - {c}")
+    elif a.cmd == "refresh":
+        path = refresh.main(a.localdata)
+        print(f"다시 확인한 결과를 저장했어요 → {path}")
+
+
+if __name__ == "__main__":
+    main()

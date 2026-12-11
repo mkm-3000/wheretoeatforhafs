@@ -1,0 +1,219 @@
+"""판단 규칙이 의도대로 동작하는지 확인하는 테스트. 실행: python -m unittest -v"""
+
+import json
+import unittest
+from datetime import date
+from pathlib import Path
+
+from mohyeon_eats import assess, build, geo, hours, menu, recommend
+from mohyeon_eats.sources import kakao_local, localdata, naver_blog
+
+AS_OF = date(2026, 12, 11)
+
+
+class HoursTest(unittest.TestCase):
+    def test_parse_groups_and_breaks(self):
+        s = hours.parse("월화수목금토 11:30-21:00; 일 휴무; BT 14:30-17:00; LO 20:00")
+        self.assertEqual(s.closed_days(), ["일"])
+        self.assertTrue(s.open_during("금", hours.to_minutes("18:00"), 120))
+        self.assertFalse(s.open_during("금", hours.to_minutes("14:00"), 60), "쉬는 시간과 겹침")
+        self.assertFalse(s.open_during("일", hours.to_minutes("18:00"), 60), "정기 휴무")
+        self.assertFalse(s.open_during("금", hours.to_minutes("20:30"), 30), "주문 마감 이후")
+
+    def test_past_midnight(self):
+        s = hours.parse("월화수목금토일 11:30-01:00")
+        self.assertTrue(s.open_during("금", hours.to_minutes("22:00"), 150))
+        self.assertEqual(hours.fmt(s.weekday_close()), "다음 날 01:00")
+
+    def test_unknown_and_unregistered(self):
+        self.assertIsNone(hours.parse("월화수목금토 11:30-21:00; 일 ?").open_during("일", 1080, 60))
+        self.assertFalse(hours.parse("").registered)
+        self.assertIsNone(hours.parse("").open_during("금", 1080, 60))
+
+
+class MenuTest(unittest.TestCase):
+    def test_servings(self):
+        self.assertEqual(menu.servings("닭도리탕 (대)", 48000), 3.5)
+        self.assertEqual(menu.servings("곤드레가마솥밥(2인이상)", 15000), 1.0)
+        self.assertEqual(menu.servings("맵닭(2~3인분)", 19000), 2.5)
+        self.assertEqual(menu.servings("김치찌개", 9000), 1.0)
+
+    def test_meat_uses_cheapest_serving(self):
+        items = menu.parse("갈매기살 (200g)=12000;삼겹살 (200g)=9500;벌집껍데기 (200g)=12000")
+        est = menu.estimate_per_person("육류,고기", items)
+        self.assertEqual(est.per_person, 14500)  # 9500 × 1.3 + 2000 = 14350 → 500원 단위 올림
+
+    def test_kg_is_converted_to_200g(self):
+        it = menu.MenuItem("돼지한마리수제양념갈비(1kg)", 65000)
+        self.assertAlmostEqual(menu.meat_serving_price(it), 13000)
+
+    def test_weight_priced_is_skipped(self):
+        est = menu.estimate_per_person("중국요리", menu.parse("마라탕(100g)=1600;마라상궈(100g)=3000"))
+        self.assertIsNone(est.per_person)
+
+    def test_no_menu(self):
+        self.assertIsNone(menu.estimate_per_person("한식", []).per_person)
+
+
+class GeoTest(unittest.TestCase):
+    def test_distance_and_walk(self):
+        d = geo.from_school_m(37.33659656, 127.25159266)  # 리오브리또
+        self.assertTrue(800 <= d <= 850, d)
+        self.assertEqual(geo.walk_minutes(700), 14)
+
+
+def _rec(**kw):
+    base = {"name": "테스트식당", "category": "찌개,전골", "hours": "월화수목금토일 11:00-22:00",
+            "menu": "김치찌개=9000;제육볶음=10000", "rating": 4.5, "rating_count": 10,
+            "last_review": "2026-11-01", "last_blog": None, "facilities": [], "blog_summary": {},
+            "mentions": {}, "match": "discovered", "distance_m": 700, "walk_min": 14}
+    base.update(kw)
+    return assess.enrich(base, AS_OF)
+
+
+class AssessTest(unittest.TestCase):
+    def test_status_levels(self):
+        self.assertEqual(_rec()["status"]["code"], "active")
+        self.assertEqual(_rec(last_review="2025-06-01")["status"]["code"], "likely")
+        self.assertEqual(_rec(last_review="2023-01-01")["status"]["code"], "check")
+        self.assertEqual(_rec(hours="")["status"]["code"], "likely")
+        self.assertEqual(_rec(mentions={"closed": 1})["status"]["code"], "check")
+        self.assertEqual(assess.enrich({"name": "x", "match": "not_found"}, AS_OF)["status"]["code"], "missing")
+
+    def test_capacity_evidence(self):
+        self.assertEqual(_rec(facilities=["단체석"])["capacity"]["level"], "confirmed")
+        self.assertEqual(_rec(blog_summary={"방문 목적": ["단체 회식"]})["capacity"]["level"], "confirmed")
+        self.assertEqual(_rec(mentions={"group": 2})["capacity"]["level"], "likely")
+        self.assertEqual(_rec(mentions={"cramped": 2})["capacity"]["level"], "caution")
+        self.assertEqual(_rec(delivery_suspect=True)["capacity"]["level"], "unlikely")
+        self.assertEqual(_rec()["capacity"]["level"], "unknown")
+
+    def test_alcohol(self):
+        self.assertEqual(_rec(category="호프,요리주점")["alcohol"]["level"], "focused")
+        self.assertEqual(_rec(category="곱창,막창")["alcohol"]["level"], "common")
+        self.assertEqual(_rec()["alcohol"]["level"], "low")
+
+    def test_score_excludes_closed_hours_and_bars(self):
+        r = _rec(hours="월화수목금토일 11:00-15:00")
+        self.assertFalse(assess.score(r, "students", 6, "금", "18:00")["eligible"])
+        bar = _rec(category="호프,요리주점")
+        self.assertFalse(assess.score(bar, "students", 6, "금", "18:00")["eligible"])
+
+    def test_budget_changes_score(self):
+        r = _rec(menu="불고기정식(1인)=18000;특선 1인 세트=20000", facilities=["단체석"])
+        cheap = assess.score(r, "students", 6, "금", "18:00")
+        rich = assess.score(r, "teacher", 6, "금", "18:00")
+        self.assertLess(cheap["score"], rich["score"])
+
+    def test_teacher_mode_penalizes_alcohol_common(self):
+        r = _rec(category="곱창,막창", menu="야채곱창=12000", facilities=["단체석"])
+        club = assess.score(r, "club", 6, "금", "18:00", budget=20000)
+        teacher = assess.score(r, "teacher", 6, "금", "18:00", budget=20000)
+        self.assertLess(teacher["score"], club["score"])
+
+
+class SourcesTest(unittest.TestCase):
+    def test_kakao_discover_pages_and_dedupes(self):
+        calls = []
+
+        def fake(url, params, headers):
+            calls.append(params.get("page"))
+            self.assertTrue(headers["Authorization"].startswith("KakaoAK "))
+            doc = {"id": "1", "place_name": "가게", "x": "127.25", "y": "37.33", "category_name": "음식점 > 한식"}
+            return {"documents": [doc], "meta": {"is_end": params["page"] >= 2}}
+
+        found = kakao_local.discover("KEY", radius_m=400, step_m=400, fetch=fake)
+        self.assertEqual(list(found), ["1"])
+        self.assertIn(2, calls)
+
+    def test_naver_activity_counts_only(self):
+        items = [
+            {"title": "<b>리오브리또</b> 재방문", "description": "모현 브리또", "postdate": "20261204", "link": "a"},
+            {"title": "리오브리또 폐업했나요", "description": "", "postdate": "20240101", "link": "b"},
+            {"title": "다른 가게", "description": "", "postdate": "20261201", "link": "c"},
+        ]
+        a = naver_blog.activity(items, "리오브리또", AS_OF)
+        self.assertEqual(a["posts_found"], 2)
+        self.assertEqual(a["posts_last_12m"], 1)
+        self.assertEqual(a["latest_post"], "2026-12-04")
+        self.assertEqual(a["closed_mentions"], 1)
+        self.assertNotIn("title", a)
+
+    def test_localdata_verdicts(self):
+        rows = [
+            {"name": "호가그릴", "service": "일반음식점", "state": "폐업", "state_detail": "폐업", "closed_on": "2024-03-02",
+             "pause_from": "", "pause_to": "", "address": "경기도 용인시 처인구 모현읍 외대로 10", "biz_type": "한식"},
+            {"name": "밤하늘", "service": "유흥주점영업", "state": "영업/정상", "state_detail": "영업", "closed_on": "",
+             "pause_from": "", "pause_to": "", "address": "경기도 용인시 처인구 모현읍 외대로 12", "biz_type": ""},
+            {"name": "한솔상회", "service": "일반음식점", "state": "영업/정상", "state_detail": "영업", "closed_on": "",
+             "pause_from": "", "pause_to": "", "address": "경기도 용인시 처인구 모현읍 왕담로 160", "biz_type": "호프/통닭"},
+        ]
+        self.assertEqual(localdata.verdict(localdata.match("호가그릴", None, rows))["state"], "closed")
+        self.assertEqual(localdata.verdict(localdata.match("밤하늘", None, rows))["state"], "adult_venue")
+        v = localdata.verdict(localdata.match("한솔상회", "경기 용인시 처인구 모현읍 왕담로 160", rows))
+        self.assertEqual(v["state"], "open")
+        self.assertEqual(v["alcohol_biz_type"], "호프/통닭")
+
+
+class BuildTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.records = build.assemble(
+            build.load_details(build.RAW / "kakao_details_2026-12-11.jsonl"),
+            build.load_geo(build.RAW / "kakao_geo_2026-12-11.psv"),
+            build.load_guide(build.ROOT / "data" / "seed_guide.csv"))
+
+    def test_every_guide_entry_is_kept(self):
+        guide = build.load_guide(build.ROOT / "data" / "seed_guide.csv")
+        names = {(r.get("guide") or {}).get("name") for r in self.records}
+        self.assertTrue({g["guide_name"] for g in guide} <= names)
+
+    def test_missing_guide_places_are_flagged(self):
+        missing = [r for r in self.records if r["status"]["code"] == "missing"]
+        self.assertIn("호가그릴", {r["name"] for r in missing})
+
+    def test_all_mapped_places_have_distance(self):
+        for r in self.records:
+            if r.get("kakao_id"):
+                self.assertIsNotNone(r.get("distance_m"), r["name"])
+
+    def test_no_review_text_is_stored(self):
+        blob = json.dumps(self.records, ensure_ascii=False)
+        self.assertNotIn("사장님 너무 친절하시고", blob)
+
+    def test_recommend_excludes_bars_and_lunch_only(self):
+        ranked = recommend.rank(self.records, "students", 6, "금", "18:00")
+        names = {r["name"] for r in ranked}
+        self.assertNotIn("한솔상회", names)  # 술집
+        self.assertNotIn("짬백", names)  # 점심만 영업
+        self.assertTrue(ranked and ranked[0]["score"] >= ranked[-1]["score"])
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+class WebParityTest(unittest.TestCase):
+    """웹페이지(docs/score.js)와 파이썬 점수가 같은지 확인합니다. node가 없으면 건너뜁니다."""
+
+    def test_js_matches_python(self):
+        import shutil
+        import subprocess
+        if not shutil.which("node"):
+            self.skipTest("node 없음")
+        build.main()
+        root = build.ROOT
+        script = (
+            "const S=require(process.argv[1]);const fs=require('fs');"
+            "const t=fs.readFileSync(process.argv[2],'utf8');const D=JSON.parse(t.slice(t.indexOf('=')+1).replace(/;\\s*$/,''));"
+            "console.log(JSON.stringify(D.restaurants.filter(r=>r.kakao_id).map(r=>[r.kakao_id,S.score(r,"
+            "{payer:'teacher',people:6,day:'토',start:'19:00',duration:120,budget:0},D.payers,D.weights).score])))"
+        )
+        out = subprocess.run(["node", "-e", script, str(root / "docs" / "score.js"), str(root / "docs" / "data.js")],
+                             capture_output=True, text=True, check=True).stdout
+        js = dict(json.loads(out))
+        recs = json.loads((root / "data" / "processed" / "restaurants.json").read_text(encoding="utf-8"))
+        for r in recs:
+            if r.get("kakao_id"):
+                py = assess.score(r, "teacher", 6, "토", "19:00", 120)["score"]
+                self.assertAlmostEqual(py, js[r["kakao_id"]], delta=0.11, msg=r["name"])

@@ -1,0 +1,210 @@
+"""가게 한 곳을 동아리 회식 관점에서 판단합니다.
+
+판단마다 근거(evidence)를 함께 남겨서, 화면에서 '왜 이렇게 봤는지'를 보여 줍니다.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+
+from . import config, hours, menu
+
+
+def _months_between(a: date, b: date) -> int:
+    return (b.year - a.year) * 12 + (b.month - a.month)
+
+
+def _parse_date(s: str | None) -> date | None:
+    if not s:
+        return None
+    y, m, d = (int(x) for x in s.split("-"))
+    return date(y, m, d)
+
+
+def status(rec: dict, as_of: date) -> dict:
+    """영업 상태 판단: active / likely / check / missing / street."""
+    src = rec.get("match")
+    if src == "street_vendor":
+        return {"code": "street", "label": "노점 (지도 미등록)",
+                "evidence": ["가이드에 적힌 노점 트럭이라 지도에 없어요. 운영 요일은 가이드 기준이에요."]}
+    if src == "not_found":
+        return {"code": "missing", "label": "지도에서 찾을 수 없음 · 폐업·이전 의심",
+                "evidence": [f"{as_of.isoformat()}에 카카오맵에서 이름과 '모현', 비슷한 업종으로 다시 검색했지만 없었어요.",
+                             "간판을 바꿨거나 이전했을 수도 있으니 확정하려면 공식 인허가 자료(refresh 단계)나 현장 확인이 필요해요."]}
+
+    ev = []
+    last = max(filter(None, [_parse_date(rec.get("last_review")), _parse_date(rec.get("last_blog"))]), default=None)
+    sched = hours.parse(rec.get("hours"))
+    if last:
+        months = _months_between(last, as_of)
+        ev.append(f"가장 최근 후기·블로그 글: {last.isoformat()} (약 {months}개월 전)")
+    else:
+        months = None
+        ev.append("최근 후기·블로그 글을 찾지 못했어요.")
+    if sched.registered:
+        ev.append("카카오맵에 영업시간이 등록돼 있어요.")
+    else:
+        ev.append("카카오맵에 영업시간이 등록돼 있지 않아요.")
+
+    if months is not None and months <= 12 and sched.registered:
+        code, label = "active", "영업 중으로 보임"
+    elif months is not None and months <= 24:
+        code, label = "likely", "영업 추정 · 최근 활동 적음"
+    else:
+        code, label = "check", "영업 여부 확인 필요"
+    if not sched.registered and code == "active":
+        code, label = "likely", "영업 추정 · 영업시간 미등록"
+    if (rec.get("mentions") or {}).get("closed"):
+        ev.append("보이는 후기·블로그 글에 '폐업·휴업·문 닫음' 같은 말이 있어요.")
+        code, label = "check", "영업 여부 확인 필요"
+    return {"code": code, "label": label, "evidence": ev}
+
+
+def capacity(rec: dict, people: int = 6) -> dict:
+    """여럿이 앉을 수 있는지: confirmed / likely / unknown / caution / unlikely."""
+    fac = rec.get("facilities") or []
+    summary = rec.get("blog_summary") or {}
+    m = rec.get("mentions") or {}
+    ev = []
+    level = "unknown"
+    if "단체석" in fac:
+        ev.append("카카오맵 매장 정보에 '단체석'이 있어요.")
+        level = "confirmed"
+    if "프라이빗룸" in fac:
+        ev.append("카카오맵 매장 정보에 '프라이빗룸'이 있어요.")
+        level = "confirmed"
+    purpose = " ".join(summary.get("방문 목적", []))
+    if "단체" in purpose:
+        ev.append(f"블로그 리뷰 요약의 방문 목적에 '{purpose}'가 있어요.")
+        level = "confirmed"
+    if level != "confirmed":
+        if "비즈니스·직장 모임" in " ".join(summary.get("동반인", [])):
+            ev.append("블로그 리뷰 요약에 직장 모임 방문이 있어요.")
+            level = "likely"
+        if m.get("group", 0) >= 2 or m.get("spacious", 0) >= 1:
+            ev.append(f"보이는 후기에 단체·모임 언급 {m.get('group', 0)}회, 넓다는 언급 {m.get('spacious', 0)}회가 있어요.")
+            level = "likely"
+    if m.get("cramped", 0) > m.get("spacious", 0):
+        ev.append("후기에 '좁다·협소·웨이팅' 같은 말이 더 많아요.")
+        if level in ("unknown", "likely"):
+            level = "caution"
+    if rec.get("delivery_suspect"):
+        ev.append("방문 후기 없이 배달앱 정보만 보여서 배달 위주 가게일 수 있어요.")
+        level = "unlikely"
+    labels = {
+        "confirmed": f"{people}명 자리 가능성 높음",
+        "likely": f"{people}명 가능해 보임",
+        "unknown": "자리 정보 없음 · 전화 확인",
+        "caution": "자리가 좁을 수 있음",
+        "unlikely": "여럿이 앉기 어려워 보임",
+    }
+    if not ev:
+        ev.append("좌석 정보가 없어요. 예약 전화로 6명 자리를 확인하세요.")
+    return {"level": level, "label": labels[level], "evidence": ev}
+
+
+def alcohol(rec: dict) -> dict:
+    """술 관련 판단: focused(술집) / common(술 손님 많을 수 있음) / low."""
+    cat = (rec.get("category") or "") + " " + (rec.get("kakao_group") or "")
+    summary = rec.get("blog_summary") or {}
+    m = rec.get("mentions") or {}
+    ev = []
+    if any(k in cat for k in config.ALCOHOL_FOCUSED_CATEGORIES):
+        ev.append(f"카카오맵 업종이 '{rec.get('category')}'(술집)이에요.")
+        return {"level": "focused", "label": "술집 · 고등학생 회식엔 부적합", "evidence": ev}
+    purpose = " ".join(summary.get("방문 목적", []))
+    if "술자리" in purpose or "2차" in purpose:
+        ev.append("블로그 리뷰 요약의 방문 목적에 '술자리'나 '2차'가 있어요.")
+    if m.get("alcohol", 0) >= 3:
+        ev.append(f"보이는 후기에 술 관련 말이 {m['alcohol']}회 나와요.")
+    if any(k in cat for k in config.ALCOHOL_COMMON_CATEGORIES):
+        ev.append("저녁에 술 손님이 흔한 업종이에요.")
+    if ev:
+        return {"level": "common", "label": "저녁엔 술 손님이 많을 수 있음", "evidence": ev}
+    return {"level": "low", "label": "식사 위주", "evidence": ["술 위주라는 단서가 없어요."]}
+
+
+def enrich(rec: dict, as_of: date, people: int = 6) -> dict:
+    """원자료 한 건에 판단 결과를 붙입니다."""
+    out = dict(rec)
+    out["status"] = status(rec, as_of)
+    if rec.get("match") in ("not_found", "street_vendor"):
+        out["capacity"] = {"level": "unknown", "label": "정보 없음", "evidence": []}
+        out["alcohol"] = {"level": "low", "label": "정보 없음", "evidence": []}
+        out["estimate"] = {"per_person": None, "method": "정보 없음", "band": "가격 정보 부족"}
+        return out
+    out["capacity"] = capacity(rec, people)
+    out["alcohol"] = alcohol(rec)
+    items = menu.parse(rec.get("menu"))
+    est = menu.estimate_per_person(rec.get("category") or "", items, people)
+    out["estimate"] = {"per_person": est.per_person, "method": est.method, "band": menu.price_band(est.per_person)}
+    sched = hours.parse(rec.get("hours"))
+    out["closed_days"] = "".join(sched.closed_days())
+    out["weekday_close"] = hours.fmt(sched.weekday_close()) if sched.weekday_close() is not None else None
+    return out
+
+
+def score(rec: dict, payer: str, people: int, day: str, start: str, duration_min: int = 120,
+          budget: int | None = None, weights: config.Weights | None = None) -> dict:
+    """회식 조건에 맞는 정도를 0~100점으로 계산하고 이유를 돌려줍니다."""
+    w = weights or config.Weights()
+    mode = config.PAYER_MODES[payer]
+    budget = budget or mode.budget_per_person
+    reasons, cautions = [], []
+
+    st = rec["status"]["code"]
+    if st in ("missing", "street", "closed", "paused"):
+        return {"score": 0, "eligible": False, "reasons": [], "cautions": [rec["status"]["label"]]}
+    if rec["alcohol"]["level"] == "focused":
+        return {"score": 0, "eligible": False, "reasons": [], "cautions": [rec["alcohol"]["label"]]}
+
+    cap = {"confirmed": 1.0, "likely": 0.7, "unknown": 0.4, "caution": 0.25, "unlikely": 0.0}[rec["capacity"]["level"]]
+    reasons.append(rec["capacity"]["label"])
+
+    est = rec["estimate"]["per_person"]
+    if est is None:
+        bud = 0.4
+        cautions.append("1인 비용을 어림할 수 없어요")
+    elif est <= budget:
+        bud = 1.0
+        reasons.append(f"1인 약 {est:,}원 · 예산 {budget:,}원 안")
+    elif est <= budget * 1.25:
+        bud = 0.5
+        cautions.append(f"1인 약 {est:,}원 · 예산을 조금 넘어요")
+    else:
+        bud = 0.1
+        cautions.append(f"1인 약 {est:,}원 · 예산 {budget:,}원을 넘어요")
+
+    sched = hours.parse(rec.get("hours"))
+    ok = sched.open_during(day, hours.to_minutes(start), duration_min)
+    if ok is None:
+        hrs = 0.4
+        cautions.append(f"{day}요일 영업시간 정보가 없어요")
+    elif ok:
+        hrs = 1.0
+        reasons.append(f"{day}요일 {start}부터 {duration_min // 60}시간 영업")
+    else:
+        return {"score": 0, "eligible": False, "reasons": [], "cautions": [f"{day}요일 {start}~ 시간대에 영업하지 않거나 쉬는 시간이에요"]}
+
+    walk = rec.get("walk_min") or 99
+    dist = 1.0 if walk <= 10 else 0.8 if walk <= 15 else 0.5 if walk <= 20 else 0.2
+    reasons.append(f"학교에서 걸어서 약 {walk}분 (직선거리 {rec.get('distance_m', 0):,}m 기준 추정)")
+
+    r, n = rec.get("rating"), rec.get("rating_count") or 0
+    if r is None:
+        rep = 0.4
+    else:
+        shrunk = (r * n + 3.8 * 5) / (n + 5)
+        rep = min(1.0, max(0.0, (shrunk - 3.0) / 2.0))
+
+    stat = {"active": 1.0, "likely": 0.6, "check": 0.2}[st]
+    if st != "active":
+        cautions.append(rec["status"]["label"])
+
+    total = (cap * w.capacity + bud * w.budget + hrs * w.hours + dist * w.distance + rep * w.reputation + stat * w.status)
+    total = total / (w.capacity + w.budget + w.hours + w.distance + w.reputation + w.status) * 100
+    if rec["alcohol"]["level"] == "common":
+        cautions.append(rec["alcohol"]["label"])
+        if mode.exclude_alcohol_heavy:
+            total *= 0.85
+    return {"score": round(total, 1), "eligible": True, "reasons": reasons, "cautions": cautions}

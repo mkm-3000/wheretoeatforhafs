@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모현 회식 맛집 찾기</title>
+<meta name="claude:search" content="용인한국외국어대학교부설고등학교 근처 모현읍 식당을 동아리 회식 조건으로 고르는 도구입니다. 누가 결제하는지, 인원, 요일과 시간, 1인 예산, 걸어서 갈 거리를 고르면 영업 여부와 단체석, 술집 여부를 따져 추천 순위와 학교 기준 거리 지도를 보여 줍니다. 맛집 지도, 회식 장소 추천기, 동네 식당 가이드와 비슷합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap">
+<style>
+/* VOICE: 친구가 써 준 동네 가이드처럼 다정하지만, 숫자와 근거는 정확하게
+   IDEA: 학교 게시판에 붙은 '회식 장소 쪽지' — 고추장처럼 붉은 띠 아래 조건표와 학교 중심 거리 지도
+   PICTURE: 학교를 중심으로 도보 5·10·15·20분 원을 그리고, 조건에 맞는 가게를 순위 번호로 찍은 지도
+   COLOUR and TYPE: 흰 바탕, 먹색 글자, 고추장 빨강 띠 하나, 계란말이 노랑 강조; 제목 Black Han Sans, 본문 Noto Sans KR
+   LAYOUT: 붉은 제목 띠 → 왼쪽 조건, 오른쪽 지도 → 추천 카드 목록 → 지도에 없는 가게 → 데이터 설명 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141416);--ink:light-dark(#18191d,#ecebe8);--mute:light-dark(#5d6068,#a3a5ab);--line:light-dark(#e6e4df,#2c2d31);--red:light-dark(#d8402a,#e85a43);--redink:#fff;--yel:light-dark(#ffc83d,#f2b628);--card:light-dark(#fafaf8,#1c1d20);--ok:light-dark(#1d7a4a,#5cc98d);--warn:light-dark(#b05a00,#f0a33e);--bad:light-dark(#b3261e,#ff7a70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{margin:0;text-wrap:balance;line-height:1.1}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin-bottom:14px}
+button,select,input{font:inherit;font-size:16px;color:var(--ink)}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.note{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--red);color:var(--redink)}
+.top h1{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-size:clamp(36px,6vw,58px);letter-spacing:.01em}
+.top p{margin:12px 0 0;max-width:62ch;opacity:.95}
+.top .meta{font-size:13px;opacity:.85;margin-top:10px}
+</style>
+<header class="band top"><div class="wrap">
+<h1>모현 회식 맛집 찾기</h1>
+<p>용인한국외국어대학교부설고등학교 주변 식당을 동아리 회식 조건으로 골라 드려요. 누가 결제하는지, 몇 명인지, 언제 가는지 정하면 영업 여부와 자리, 가격, 거리를 따져 순위를 매겨요.</p>
+<div class="meta" id="meta"></div>
+</div></header>
+
+<style>
+.plan{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:860px){.plan{grid-template-columns:minmax(0,1fr)}}
+.ctl{display:grid;gap:16px}
+.ctl label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1.5px solid var(--ink);border-radius:10px;overflow:hidden}
+.seg button{min-height:48px;border:0;background:transparent;cursor:pointer;padding:6px 8px;font-size:15px;line-height:1.25}
+.seg button+button{border-left:1.5px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:420px){.row3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+select,input[type=number],input[type=time]{min-height:46px;border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg);width:100%}
+.chk{display:flex!important;align-items:center;gap:10px;font-weight:400!important;font-size:15px!important;min-height:44px}
+.chk input{width:20px;height:20px;accent-color:var(--red)}
+.payer-note{font-size:14px;color:var(--mute);margin:0}
+.mapbox{border:1.5px solid var(--line);border-radius:14px;padding:10px;background:var(--card)}
+.fig{position:relative;min-height:380px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+</style>
+<section class="band"><div class="wrap plan">
+<form class="ctl" id="ctl" onsubmit="return false">
+<div><div style="font-weight:600;font-size:15px;margin-bottom:6px">누가 결제하나요?</div>
+<div class="seg" role="group" aria-label="결제자" id="payer"></div>
+<p class="payer-note" id="payerNote"></p></div>
+<div class="row3">
+<label>인원<input type="number" id="people" min="2" max="30" value="6" inputmode="numeric"></label>
+<label>요일<select id="day"></select></label>
+<label>시작<input type="time" id="start" value="18:00" step="900"></label>
+</div>
+<div class="row">
+<label>머무를 시간<select id="dur"><option value="60">1시간</option><option value="90">1시간 30분</option><option value="120" selected>2시간</option><option value="150">2시간 30분</option></select></label>
+<label>1인 예산(원)<input type="number" id="budget" min="3000" step="1000" inputmode="numeric"></label>
+</div>
+<label>학교에서 걸어서 최대<select id="walk"><option value="15">15분</option><option value="20" selected>20분</option><option value="30">30분</option><option value="99">상관없음</option></select></label>
+<label class="chk"><input type="checkbox" id="needSeat"> 단체석 근거가 있는 곳만 보기</label>
+</form>
+<div class="mapbox"><div class="fig" id="map" role="img" aria-label="학교 기준 식당 위치 지도"><svg></svg></div>
+<div class="legend"><span><i style="background:var(--red)"></i>추천 순위</span><span><i style="background:var(--yel)"></i>조건에 맞음</span><span><i style="background:var(--line)"></i>조건 밖</span><span>원: 도보 약 5·10·15·20분</span></div></div>
+</div></section>
+
+<style>
+.res{border-top:1px solid var(--line)}
+.sum{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline;margin-bottom:18px}
+.sum b{font-size:clamp(30px,4vw,44px);font-weight:800;color:var(--red);line-height:1}
+.list{display:grid;gap:14px}
+.card{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:6px 16px;padding:18px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);scroll-margin-top:16px}
+.card.hit{border-color:var(--red)}
+.rank{font-family:"Black Han Sans",sans-serif;font-size:34px;line-height:1;color:var(--red)}
+.card h3{font-size:20px;font-weight:800}
+.cat{color:var(--mute);font-size:14px;font-weight:400;margin-left:6px}
+.sc{text-align:right;white-space:nowrap;line-height:1.1}.sc b{font-size:26px;font-weight:800}.sc span{display:block;font-size:12px;color:var(--mute)}
+.facts{grid-column:2/4;margin-top:-18px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px}
+.facts span{white-space:nowrap}
+.badges{grid-column:2/4;display:flex;flex-wrap:wrap;gap:6px}
+.bd{font-size:13px;padding:3px 9px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.g{color:var(--ok)}.w{color:var(--warn)}.r{color:var(--bad)}.n{color:var(--mute)}
+.why{grid-column:2/4;font-size:14px;margin:0;padding-left:18px}
+.why li.c{color:var(--warn)}
+.guide{grid-column:2/4;font-size:14px;border-left:4px solid var(--yel);padding:4px 10px;margin:2px 0;color:var(--ink)}
+.more{grid-column:2/4;font-size:14px}
+.more summary{cursor:pointer;min-height:36px;display:flex;align-items:center;color:var(--mute)}
+.more h4{font-size:13px;margin:10px 0 2px}
+.more ul{margin:0;padding-left:18px;color:var(--mute)}
+.links{grid-column:2/4;display:flex;flex-wrap:wrap;gap:10px;font-size:14px}
+.links a{color:var(--ink);font-weight:600}
+.empty{padding:28px;border:1.5px dashed var(--line);border-radius:14px;color:var(--mute)}
+@media(max-width:600px){.facts{margin-top:0}.card{grid-template-columns:40px minmax(0,1fr)}.sc{grid-column:2;text-align:left}.facts,.badges,.why,.guide,.more,.links{grid-column:1/3}.rank{font-size:28px}}
+</style>
+<section class="band res"><div class="wrap">
+<h2>추천 순위</h2>
+<div class="sum" id="sum"></div>
+<div class="list" id="list"></div>
+<p class="note" style="margin-top:14px">1인 비용과 거리는 어림값이에요. 가기 전에 전화로 자리와 영업시간을 꼭 확인하세요.</p>
+</div></section>
+
+<style>
+.gone{border-top:1px solid var(--line)}
+.gone table{width:100%;border-collapse:collapse;font-size:15px}
+.gone th,.gone td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.gone th{font-size:13px;color:var(--mute);font-weight:600}
+.gone td:first-child{font-weight:600;white-space:nowrap}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<section class="band gone"><div class="wrap">
+<h2>가이드엔 있지만 지도에서 찾지 못한 곳</h2>
+<p style="max-width:70ch;margin-top:0">'모현어제훈민정식' 가이드에 있던 곳 중 카카오맵에서 다시 찾지 못한 가게예요. 폐업했거나 이름을 바꿨거나 옮겼을 수 있어요. 공식 인허가 자료로 다시 확인하는 방법은 저장소의 README에 있어요.</p>
+<table class="stack"><thead><tr><th>가게</th><th>분류</th><th>가이드에 적힌 말</th><th>상태</th></tr></thead><tbody id="gone"></tbody></table>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer ul{padding-left:18px;margin:8px 0 0;max-width:80ch}
+</style>
+<footer class="band"><div class="wrap">
+<strong style="color:var(--ink)">데이터는 이렇게 만들었어요</strong>
+<ul>
+<li>가게 목록: '모현어제훈민정식' 가이드에 있는 48곳과, 학교 주변 카카오맵 검색으로 새로 찾은 곳.</li>
+<li>영업시간, 메뉴 가격, 매장 정보, 후기 키워드와 최근 후기 날짜: 카카오맵 장소 페이지(<span id="asof"></span> 확인). 후기 본문은 옮기지 않았어요.</li>
+<li>'영업 중으로 보임'은 지도에 영업시간이 있고 최근 1년 안에 후기나 블로그 글이 있다는 뜻이에요. 폐업을 확정하려면 공식 인허가 자료가 필요해요.</li>
+<li>술집(호프·요리주점)은 기본으로 빼요. 유흥·단란주점 여부는 인허가 자료를 넣었을 때만 확인돼요.</li>
+</ul>
+</div></footer>
+
+<script src="data.js"></script>
+<script src="score.js"></script>
+<script>
+{
+const D = window.MOHYEON_DATA, S = window.MohyeonScore;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const won = n => n == null ? "가격 미상" : n.toLocaleString("ko-KR") + "원";
+const DAYS = "월화수목금토일";
+const state = {payer: "students"};
+try { Object.assign(state, JSON.parse(localStorage.getItem("mohyeon-opt") || "{}")); } catch (e) {}
+
+$("meta").textContent = `기준: ${D.school.name} · 데이터 확인일 ${D.generated} · ${D.restaurants.length}곳`;
+$("asof").textContent = D.generated;
+$("payer").innerHTML = Object.entries(D.payers).map(([k, p]) => `<button type="button" data-k="${k}">${esc(p.label)}</button>`).join("");
+$("day").innerHTML = DAYS.split("").map(d => `<option>${d}</option>`).join("");
+const today = new Date(); $("day").value = state.day || DAYS[(today.getDay() + 6) % 7];
+for (const k of ["people", "start", "dur", "walk"]) if (state[k] != null) $(k).value = state[k];
+$("needSeat").checked = !!state.needSeat;
+if (state.budget) $("budget").value = state.budget;
+
+function opts() {
+  const p = D.payers[state.payer];
+  return {payer: state.payer, people: Math.max(2, +$("people").value || 6), day: $("day").value, start: $("start").value || "18:00",
+          duration: +$("dur").value, budget: +$("budget").value || p.budget, walk: +$("walk").value, needSeat: $("needSeat").checked};
+}
+
+function badge(level, label, map) { return `<span class="bd ${map[level] || "n"}">${esc(label)}</span>`; }
+const ST = {active: "g", likely: "w", check: "r"}, CAP = {confirmed: "g", likely: "g", unknown: "n", caution: "w", unlikely: "r"}, AL = {low: "n", common: "w", focused: "r"};
+
+let ranked = [], scoredAll = [];
+function run() {
+  const o = opts();
+  try { localStorage.setItem("mohyeon-opt", JSON.stringify({payer: state.payer, people: o.people, day: o.day, start: o.start, dur: o.duration, walk: o.walk, needSeat: o.needSeat, budget: $("budget").value})); } catch (e) {}
+  document.querySelectorAll("#payer button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === state.payer));
+  $("payerNote").textContent = D.payers[state.payer].note;
+  $("budget").placeholder = D.payers[state.payer].budget.toLocaleString("ko-KR") + " (기본)";
+  scoredAll = D.restaurants.filter(r => r.kakao_id).map(r => ({r, s: S.score(r, o, D.payers, D.weights)}));
+  ranked = scoredAll.filter(x => x.s.eligible && (x.r.walk_min || 99) <= o.walk && (!o.needSeat || x.r.capacity.level === "confirmed"))
+                    .sort((a, b) => b.s.score - a.s.score || a.r.walk_min - b.r.walk_min);
+  const excluded = scoredAll.length - ranked.length;
+  $("sum").innerHTML = `<span><b>${ranked.length}</b> 곳이 조건에 맞아요</span><span class="note">${esc(D.payers[state.payer].label)} · ${o.people}명 · ${o.day}요일 ${esc(o.start)}부터 ${o.duration / 60}시간 · 1인 ${won(o.budget)} · 술집과 그 시간에 문 닫는 곳 등 ${excluded}곳 제외</span>`;
+  $("list").innerHTML = ranked.length ? ranked.slice(0, 15).map((x, i) => card(x, i + 1)).join("") :
+    `<div class="empty">조건에 맞는 곳이 없어요. 시간을 앞당기거나 걷는 거리를 늘려 보세요.</div>`;
+  draw();
+}
+
+function card({r, s}, n) {
+  const g = r.guide ? `<p class="guide">가이드: ${esc(r.guide.note)}</p>` : "";
+  const ev = (t, a) => a && a.length ? `<h4>${t}</h4><ul>${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
+  const close = r.weekday_close ? `평일 ${esc(r.weekday_close)} 마감` : "영업시간 미등록";
+  const off = r.closed_days ? ` · ${esc(r.closed_days)} 휴무` : "";
+  const rating = r.rating != null ? `★ ${r.rating} (${r.rating_count})` : "별점 없음";
+  return `<article class="card" id="c${esc(r.kakao_id)}">
+<div class="rank">${n}</div>
+<div><h3>${esc(r.name)}<span class="cat">${esc(r.category)}</span></h3></div>
+<div class="sc"><b>${Math.round(s.score)}</b><span>점 / 100</span></div>
+<div class="facts"><span>1인 약 <strong>${won(r.estimate.per_person)}</strong></span><span>도보 약 ${r.walk_min}분</span><span>${close}${off}</span><span>${rating}</span></div>
+<div class="badges">${badge(r.status.code, r.status.label, ST)}${badge(r.capacity.level, r.capacity.label.replace(/^\d+명/, opts().people + "명"), CAP)}${r.alcohol.level !== "low" ? badge(r.alcohol.level, r.alcohol.label, AL) : ""}${r.good_price_shop ? '<span class="bd g">착한가격업소</span>' : ""}</div>
+<ul class="why">${s.reasons.slice(1).map(x => `<li>${esc(x)}</li>`).join("")}${s.cautions.filter(x => x !== r.status.label && x !== r.alcohol.label).map(x => `<li class="c">${esc(x)}</li>`).join("")}</ul>
+${g}
+<details class="more"><summary>판단 근거와 메뉴 보기</summary>
+${ev("영업 상태", r.status.evidence)}${ev("자리", r.capacity.evidence)}${ev("술", r.alcohol.evidence)}
+<h4>가격</h4><ul><li>${esc(r.estimate.method)}</li>${(r.menu || "").split(";").filter(Boolean).map(m => { const i = m.lastIndexOf("="); return `<li>${esc(m.slice(0, i))} ${(+m.slice(i + 1)).toLocaleString("ko-KR")}원</li>`; }).join("")}</ul>
+<h4>영업시간</h4><ul><li>${esc(r.hours || "등록 안 됨")}</li></ul>
+${r.parking ? `<h4>주차</h4><ul><li>${esc(r.parking)}</li></ul>` : ""}
+${r.pay_options && r.pay_options.length ? `<h4>결제</h4><ul><li>${esc(r.pay_options.join(", "))}</li></ul>` : ""}
+</details>
+<div class="links"><a href="${esc(r.kakao_url)}" target="_blank" rel="noopener">카카오맵에서 보기</a>${r.tel ? `<span>전화 ${esc(r.tel)}</span>` : ""}<span class="note">${esc(r.address || "")}</span></div>
+</article>`;
+}
+
+const svg = $("map").querySelector("svg");
+function draw() {
+  const W = svg.clientWidth, H = svg.clientHeight;
+  if (!W || !H) return;
+  const lat0 = D.school.lat, lon0 = D.school.lon, k = Math.cos(lat0 * Math.PI / 180) * 111320;
+  const pts = D.restaurants.filter(r => r.lat).map(r => ({r, x: (r.lon - lon0) * k, y: (r.lat - lat0) * 111320}));
+  // 학교와 걸어서 20분 안의 가게가 모두 보이도록 화면에 맞춥니다
+  const near = pts.filter(p => (p.r.walk_min || 99) <= 20).concat([{x: 0, y: 0}]);
+  const xs = near.map(p => p.x), ys = near.map(p => p.y), pad = 34;
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const sc = Math.min((W - pad * 2) / Math.max(1, x1 - x0), (H - pad * 2) / Math.max(1, y1 - y0));
+  const ox = (W - (x1 - x0) * sc) / 2, oy = (H - (y1 - y0) * sc) / 2;
+  const X = x => ox + (x - x0) * sc, Y = y => H - oy - (y - y0) * sc;
+  const cx = X(0), cy = Y(0);
+  const m10 = 70 / 1.35;
+  let h = "";
+  [5, 10, 15, 20].forEach(min => {
+    const rad = min * m10 * sc;
+    h += `<circle cx="${cx}" cy="${cy}" r="${rad}" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="${min % 10 ? "3 5" : "0"}"/>`;
+    const lx = cx + rad * 0.5, ly = cy - rad * 0.87;
+    if (lx < W - 30 && ly > 14) h += `<text x="${lx + 4}" y="${ly}" font-size="12" fill="var(--mute)">${min}분</text>`;
+  });
+  const top = new Map(ranked.slice(0, 15).map((x, i) => [x.r.kakao_id, i + 1]));
+  const okSet = new Set(ranked.map(x => x.r.kakao_id));
+  const sorted = pts.slice().sort((a, b) => (top.has(a.r.kakao_id) - top.has(b.r.kakao_id)) || (okSet.has(a.r.kakao_id) - okSet.has(b.r.kakao_id)));
+  for (const p of sorted) {
+    const x = X(p.x), y = Y(p.y);
+    if (x < -10 || x > W + 10 || y < -10 || y > H + 10) continue;
+    const id = p.r.kakao_id, n = top.get(id);
+    if (n) h += `<g class="pin" data-id="${esc(id)}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="${W < 520 ? 9 : 11}" fill="var(--red)" stroke="var(--bg)" stroke-width="2"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="${W < 520 ? 10 : 12}" font-weight="800" fill="#fff">${n}</text><title>${esc(p.r.name)}</title></g>`;
+    else h += `<circle cx="${x}" cy="${y}" r="4.5" fill="${okSet.has(id) ? "var(--yel)" : "var(--line)"}" stroke="var(--bg)"><title>${esc(p.r.name)}</title></circle>`;
+  }
+  h += `<g><rect x="${cx - 9}" y="${cy - 9}" width="18" height="18" rx="3" fill="var(--ink)"/><text x="${cx + 14}" y="${cy + 5}" font-size="13" font-weight="700" fill="var(--ink)">학교</text></g>`;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = h;
+}
+svg.addEventListener("click", e => {
+  const g = e.target.closest(".pin"); if (!g) return;
+  const el = $("c" + g.dataset.id); if (!el) return;
+  document.querySelectorAll(".card.hit").forEach(c => c.classList.remove("hit"));
+  el.classList.add("hit"); el.scrollIntoView({behavior: "smooth", block: "start"});
+});
+const mapRO = new ResizeObserver(draw); mapRO.observe(svg);
+
+$("gone").innerHTML = D.restaurants.filter(r => !r.kakao_id).map(r =>
+  `<tr><td data-l="가게">${esc(r.name)}</td><td data-l="분류">${esc(r.guide.section)}</td><td data-l="가이드">${esc(r.guide.note)}</td><td data-l="상태">${esc(r.status.label)}</td></tr>`).join("");
+
+$("payer").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { state.payer = b.dataset.k; $("budget").value = ""; run(); } });
+for (const id of ["people", "day", "start", "dur", "budget", "walk", "needSeat"]) $(id).addEventListener("input", run);
+run();
+}
+</script>
+</body>
+</html>
