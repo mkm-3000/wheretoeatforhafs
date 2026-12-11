@@ -85,7 +85,7 @@ python -m mohyeon_eats fetch-licenses --kind 단란주점영업 --endpoint <상�
 
 CSV(한글 열 이름)와 API의 JSON(영문 코드 열 이름) 모두 읽습니다. 원본 파일은 크기 때문에 저장소에 올리지 않고, 모현읍에 해당하는 확인 결과만 `data/processed/refresh_report.json`에 남깁니다.
 
-현재 반영: 유흥주점영업(경기 용인시, 2026-12-11). 모현읍에서 영업 중인 유흥주점은 2곳이며, 그중 한 곳이 리오브리또·병아리김밥과 같은 건물(외대로 20) 지하에 있습니다. 통합 이후 열 이름이 바뀌었을 수 있어, 처음 받은 자료로 한 번 확인한 뒤 필요하면 `mohyeon_eats/sources/localdata.py`의 `COLUMN_CANDIDATES`에 이름을 더해 주세요.
+현재 반영: 유흥주점영업·단란주점영업(경기 용인시, 2026-12-11). 모현읍에서 영업 중인 곳은 유흥주점 2곳(팡팡, 채플린유흥주점)과 단란주점 1곳(별밤7080)이며, 맛집 목록과 이름이 겹치는 곳은 없습니다. 채플린유흥주점은 리오브리또·병아리김밥과 같은 건물(외대로 20) 지하에 있어 두 식당 카드에 주의로 표시합니다. 통합 이후 열 이름이 바뀌었을 수 있어, 처음 받은 자료로 한 번 확인한 뒤 필요하면 `mohyeon_eats/sources/localdata.py`의 `COLUMN_CANDIDATES`에 이름을 더해 주세요.
 
 키는 환경 변수로만 넘기고 저장소에 올리지 마세요(`.gitignore`에 `.env`가 들어 있어요). 결과는 `data/processed/refresh_report.json`에 저장되고, 다음 build부터 반영됩니다.
 

@@ -278,7 +278,7 @@ if (D.adult_venues && D.license_checked) {
   $("adultNote").textContent = `공식 인허가 자료(행정안전부 식품 인허가 중 ${kinds.join("·")}, ${D.license_checked} 반영)에서`
     + (missing.length ? ` 확인했어요. ${missing.join("·")} 자료는 아직 반영하지 않았어요. 아래는` : "")
     + ` 모현읍 주소로 영업 중인 업소예요. 청소년이 들어갈 수 없는 곳이라 추천에 나오지 않아요. 같은 건물에 있는 식당은 다른 업소지만 카드에 주의로 표시해요.`;
-  $("adult").innerHTML = D.adult_venues.length ? D.adult_venues.map(v => `<tr><td data-l="업소">${esc(v.name)}</td><td data-l="업종">${esc(v.service)}${v.biz_type ? " · " + esc(v.biz_type) : ""}</td><td data-l="주소">${esc(v.address.split(" 경기도")[0])}</td><td data-l="같은 건물">${esc(same(v.name).join(", ") || "-")}</td></tr>`).join("") : `<tr><td colspan="4">모현읍 주소의 영업 중인 업소가 없어요.</td></tr>`;
+  $("adult").innerHTML = D.adult_venues.length ? D.adult_venues.map(v => `<tr><td data-l="업소">${esc(v.name)}</td><td data-l="업종">${esc(v.service)}${v.biz_type && v.biz_type !== v.service ? " · " + esc(v.biz_type) : ""}</td><td data-l="주소">${esc(v.address.split(" 경기도")[0])}</td><td data-l="같은 건물">${esc(same(v.name).join(", ") || "-")}</td></tr>`).join("") : `<tr><td colspan="4">모현읍 주소의 영업 중인 업소가 없어요.</td></tr>`;
   $("licLine").textContent = `술집(호프·요리주점)은 기본으로 빼요. 유흥·단란주점은 공식 인허가 자료(${D.license_checked} 반영)로 확인해요.`;
 }
 
