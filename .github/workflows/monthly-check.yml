@@ -1,0 +1,82 @@
+# 매달 한 번 가게 상태를 다시 확인하고, 바뀐 점이 있으면 데이터를 고쳐 올리고 이슈로 알려 줍니다.
+# 필요한 비밀 값(저장소 Settings → Secrets and variables → Actions → New repository secret):
+#   DATA_GO_KR_SERVICE_KEY  공공데이터포털 인증키(Decoding). 인허가 자료(영업·폐업, 유흥·단란주점) 확인
+#   KAKAO_REST_API_KEY      (선택) 카카오 로컬 API. 새 가게 찾기, 지도에서 내려간 가게 확인
+#   NAVER_CLIENT_ID / NAVER_CLIENT_SECRET  (선택) 네이버 블로그 검색 API. 최근 후기 날짜 확인
+# 비밀 값이 없는 부분은 건너뛰고, 앞서 확인한 결과를 그대로 유지합니다.
+name: monthly-check
+
+on:
+  schedule:
+    - cron: "17 18 1 * *"   # 매달 2일 새벽 3시 17분 (한국 시간)
+  workflow_dispatch:         # Actions 탭에서 'Run workflow'로 바로 실행
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: monthly-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
+      KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
+      NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
+      NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 지금 데이터 보관
+        run: cp data/processed/restaurants.json /tmp/before.json
+
+      - name: 인허가 자료 받기 (공공데이터포털)
+        if: env.DATA_GO_KR_SERVICE_KEY != ''
+        continue-on-error: true
+        run: |
+          for kind in 유흥주점영업 단란주점영업 일반음식점 휴게음식점; do
+            python -m mohyeon_eats fetch-licenses --kind "$kind" || echo "::warning::$kind 자료를 받지 못했어요. 활용 신청과 인증키를 확인해 주세요."
+          done
+
+      - name: 다시 확인하고 데이터 만들기
+        run: python -m mohyeon_eats refresh --localdata-dir data/localdata
+
+      - name: 테스트
+        run: python -m unittest discover -s tests -t .
+
+      - name: 바뀐 점 정리
+        id: diff
+        run: |
+          python -m mohyeon_eats diff /tmp/before.json data/processed/restaurants.json --out /tmp/summary.md
+          cat /tmp/summary.md >> "$GITHUB_STEP_SUMMARY"
+          if git diff --quiet -- data/processed/restaurants.json docs/data.js; then echo "data_changed=false" >> "$GITHUB_OUTPUT"; else echo "data_changed=true" >> "$GITHUB_OUTPUT"; fi
+          if grep -q "바뀐 점이 없어요" /tmp/summary.md; then echo "notable=false" >> "$GITHUB_OUTPUT"; else echo "notable=true" >> "$GITHUB_OUTPUT"; fi
+
+      - name: 바뀐 데이터 올리기
+        if: steps.diff.outputs.data_changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data docs
+          git commit -m "월간 점검 $(date -u +%Y-%m): 가게 상태 갱신"
+          git push
+
+      - name: 이슈로 알리기
+        if: steps.diff.outputs.notable == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "자동 월간 점검 결과예요. 아래 내용을 확인하고, 직접 확인한 가게는 \`data/manual_status.csv\`에 적어 주세요."
+            echo
+            cat /tmp/summary.md
+            echo
+            echo "실행 기록: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          } > /tmp/issue.md
+          gh issue create --title "월간 점검 $(date -u +%Y-%m): 바뀐 점이 있어요" --body-file /tmp/issue.md

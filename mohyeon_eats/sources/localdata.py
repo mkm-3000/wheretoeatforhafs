@@ -8,8 +8,8 @@
 
 CSV(옛 형식, 한글 열 이름)와 공공데이터포털 API의 JSON(영문 코드 열 이름)을 모두 읽습니다.
 열 이름이 파일마다 다를 수 있어, COLUMN_CANDIDATES 에 있는 이름을 차례로 시도합니다.
-API 응답의 영문 코드 이름은 요청변수(BPLC_NM, ROAD_NM_ADDR, SALS_STTS_CD 등)에서 확인한 것과,
-같은 규칙으로 추정한 것이 섞여 있어요. 실제 파일과 다르면 여기에 이름을 더하면 됩니다.
+API 응답의 영문 코드 이름(BPLC_NM, SALS_STTS_NM, ROAD_NM_ADDR, LOTNO_ADDR, CLSBIZ_YMD, CRD_INFO_X 등)은
+공공데이터포털 API 명세(2026-12-11 확인)와 같아요. 휴업 기간 열은 명세에 없어 비어 있을 수 있어요.
 """
 
 from __future__ import annotations

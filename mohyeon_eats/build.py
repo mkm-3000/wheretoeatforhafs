@@ -191,7 +191,7 @@ def page_payload(records: list[dict], report: dict | None = None) -> dict:
     report = report or {}
     return {
         "adult_venues": report.get("adult_venues") or [],
-        "license_checked": report.get("generated") if report.get("license_files") else None,
+        "license_checked": (report.get("license_generated") or report.get("generated")) if report.get("license_files") else None,
         "license_kinds": sorted({k for f in report.get("license_files") or [] for k in ("유흥주점", "단란주점", "일반음식점", "휴게음식점") if k in f}),
         "generated": config.DATA_AS_OF.isoformat(),
         "school": {"name": config.SCHOOL_NAME, "lat": config.SCHOOL_LAT, "lon": config.SCHOOL_LON},

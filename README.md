@@ -79,9 +79,11 @@ python -m mohyeon_eats refresh --localdata data/localdata/유흥주점영업.jso
 
 ```bash
 export DATA_GO_KR_SERVICE_KEY=...    # 공공데이터포털 일반 인증키 (Decoding)
-python -m mohyeon_eats fetch-licenses --kind 유흥주점영업 --endpoint <상세 페이지의 호출 주소>
-python -m mohyeon_eats fetch-licenses --kind 단란주점영업 --endpoint <상세 페이지의 호출 주소>
+python -m mohyeon_eats fetch-licenses --kind 유흥주점영업   # 일반음식점, 휴게음식점, 단란주점영업도 같은 방법
+python -m mohyeon_eats refresh --localdata-dir data/localdata
 ```
+
+네 업종의 호출 주소(`https://apis.data.go.kr/1741000/entertainment_bars/info` 등)는 코드에 들어 있어요. 공공데이터포털에서 업종마다 '활용 신청'을 해야 인증키로 부를 수 있어요(자동 승인).
 
 CSV(한글 열 이름)와 API의 JSON(영문 코드 열 이름) 모두 읽습니다. 원본 파일은 크기 때문에 저장소에 올리지 않고, 모현읍에 해당하는 확인 결과만 `data/processed/refresh_report.json`에 남깁니다.
 
@@ -92,6 +94,24 @@ CSV(한글 열 이름)와 API의 JSON(영문 코드 열 이름) 모두 읽습니
 통합 이후 열 이름이 바뀌었을 수 있어, 처음 받은 자료로 한 번 확인한 뒤 필요하면 `mohyeon_eats/sources/localdata.py`의 `COLUMN_CANDIDATES`에 이름을 더해 주세요.
 
 키는 환경 변수로만 넘기고 저장소에 올리지 마세요(`.gitignore`에 `.env`가 들어 있어요). 결과는 `data/processed/refresh_report.json`에 저장되고, 다음 build부터 반영됩니다.
+
+### 매달 자동 점검
+
+`.github/workflows/monthly-check.yml`이 매달 2일 새벽(한국 시간)에 돌아요. Actions 탭에서 `monthly-check`를 골라 **Run workflow**로 바로 돌릴 수도 있어요.
+
+1. 공공데이터포털에서 인허가 자료 네 가지를 받아(인증키가 있을 때) 영업·휴업·폐업과 유흥·단란주점을 다시 확인해요.
+2. 카카오·네이버 키가 있으면 새 가게와 최근 후기 날짜도 확인해요.
+3. 테스트를 돌린 뒤, 가게 상태가 바뀌었으면 데이터와 웹페이지를 고쳐 올리고 **이슈**로 바뀐 점을 알려 줘요.
+
+키는 저장소 **Settings → Secrets and variables → Actions → New repository secret**에 넣어요.
+
+| 이름 | 필요 여부 | 하는 일 |
+|---|---|---|
+| `DATA_GO_KR_SERVICE_KEY` | 권장 | 공공데이터포털 인증키(Decoding). 영업·폐업, 유흥·단란주점 확인 |
+| `KAKAO_REST_API_KEY` | 선택 | 새로 생긴 음식점 찾기, 지도에서 내려간 가게 확인 |
+| `NAVER_CLIENT_ID`, `NAVER_CLIENT_SECRET` | 선택 | 가게별 최근 블로그 후기 날짜 확인 |
+
+키가 없는 부분은 건너뛰고 앞서 확인한 결과를 그대로 유지해요. 카카오맵에서 가져온 영업시간·메뉴 가격은 자동으로 다시 모으지 않으니, 크게 바뀐 가게는 사람이 확인해 주세요.
 
 ### 직접 확인한 상태 반영하기
 

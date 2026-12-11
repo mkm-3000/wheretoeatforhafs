@@ -320,3 +320,35 @@ class ManualStatusTest(unittest.TestCase):
             self.assertEqual(build.apply_manual(recs, p), 1)
         self.assertEqual(recs[0]["status"]["code"], "closed")
         self.assertIn("제보", recs[0]["status"]["label"])
+
+
+class MonthlyCheckTest(unittest.TestCase):
+    def test_merge_keeps_previous_license_results(self):
+        from mohyeon_eats import refresh
+        old = {"generated": "2026-12-11", "localdata": {"1": {"state": "closed"}}, "adult_venues": [{"name": "A"}],
+               "license_files": ["x.csv"], "same_building": {}, "license_generated": "2026-12-11", "kakao": None, "naver": {}}
+        new = {"generated": "2027-01-02", "localdata": {}, "kakao": None, "naver": {}}
+        m = refresh.merge_with_previous(new, old)
+        self.assertEqual(m["localdata"], {"1": {"state": "closed"}})
+        self.assertEqual(m["license_generated"], "2026-12-11")
+        self.assertEqual(m["generated"], "2027-01-02")
+
+    def test_merge_replaces_when_rechecked(self):
+        from mohyeon_eats import refresh
+        old = {"localdata": {"1": {"state": "closed"}}, "license_files": ["x.csv"]}
+        new = {"localdata": {"2": {"state": "open"}}, "license_files": ["y.json"]}
+        self.assertEqual(refresh.merge_with_previous(new, old)["localdata"], {"2": {"state": "open"}})
+
+    def test_diff_reports_status_change(self):
+        import tempfile
+        from mohyeon_eats import diff
+        a = {"kakao_id": "1", "name": "가게", "status": {"code": "active", "label": "영업 중으로 보임"}, "alcohol": {"level": "low", "label": "식사 위주"}}
+        b = json.loads(json.dumps(a)); b["status"] = {"code": "closed", "label": "인허가상 폐업 (2027-01-01)"}
+        with tempfile.TemporaryDirectory() as d:
+            pa, pb = Path(d) / "a.json", Path(d) / "b.json"
+            pa.write_text(json.dumps([a], ensure_ascii=False), encoding="utf-8")
+            pb.write_text(json.dumps([b], ensure_ascii=False), encoding="utf-8")
+            text, n = diff.summarize(pa, pb)
+            self.assertEqual(n, 1)
+            self.assertIn("영업 중으로 보임 → 인허가상 폐업", text)
+            self.assertEqual(diff.summarize(pa, pa)[1], 0)

@@ -29,6 +29,7 @@ def run(records: list[dict], localdata_paths: list[Path] | None = None, as_of: d
         found = kakao_local.discover(kakao_key)
         known = {r["kakao_id"] for r in records if r.get("kakao_id")}
         report["kakao"] = {
+            "checked_on": as_of.isoformat(),
             "new_candidates": [v for k, v in found.items() if k not in known],
             "delisted": [r["kakao_id"] for r in records
                          if r.get("kakao_id") and r["kakao_id"] not in found
@@ -134,13 +135,44 @@ def apply_report(records: list[dict], report: dict) -> None:
                                 "evidence": [f"공식 인허가 자료의 업태가 '{ld['alcohol_biz_type']}'예요."]}
 
 
-def main(localdata_paths: list[str]) -> Path:
+LICENSE_KEYS = ("localdata", "adult_venues", "license_files", "same_building", "coordinate_fit_points", "license_generated")
+
+
+def merge_with_previous(new: dict, old: dict | None) -> dict:
+    """이번에 확인하지 않은 부분(키가 없던 API, 넣지 않은 인허가 자료)은 지난 결과를 이어 씁니다.
+    그래야 자동 점검에서 일부만 확인해도 앞서 확인한 결과가 지워지지 않아요."""
+    if not old:
+        return new
+    out = dict(new)
+    if not new.get("license_files"):
+        for k in LICENSE_KEYS:
+            if k in old:
+                out[k] = old[k]
+    if new.get("kakao") is None and old.get("kakao") is not None:
+        out["kakao"] = old["kakao"]
+    if not new.get("naver") and old.get("naver"):
+        out["naver"] = old["naver"]
+    return out
+
+
+def license_files_in(folder: Path) -> list[Path]:
+    return sorted(p for p in folder.glob("*") if p.suffix.lower() in (".csv", ".json"))
+
+
+def main(localdata_paths: list[str], localdata_dir: str | None = None) -> Path:
     from .build import OUT, main as build_main
     records = build_main()
-    report = run(records, [Path(p) for p in localdata_paths] if localdata_paths else None, as_of=date.today(),
+    paths = [Path(p) for p in localdata_paths]
+    if localdata_dir:
+        paths += license_files_in(Path(localdata_dir))
+    report = run(records, paths or None, as_of=date.today(),
                  kakao_key=os.environ.get("KAKAO_REST_API_KEY"),
                  naver_id=os.environ.get("NAVER_CLIENT_ID"), naver_secret=os.environ.get("NAVER_CLIENT_SECRET"))
+    if paths:
+        report["license_generated"] = report["generated"]
     path = OUT / "refresh_report.json"
+    old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+    report = merge_with_previous(report, old)
     path.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     build_main()
     return path

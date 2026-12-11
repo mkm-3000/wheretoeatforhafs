@@ -12,6 +12,7 @@ import argparse
 import json
 import os
 import sys
+from pathlib import Path
 
 from . import build, config, recommend, refresh
 
@@ -35,10 +36,16 @@ def main(argv=None) -> None:
 
     rf = sub.add_parser("refresh", help="공식 API·공공데이터로 다시 확인합니다")
     rf.add_argument("--localdata", nargs="*", default=[], help="인허가 자료 경로들 (CSV 또는 JSON)")
+    rf.add_argument("--localdata-dir", help="이 폴더의 CSV·JSON을 모두 인허가 자료로 씁니다")
+
+    df = sub.add_parser("diff", help="두 시점의 restaurants.json을 비교해 바뀐 점을 요약합니다")
+    df.add_argument("before")
+    df.add_argument("after")
+    df.add_argument("--out", help="요약(마크다운)을 저장할 파일")
 
     fl = sub.add_parser("fetch-licenses", help="공공데이터포털 인허가 API에서 모현읍 업소를 받습니다")
     fl.add_argument("--kind", required=True, help="저장할 이름. 예: 유흥주점영업, 단란주점영업, 일반음식점")
-    fl.add_argument("--endpoint", required=True, help="공공데이터포털 상세 페이지의 호출 주소")
+    fl.add_argument("--endpoint", help="호출 주소. 비우면 --kind 에 맞는 기본 주소를 씁니다")
     fl.add_argument("--area", default="모현읍")
 
     a = ap.parse_args(argv)
@@ -68,11 +75,21 @@ def main(argv=None) -> None:
         key = os.environ.get("DATA_GO_KR_SERVICE_KEY")
         if not key:
             sys.exit("환경 변수 DATA_GO_KR_SERVICE_KEY 에 공공데이터포털 인증키(Decoding)를 넣어 주세요.")
-        items = data_go_kr.fetch(a.endpoint, key, a.area)
+        endpoint = a.endpoint or data_go_kr.ENDPOINTS.get(a.kind)
+        if not endpoint:
+            sys.exit(f"--endpoint 를 넣어 주세요. 기본 주소가 있는 업종: {', '.join(data_go_kr.ENDPOINTS)}")
+        items = data_go_kr.fetch(endpoint, key, a.area)
         path = data_go_kr.save(items, a.kind, build.ROOT / "data" / "localdata")
         print(f"{a.area} 업소 {len(items)}건을 저장했어요 → {path}")
+    elif a.cmd == "diff":
+        from . import diff
+        text, changed = diff.summarize(a.before, a.after, build.OUT / "refresh_report.json")
+        if a.out:
+            Path(a.out).write_text(text, encoding="utf-8")
+        print(text)
+        print(f"::notice::changes={changed}") if os.environ.get("GITHUB_ACTIONS") else None
     elif a.cmd == "refresh":
-        path = refresh.main(a.localdata)
+        path = refresh.main(a.localdata, a.localdata_dir)
         print(f"다시 확인한 결과를 저장했어요 → {path}")
 
 
