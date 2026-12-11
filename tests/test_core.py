@@ -308,3 +308,15 @@ class LicenseMatchTest(unittest.TestCase):
         la, lo = f(500, 500)
         self.assertAlmostEqual(la, 37.0045, places=4)
         self.assertAlmostEqual(lo, 127.0055, places=4)
+
+
+class ManualStatusTest(unittest.TestCase):
+    def test_manual_closed_overrides(self):
+        import tempfile
+        recs = [assess.enrich({"name": "고기어때", "match": "not_found", "guide": {"name": "고기어때"}}, AS_OF)]
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "m.csv"
+            p.write_text("name,status,date,source,note\n고기어때,closed,2026-12-11,제보,직접 확인\n", encoding="utf-8")
+            self.assertEqual(build.apply_manual(recs, p), 1)
+        self.assertEqual(recs[0]["status"]["code"], "closed")
+        self.assertIn("제보", recs[0]["status"]["label"])

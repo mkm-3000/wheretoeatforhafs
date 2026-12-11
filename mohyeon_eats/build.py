@@ -212,6 +212,26 @@ def write_page_data(records: list[dict], docs: Path, report: dict | None = None)
     (OUT / "standalone.html").write_text(standalone, encoding="utf-8")
 
 
+MANUAL_LABELS = {"closed": "폐업", "paused": "휴업", "open": "영업 중"}
+
+
+def apply_manual(records: list[dict], path: Path) -> int:
+    """사람이 직접 확인한 상태(data/manual_status.csv)를 마지막에 덮어씁니다. 지도·인허가 자료보다 우선해요."""
+    if not path.exists():
+        return 0
+    n = 0
+    for row in load_guide(path):
+        for r in records:
+            if row["name"] in (r["name"], (r.get("guide") or {}).get("name")):
+                code = {"closed": "closed", "paused": "paused", "open": "active"}[row["status"]]
+                label = f"{MANUAL_LABELS[row['status']]} ({row['source']}, {row['date']})"
+                ev = r["status"]["evidence"] + [f"{row['date']} {row['source']}: {row['note']}"]
+                r["status"] = {"code": code, "label": label, "evidence": ev}
+                r["manual_status"] = row
+                n += 1
+    return n
+
+
 def main() -> list[dict]:
     OUT.mkdir(parents=True, exist_ok=True)
     details = load_details(RAW / "kakao_details_2026-12-11.jsonl")
@@ -224,6 +244,7 @@ def main() -> list[dict]:
         from .refresh import apply_report
         report = json.loads(refresh_path.read_text(encoding="utf-8"))
         apply_report(records, report)
+    apply_manual(records, ROOT / "data" / "manual_status.csv")
     (OUT / "restaurants.json").write_text(json.dumps(records, ensure_ascii=False, indent=1), encoding="utf-8")
     write_csv(records, OUT / "restaurants.csv")
     write_sqlite(records, OUT / "mohyeon_eats.sqlite")
