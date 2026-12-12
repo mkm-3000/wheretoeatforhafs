@@ -39,6 +39,7 @@ def polarity(text: str) -> int:
     return 1 if wp else 0
 AD = re.compile(r"협찬|체험단|원고료|제공받|소정의")
 TAG = re.compile(r"<[^>]+>")
+LOCAL = re.compile(r"모현|외대|왕산|처인")
 
 
 def search(client_id: str, secret: str, query: str, display: int = 100,
@@ -51,10 +52,12 @@ def search(client_id: str, secret: str, query: str, display: int = 100,
 def activity(items: list[dict], name: str, as_of: date) -> dict:
     """가게 이름이 제목·요약에 들어간 글만 세어 최근 활동을 요약합니다."""
     key = re.sub(r"\s+", "", name.split(" ")[0])
+    # '맘스터치 한국외대글로벌점'처럼 지점명이 붙은 체인점은 다른 지점 글이 섞이기 쉬워, 동네 이름도 함께 나온 글만 셉니다.
+    branch = len(name.split(" ")) > 1 and name.split(" ")[-1].endswith("점")
     rel = []
     for it in items:
         text = TAG.sub("", it.get("title", "") + " " + it.get("description", ""))
-        if key in re.sub(r"\s+", "", text):
+        if key in re.sub(r"\s+", "", text) and (not branch or LOCAL.search(text)):
             rel.append((it.get("postdate", ""), text, it.get("link")))
     dates = sorted(d for d, _, _ in rel if len(d) == 8)
     latest = f"{dates[-1][:4]}-{dates[-1][4:6]}-{dates[-1][6:]}" if dates else None
