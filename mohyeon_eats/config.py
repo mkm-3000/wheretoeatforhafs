@@ -3,9 +3,9 @@
 from dataclasses import dataclass, field
 from datetime import date
 
-# 용인한국외국어대학교부설고등학교 (경기 용인시 처인구 모현읍 외대로54번길 50, 지번 왕산리 266)
-# 좌표 출처: 카카오맵 장소 8133135, 2026-12-11 확인
-SCHOOL_NAME = "용인한국외국어대학교부설고등학교"
+# 기준 학교 (경기 용인시 처인구 모현읍). 학교 이름은 밝히지 않아요.
+# 좌표 출처: 카카오맵 장소 정보, 2026-12-11 확인
+SCHOOL_NAME = "학교"
 SCHOOL_LAT = 37.32972247
 SCHOOL_LON = 127.2550247
 

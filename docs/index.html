@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>모현 회식 맛집 찾기</title>
-<meta name="claude:search" content="용인한국외국어대학교부설고등학교 근처 모현읍 식당을 동아리 회식 조건으로 고르는 도구입니다. 인원, 요일과 시간, 1인 예상 지출액, 걸어서 갈 거리를 고르면 영업 여부와 단체석, 술집 여부를 따져 추천 순위(고깃집 먼저)와 학교 기준 거리 지도를 보여 줍니다. 맛집 지도, 회식 장소 추천기, 동네 식당 가이드와 비슷합니다.">
+<meta name="claude:search" content="경기 용인시 모현읍 학교 주변 식당을 동아리 회식 조건으로 고르는 도구입니다. 인원, 요일과 시간, 1인 예상 지출액, 걸어서 갈 거리를 고르면 영업 여부와 단체석, 술집 여부를 따져 추천 순위(고깃집 먼저)와 학교 기준 거리 지도를 보여 줍니다. 맛집 지도, 회식 장소 추천기, 동네 식당 가이드와 비슷합니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap">
 <style>
 /* VOICE: 친구가 써 준 동네 가이드처럼 다정하지만, 숫자와 근거는 정확하게
-   IDEA: 학교 게시판에 붙은 '회식 장소 쪽지' — 고추장처럼 붉은 띠 아래 조건표와 학교 중심 거리 지도
+   IDEA: 학교 게시판에 붙은 '회식 장소 쪽지' — 남색 제목 띠와 노란 줄 아래 조건표와 학교 중심 거리 지도
    PICTURE: 학교를 중심으로 도보 5·10·15·20분 원을 그리고, 조건에 맞는 가게를 순위 번호로 찍은 지도
-   COLOUR and TYPE: 흰 바탕, 먹색 글자, 고추장 빨강 띠 하나, 계란말이 노랑 강조; 제목 Black Han Sans, 본문 Noto Sans KR
-   LAYOUT: 붉은 제목 띠 → 왼쪽 조건, 오른쪽 지도 → 추천 카드 목록 → 지도에 없는 가게 → 데이터 설명 */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141416);--ink:light-dark(#18191d,#ecebe8);--mute:light-dark(#5d6068,#a3a5ab);--line:light-dark(#e6e4df,#2c2d31);--red:light-dark(#d8402a,#e85a43);--redink:#fff;--yel:light-dark(#ffc83d,#f2b628);--card:light-dark(#fafaf8,#1c1d20);--ok:light-dark(#1d7a4a,#5cc98d);--warn:light-dark(#b05a00,#f0a33e);--bad:light-dark(#b3261e,#ff7a70)}
+   COLOUR and TYPE: 흰 바탕, 먹색 글자, 남색·파랑 주색과 노랑 강조; 제목 Black Han Sans, 본문 Noto Sans KR
+   LAYOUT: 남색 제목 띠 → 왼쪽 조건, 오른쪽 지도 → 추천 카드 목록 → 지도에 없는 가게 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141416);--ink:light-dark(#18191d,#ecebe8);--mute:light-dark(#5d6068,#a3a5ab);--line:light-dark(#e6e4df,#2c2d31);--navy:#0d2b6b;--blue:light-dark(#1b4fb5,#7fa6ff);--btn:#1b4fb5;--yel:light-dark(#f5b800,#f2c230);--card:light-dark(#fafaf8,#1c1d20);--ok:light-dark(#1d7a4a,#5cc98d);--warn:light-dark(#b05a00,#f0a33e);--bad:light-dark(#b3261e,#ff7a70)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
@@ -30,14 +30,22 @@ button,select,input{font:inherit;font-size:16px;color:var(--ink)}
 <body>
 
 <style>
-.top{background:var(--red);color:var(--redink)}
-.top h1{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-size:clamp(36px,6vw,58px);letter-spacing:.01em}
-.top p{margin:12px 0 0;max-width:62ch;opacity:.95}
-.top .meta{font-size:13px;opacity:.85;margin-top:10px}
+.top{position:relative;overflow:hidden;background:var(--navy);color:#fff;border-bottom:8px solid var(--yel);padding-block:clamp(32px,5vw,68px)}
+.top::after{content:"";position:absolute;right:max(-120px,-8vw);top:50%;width:min(520px,70vw);aspect-ratio:1;transform:translateY(-50%);border-radius:50%;
+  background:repeating-radial-gradient(circle,transparent 0 46px,rgba(245,184,0,.32) 46px 48px);pointer-events:none}
+.top::before{content:"";position:absolute;right:calc(max(-120px,-8vw) + min(260px,35vw) - 9px);top:calc(50% - 9px);width:18px;height:18px;border-radius:50%;background:var(--yel);box-shadow:0 0 0 6px rgba(245,184,0,.25);z-index:1}
+.top .wrap{position:relative;z-index:2}
+.top .kicker{display:inline-block;background:var(--yel);color:var(--navy);font-weight:800;font-size:14px;letter-spacing:.02em;padding:4px 12px;border-radius:999px;margin-bottom:14px}
+.top h1{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-size:clamp(38px,6.4vw,64px);letter-spacing:.01em}
+.top h1 em{font-style:normal;color:var(--yel)}
+.top p{margin:14px 0 0;max-width:58ch;color:#dfe7fb}
+.top .meta{display:inline-block;font-size:13px;color:#fff;margin-top:16px;padding:6px 12px;border:1px solid rgba(255,255,255,.28);border-radius:8px;background:rgba(255,255,255,.06)}
+@media(max-width:700px){.top::after,.top::before{display:none}}
 </style>
 <header class="band top"><div class="wrap">
-<h1>모현 회식 맛집 찾기</h1>
-<p>용인한국외국어대학교부설고등학교 주변 식당을 동아리 회식 조건으로 골라 드려요. 몇 명인지, 언제 가는지, 1인에 얼마쯤 쓸지 정하면 영업 여부와 자리, 가격, 거리를 따져 순위를 매겨요. 회식은 주로 고깃집에서 하니 조건에 맞는 고깃집을 먼저 보여 드려요.</p>
+<span class="kicker">동아리 회식 장소 추천</span>
+<h1>모현 <em>회식</em> 맛집 찾기</h1>
+<p>학교 주변 식당을 동아리 회식 조건으로 골라 드려요. 몇 명인지, 언제 가는지, 1인에 얼마쯤 쓸지 정하면 영업 여부와 자리, 가격, 거리를 따져 순위를 매겨요. 회식은 주로 고깃집에서 하니 조건에 맞는 고깃집을 먼저 보여 드려요.</p>
 <div class="meta" id="meta"></div>
 </div></header>
 
@@ -51,7 +59,7 @@ button,select,input{font:inherit;font-size:16px;color:var(--ink)}
 @media(max-width:420px){.row3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 select,input[type=number],input[type=time],input[type=month]{min-height:46px;border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg);width:100%}
 .chk{display:flex!important;align-items:center;gap:10px;font-weight:400!important;font-size:15px!important;min-height:44px}
-.chk input{width:20px;height:20px;accent-color:var(--red)}
+.chk input{width:20px;height:20px;accent-color:var(--blue)}
 .mapbox{border:1.5px solid var(--line);border-radius:14px;padding:10px;background:var(--card)}
 .fig{position:relative;min-height:380px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-top:8px}
@@ -73,17 +81,17 @@ select,input[type=number],input[type=time],input[type=month]{min-height:46px;bor
 <label class="chk"><input type="checkbox" id="needSeat"> 단체석 근거가 있는 곳만 보기</label>
 </form>
 <div class="mapbox"><div class="fig" id="map" role="img" aria-label="학교 기준 식당 위치 지도"><svg></svg></div>
-<div class="legend"><span><i style="background:var(--red)"></i>추천 순위</span><span><i style="background:var(--yel)"></i>조건에 맞음</span><span><i style="background:var(--line)"></i>조건 밖</span><span>원: 도보 약 5·10·15·20분</span></div></div>
+<div class="legend"><span><i style="background:var(--blue)"></i>추천 순위</span><span><i style="background:var(--yel)"></i>조건에 맞음</span><span><i style="background:var(--line)"></i>조건 밖</span><span>원: 도보 약 5·10·15·20분</span></div></div>
 </div></section>
 
 <style>
 .res{border-top:1px solid var(--line)}
 .sum{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline;margin-bottom:18px}
-.sum b{font-size:clamp(30px,4vw,44px);font-weight:800;color:var(--red);line-height:1}
+.sum b{font-size:clamp(30px,4vw,44px);font-weight:800;color:var(--blue);line-height:1}
 .list{display:grid;gap:14px}
 .card{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:6px 16px;padding:18px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);scroll-margin-top:16px}
-.card.hit{border-color:var(--red)}
-.rank{font-family:"Black Han Sans",sans-serif;font-size:34px;line-height:1;color:var(--red)}
+.card.hit{border-color:var(--blue)}
+.rank{font-family:"Black Han Sans",sans-serif;font-size:34px;line-height:1;color:var(--blue)}
 .card h3{font-size:20px;font-weight:800}
 .cat{color:var(--mute);font-size:14px;font-weight:400;margin-left:6px}
 .sc{text-align:right;white-space:nowrap;line-height:1.1}.sc b{font-size:26px;font-weight:800}.sc span{display:block;font-size:12px;color:var(--mute)}
@@ -119,15 +127,15 @@ select,input[type=number],input[type=time],input[type=month]{min-height:46px;bor
 .stars{display:flex;gap:6px;flex-wrap:wrap}
 .stars label{display:flex;align-items:center;justify-content:center;min-width:52px;min-height:44px;border:1.5px solid var(--line);border-radius:8px;cursor:pointer;font-weight:600;background:var(--bg)}
 .stars input{position:absolute;opacity:0;width:1px;height:1px}
-.stars input:checked+span{color:var(--red)}
-.stars label:has(input:checked){border-color:var(--red)}
+.stars input:checked+span{color:var(--blue)}
+.stars label:has(input:checked){border-color:var(--blue)}
 .stars input:focus-visible+span{outline:3px solid var(--yel);outline-offset:4px}
-.send{min-height:48px;border:0;border-radius:10px;background:var(--red);color:#fff;font-weight:700;font-size:16px;cursor:pointer;padding:0 22px;justify-self:start}
+.send{min-height:48px;border:0;border-radius:10px;background:var(--btn);color:#fff;font-weight:700;font-size:16px;cursor:pointer;padding:0 22px;justify-self:start}
 .send:disabled{opacity:.6;cursor:wait}
 .rv a{color:var(--ink);font-weight:600}.msg{font-size:15px;margin:0}.msg.ok{color:var(--ok)}.msg.err{color:var(--bad)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .cm{grid-column:2/4;font-size:14px;color:var(--ink)}
-.cm b{color:var(--red)}
+.cm b{color:var(--blue)}
 .rvbtn{grid-column:2/4;justify-self:start;min-height:40px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;padding:0 12px;font-size:14px}
 @media(max-width:600px){.cm,.rvbtn{grid-column:1/3}}
 </style>
@@ -173,19 +181,6 @@ select,input[type=number],input[type=time],input[type=month]{min-height:46px;bor
 <table class="stack"><thead><tr><th>업소</th><th>업종</th><th>주소</th><th>같은 건물 식당</th></tr></thead><tbody id="adult"></tbody></table>
 </div></section>
 
-<style>
-footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
-footer ul{padding-left:18px;margin:8px 0 0;max-width:80ch}
-</style>
-<footer class="band"><div class="wrap">
-<strong style="color:var(--ink)">데이터는 이렇게 만들었어요</strong>
-<ul>
-<li>가게 목록: '모현어제훈민정식' 가이드에 있는 48곳과, 학교 주변 카카오맵 검색으로 새로 찾은 곳.</li>
-<li>영업시간, 메뉴 가격, 매장 정보, 후기 키워드와 최근 후기 날짜: 카카오맵 장소 페이지(<span id="asof"></span> 확인). 후기 본문은 옮기지 않았어요.</li>
-<li>'영업 중으로 보임'은 지도에 영업시간이 있고 최근 1년 안에 후기나 블로그 글이 있다는 뜻이에요. 폐업을 확정하려면 공식 인허가 자료가 필요해요.</li>
-<li id="licLine">술집(호프·요리주점)은 기본으로 빼요. 유흥·단란주점 여부는 인허가 자료를 넣었을 때만 확인돼요.</li>
-</ul>
-</div></footer>
 
 <script src="data.js"></script>
 <script src="score.js"></script>
@@ -200,8 +195,7 @@ const DAYS = "월화수목금토일";
 const state = {};
 try { Object.assign(state, JSON.parse(localStorage.getItem("mohyeon-opt") || "{}")); } catch (e) {}
 
-$("meta").textContent = `기준: ${D.school.name} · 데이터 확인일 ${D.generated} · ${D.restaurants.length}곳`;
-$("asof").textContent = D.generated;
+$("meta").textContent = `데이터 확인일 ${D.generated} · ${D.restaurants.length}곳 · 학교에서 걷는 거리 기준`;
 $("day").innerHTML = DAYS.split("").map(d => `<option>${d}</option>`).join("");
 const today = new Date(); $("day").value = state.day || DAYS[(today.getDay() + 6) % 7];
 for (const k of ["people", "start", "dur", "walk"]) if (state[k] != null) $(k).value = state[k];
@@ -290,7 +284,7 @@ function draw() {
     const x = X(p.x), y = Y(p.y);
     if (x < -10 || x > W + 10 || y < -10 || y > H + 10) continue;
     const id = p.r.kakao_id, n = top.get(id);
-    if (n) h += `<g class="pin" data-id="${esc(id)}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="${W < 520 ? 9 : 11}" fill="var(--red)" stroke="var(--bg)" stroke-width="2"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="${W < 520 ? 10 : 12}" font-weight="800" fill="#fff">${n}</text><title>${esc(p.r.name)}</title></g>`;
+    if (n) h += `<g class="pin" data-id="${esc(id)}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="${W < 520 ? 9 : 11}" fill="var(--btn)" stroke="var(--bg)" stroke-width="2"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="${W < 520 ? 10 : 12}" font-weight="800" fill="#fff">${n}</text><title>${esc(p.r.name)}</title></g>`;
     else h += `<circle cx="${x}" cy="${y}" r="4.5" fill="${okSet.has(id) ? "var(--yel)" : "var(--line)"}" stroke="var(--bg)"><title>${esc(p.r.name)}</title></circle>`;
   }
   h += `<g><rect x="${cx - 9}" y="${cy - 9}" width="18" height="18" rx="3" fill="var(--ink)"/><text x="${cx + 14}" y="${cy + 5}" font-size="13" font-weight="700" fill="var(--ink)">학교</text></g>`;
@@ -316,7 +310,6 @@ if (D.adult_venues && D.license_checked) {
     + (missing.length ? ` 확인했어요. ${missing.join("·")} 자료는 아직 반영하지 않았어요. 아래는` : "")
     + ` 모현읍 주소로 영업 중인 업소예요. 청소년이 들어갈 수 없는 곳이라 추천에 나오지 않아요. 같은 건물에 있는 식당은 다른 업소지만 카드에 주의로 표시해요.`;
   $("adult").innerHTML = D.adult_venues.length ? D.adult_venues.map(v => `<tr><td data-l="업소">${esc(v.name)}</td><td data-l="업종">${esc(v.service)}${v.biz_type && v.biz_type !== v.service ? " · " + esc(v.biz_type) : ""}</td><td data-l="주소">${esc(v.address.split(" 경기도")[0])}</td><td data-l="같은 건물">${esc(same(v.name).join(", ") || "-")}</td></tr>`).join("") : `<tr><td colspan="4">모현읍 주소의 영업 중인 업소가 없어요.</td></tr>`;
-  $("licLine").textContent = `술집(호프·요리주점)은 기본으로 빼요. 유흥·단란주점은 공식 인허가 자료(${D.license_checked} 반영)로 확인해요.`;
 }
 
 // 후기 남기기
