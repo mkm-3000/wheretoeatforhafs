@@ -127,6 +127,26 @@ class AssessTest(unittest.TestCase):
         self.assertFalse(assess.is_meat(_rec(category="닭요리")))
         self.assertFalse(assess.is_meat(_rec(category="한식")))
 
+    def test_small_party_estimate(self):
+        items = menu.parse("닭볶음탕(대)=48000;닭볶음탕(중)=35000;제육볶음(소)=18000;된장찌개=8000")
+        six = menu.estimate_per_person("한식", items, 6).per_person
+        two = menu.estimate_per_person("한식", items, 2)
+        self.assertNotEqual(six, two.per_person)
+        self.assertIn("2명 기준", two.method)
+        meat = menu.parse("삼겹살 (200g)=15000;한우 등심(200g)=45000")
+        self.assertEqual(menu.estimate_per_person("육류,고기", meat, 2).per_person,
+                         menu.estimate_per_person("육류,고기", meat, 6).per_person)  # 고깃집은 인원과 무관
+
+    def test_bab_mode(self):
+        r = _rec(category="곱창,막창", menu="야채곱창=12000", facilities=["단체석"])
+        group = assess.score(r, 2, "금", "18:00", 90, 12000)
+        bab = assess.score(r, 2, "금", "18:00", 90, 12000, mode="bab")
+        self.assertLess(bab["score"], group["score"])  # 술 손님 많은 곳은 밥약에서 조금 낮춰요
+        tight = _rec(mentions={"cramped": 3})
+        gap_group = assess.score(_rec(), 6, "금", "18:00")["score"] - assess.score(tight, 6, "금", "18:00")["score"]
+        gap_bab = assess.score(_rec(), 2, "금", "18:00", mode="bab")["score"] - assess.score(tight, 2, "금", "18:00", mode="bab")["score"]
+        self.assertLess(gap_bab, gap_group)  # 2명이면 매장 크기는 덜 중요
+
     def test_food_types(self):
         self.assertEqual(assess.food_type(_rec(category="육류,고기")), "meat")
         self.assertEqual(assess.food_type(_rec(category="치킨")), "chicken")
@@ -374,17 +394,20 @@ class WebParityTest(unittest.TestCase):
             "const S=require(process.argv[1]);const fs=require('fs');"
             "const t=fs.readFileSync(process.argv[2],'utf8');const D=JSON.parse(t.slice(t.indexOf('=')+1).replace(/;\\s*$/,''));"
             "console.log(JSON.stringify(D.restaurants.filter(r=>r.kakao_id).map(r=>[r.kakao_id,S.score(r,"
-            "{people:6,day:'토',start:'19:00',duration:120,budget:0},D.weights).score,S.meatPriority(r)])))"
+            "{people:6,day:'토',start:'19:00',duration:120,budget:0},D.weights).score,S.meatPriority(r),"
+            "S.score(r,{people:2,day:'금',start:'12:00',duration:90,budget:12000,mode:'bab'},D.weights).score])))"
         )
         out = subprocess.run(["node", "-e", script, str(root / "docs" / "score.js"), str(root / "docs" / "data.js")],
                              capture_output=True, text=True, check=True).stdout
-        js = {k: (sc, mp) for k, sc, mp in json.loads(out)}
+        js = {k: (sc, mp, bab) for k, sc, mp, bab in json.loads(out)}
         recs = json.loads((root / "data" / "processed" / "restaurants.json").read_text(encoding="utf-8"))
         for r in recs:
             if r.get("kakao_id"):
                 py = assess.score(r, 6, "토", "19:00", 120)["score"]
                 self.assertAlmostEqual(py, js[r["kakao_id"]][0], delta=0.11, msg=r["name"])
                 self.assertEqual(assess.meat_priority(r), js[r["kakao_id"]][1], msg=r["name"])
+                pb = assess.score(r, 2, "금", "12:00", 90, 12000, mode="bab")["score"]
+                self.assertAlmostEqual(pb, js[r["kakao_id"]][2], delta=0.11, msg=r["name"] + " (밥약)")
 
 
 class LicenseMatchTest(unittest.TestCase):

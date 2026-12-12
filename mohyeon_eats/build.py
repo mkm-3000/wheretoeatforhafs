@@ -204,6 +204,7 @@ def page_payload(records: list[dict], report: dict | None = None) -> dict:
         "generated": config.DATA_AS_OF.isoformat(),
         "school": {"name": config.SCHOOL_NAME, "lat": config.SCHOOL_LAT, "lon": config.SCHOOL_LON},
         "default_budget": config.DEFAULT_BUDGET_PER_PERSON,
+        "bab_budget": config.BAB_BUDGET_PER_PERSON,
         "weights": config.Weights().__dict__,
         "food_types": config.FOOD_TYPES,
         "restaurants": records,

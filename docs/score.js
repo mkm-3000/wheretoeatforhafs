@@ -59,14 +59,22 @@
   function typePriority(rec, types) { return (types || []).indexOf(rec.food_type) >= 0 && (rec.status.code === "active" || rec.status.code === "likely"); }
 
   // opt.budget: 1인 예상 지출액(원)
+  // 인원에 맞는 1인 비용: 2~3명이면 큰 메뉴를 빼고 따로 계산해 둔 값 (assess.py 의 estimate_for)
+  function estimateFor(rec, people) {
+    var alt = rec.estimate_by && rec.estimate_by[String(people)];
+    return alt ? alt.per_person : rec.estimate.per_person;
+  }
+
+  // opt.mode === "bab"(밥약·동팅): 매장 크기는 거의 보지 않고, 술 손님이 많은 곳은 조금 감점 (config.py 의 BAB_*)
   function score(rec, opt, weights) {
     var budget = opt.budget || 15000, w = weights;
+    if (opt.mode === "bab") { w = Object.assign({}, weights, { capacity: 3 }); }
     var reasons = [], cautions = [], st = rec.status.code;
     if (["missing", "street", "closed", "paused"].indexOf(st) >= 0) return { score: 0, eligible: false, reasons: [], cautions: [rec.status.label] };
     if (rec.alcohol.level === "focused") return { score: 0, eligible: false, reasons: [], cautions: [rec.alcohol.label] };
     var cap = { confirmed: 1, likely: 0.9, unknown: 0.75, caution: 0.3, unlikely: 0 }[rec.capacity.level];
     reasons.push(rec.capacity.label.replace(/^\d+명/, opt.people + "명"));
-    var est = rec.estimate.per_person, bud;
+    var est = estimateFor(rec, opt.people), bud;
     if (est == null) { bud = 0.4; cautions.push("1인 비용을 어림할 수 없어요"); }
     else if (est <= budget) { bud = 1; reasons.push("1인 약 " + fmtWon(est) + "원 · 예상 지출 " + fmtWon(budget) + "원 안"); }
     else if (est <= budget * 1.25) { bud = 0.5; cautions.push("1인 약 " + fmtWon(est) + "원 · 예상 지출을 조금 넘어요"); }
@@ -86,11 +94,11 @@
     var total = cap * w.capacity + bud * w.budget + hrs * w.hours + dist * w.distance + rep * w.reputation + stat * w.status;
     total = total / (w.capacity + w.budget + w.hours + w.distance + w.reputation + w.status) * 100;
     if (rec.same_building_adult && rec.same_building_adult.length) cautions.push("같은 건물에 유흥주점이 있어요 (다른 업소)");
-    if (rec.alcohol.level === "common") cautions.push(rec.alcohol.label);
+    if (rec.alcohol.level === "common") { cautions.push(rec.alcohol.label); if (opt.mode === "bab") total *= 0.9; }
     return { score: Math.round(total * 10) / 10, eligible: true, reasons: reasons, cautions: cautions };
   }
 
-  var api = { parseHours: parseHours, openDuring: openDuring, score: score, mins: mins, isMeat: isMeat, meatPriority: meatPriority, typePriority: typePriority };
+  var api = { parseHours: parseHours, openDuring: openDuring, score: score, mins: mins, isMeat: isMeat, meatPriority: meatPriority, typePriority: typePriority, estimateFor: estimateFor };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.MohyeonScore = api;
 })(this);

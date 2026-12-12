@@ -69,6 +69,7 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
+  "estimate_by": {},
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [],
@@ -178,6 +179,7 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
+  "estimate_by": {},
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [],
@@ -309,6 +311,7 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 5천~2만 원"
   },
+  "estimate_by": {},
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [],
@@ -433,6 +436,7 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
+  "estimate_by": {},
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [
@@ -550,6 +554,7 @@
    "method": "무게 단위 판매라 1인 비용을 어림하지 않음",
    "band": "가격 정보 부족"
   },
+  "estimate_by": {},
   "rating_combined": 3.6,
   "rating_count_combined": 6.0,
   "rating_sources": [
@@ -659,6 +664,12 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
+  "estimate_by": {
+   "2": {
+    "per_person": 10000,
+    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산 (2명 기준: 2명이 시키기 어려운 큰 메뉴는 빼고 계산)"
+   }
+  },
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [],
@@ -759,6 +770,7 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
+  "estimate_by": {},
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [],
@@ -863,6 +875,7 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
+  "estimate_by": {},
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [],
@@ -961,6 +974,7 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
+  "estimate_by": {},
   "rating_combined": 4.3,
   "rating_count_combined": 9.5,
   "rating_sources": [
@@ -1091,6 +1105,7 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
+  "estimate_by": {},
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [
@@ -1195,6 +1210,7 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
+  "estimate_by": {},
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [],
@@ -1301,6 +1317,7 @@
    "method": "가장 싼 고기 1인분 × 1.3 + 식사·음료 2천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
+  "estimate_by": {},
   "rating_combined": 4.3,
   "rating_count_combined": 4.0,
   "rating_sources": [
@@ -1414,6 +1431,7 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
+  "estimate_by": {},
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [
@@ -1527,6 +1545,7 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
+  "estimate_by": {},
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [
@@ -1642,6 +1661,7 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 5천~2만 원"
   },
+  "estimate_by": {},
   "rating_combined": 3.9,
   "rating_count_combined": 5.5,
   "rating_sources": [
@@ -1778,6 +1798,12 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
+  "estimate_by": {
+   "2": {
+    "per_person": 18000,
+    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산 (2명 기준: 2명이 시키기 어려운 큰 메뉴는 빼고 계산)"
+   }
+  },
   "rating_combined": 3.7,
   "rating_count_combined": 7.5,
   "rating_sources": [
@@ -1886,6 +1912,7 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
+  "estimate_by": {},
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [
@@ -1998,6 +2025,7 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
+  "estimate_by": {},
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [],
@@ -2131,6 +2159,7 @@
    "method": "가장 싼 고기 1인분 × 1.3 + 식사·음료 2천 원으로 계산",
    "band": "2만 원 초과"
   },
+  "estimate_by": {},
   "rating_combined": 4.5,
   "rating_count_combined": 9.5,
   "rating_sources": [
@@ -2231,6 +2260,7 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
+  "estimate_by": {},
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [
@@ -2331,6 +2361,7 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
+  "estimate_by": {},
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [],
@@ -2468,6 +2499,7 @@
    "method": "가장 싼 고기 1인분 × 1.3 + 식사·음료 2천 원으로 계산",
    "band": "1만 5천~2만 원"
   },
+  "estimate_by": {},
   "rating_combined": 3.6,
   "rating_count_combined": 10.0,
   "rating_sources": [
@@ -2581,6 +2613,7 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
+  "estimate_by": {},
   "rating_combined": 4.1,
   "rating_count_combined": 9.0,
   "rating_sources": [
@@ -2691,6 +2724,7 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
+  "estimate_by": {},
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [],
@@ -2819,6 +2853,7 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
+  "estimate_by": {},
   "rating_combined": 3.6,
   "rating_count_combined": 10.0,
   "rating_sources": [
@@ -2921,6 +2956,7 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
+  "estimate_by": {},
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [],
@@ -3029,6 +3065,7 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
+  "estimate_by": {},
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [],
@@ -3129,6 +3166,7 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
+  "estimate_by": {},
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [
@@ -3258,6 +3296,7 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
+  "estimate_by": {},
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [],
@@ -3390,6 +3429,7 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
+  "estimate_by": {},
   "rating_combined": 3.6,
   "rating_count_combined": 5.5,
   "rating_sources": [
@@ -3521,6 +3561,7 @@
    "method": "간식·디저트 메뉴 가격 중앙값",
    "band": "1만 원 이하"
   },
+  "estimate_by": {},
   "rating_combined": 4.0,
   "rating_count_combined": 10.0,
   "rating_sources": [
@@ -3645,6 +3686,7 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
+  "estimate_by": {},
   "rating_combined": 4.1,
   "rating_count_combined": 3.5,
   "rating_sources": [
@@ -3756,6 +3798,12 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "2만 원 초과"
   },
+  "estimate_by": {
+   "2": {
+    "per_person": 20000,
+    "method": "2명이 가장 작은 메뉴('육 (한돈 모듬)')를 나눠 먹는 값 + 음료 1천 원으로 계산"
+   }
+  },
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [
@@ -3862,6 +3910,7 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
+  "estimate_by": {},
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [],
@@ -3973,6 +4022,7 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
+  "estimate_by": {},
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [
@@ -4103,6 +4153,7 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
+  "estimate_by": {},
   "rating_combined": 4.5,
   "rating_count_combined": 7.0,
   "rating_sources": [
@@ -4242,6 +4293,7 @@
    "method": "가장 싼 고기 1인분 × 1.3 + 식사·음료 2천 원으로 계산",
    "band": "1만 5천~2만 원"
   },
+  "estimate_by": {},
   "rating_combined": 4.1,
   "rating_count_combined": 10.0,
   "rating_sources": [
@@ -4353,6 +4405,7 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
+  "estimate_by": {},
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [],
@@ -4456,6 +4509,7 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
+  "estimate_by": {},
   "rating_combined": 4.2,
   "rating_count_combined": 10.0,
   "rating_sources": [
@@ -4582,6 +4636,12 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
+  "estimate_by": {
+   "2": {
+    "per_person": 21500,
+    "method": "2명이 가장 작은 메뉴('족발+쟁반국수+김치찌개+계란찜')를 나눠 먹는 값 + 음료 1천 원으로 계산"
+   }
+  },
   "rating_combined": 3.8,
   "rating_count_combined": 10.0,
   "rating_sources": [
@@ -4675,6 +4735,7 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
+  "estimate_by": {},
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [],
@@ -4778,6 +4839,7 @@
    "method": "간식·디저트 메뉴 가격 중앙값",
    "band": "1만 원 이하"
   },
+  "estimate_by": {},
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [],
@@ -4910,6 +4972,7 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
+  "estimate_by": {},
   "rating_combined": 4.5,
   "rating_count_combined": 10.0,
   "rating_sources": [
@@ -5028,6 +5091,7 @@
    "method": "1인 비용을 어림할 메뉴가 없음",
    "band": "가격 정보 부족"
   },
+  "estimate_by": {},
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [],
@@ -5138,6 +5202,7 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
+  "estimate_by": {},
   "rating_combined": 4.1,
   "rating_count_combined": 10.0,
   "rating_sources": [
@@ -5254,6 +5319,7 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
+  "estimate_by": {},
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [],
@@ -5365,6 +5431,7 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
+  "estimate_by": {},
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [
@@ -5468,6 +5535,7 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
+  "estimate_by": {},
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [],
@@ -5580,6 +5648,7 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
+  "estimate_by": {},
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [],
@@ -5691,6 +5760,7 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
+  "estimate_by": {},
   "rating_combined": 3.9,
   "rating_count_combined": 5.5,
   "rating_sources": [
@@ -5803,6 +5873,7 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
+  "estimate_by": {},
   "rating_combined": 4.4,
   "rating_count_combined": 4.0,
   "rating_sources": [
@@ -5940,6 +6011,7 @@
    "method": "가장 싼 고기 1인분 × 1.3 + 식사·음료 2천 원으로 계산",
    "band": "1만 5천~2만 원"
   },
+  "estimate_by": {},
   "rating_combined": 3.9,
   "rating_count_combined": 10.0,
   "rating_sources": [
@@ -6048,6 +6120,7 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
+  "estimate_by": {},
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [],
@@ -6153,6 +6226,7 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
+  "estimate_by": {},
   "rating_combined": 4.1,
   "rating_count_combined": 8.0,
   "rating_sources": [
@@ -6260,6 +6334,7 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
+  "estimate_by": {},
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [],
@@ -6371,6 +6446,7 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
+  "estimate_by": {},
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [],
@@ -6506,6 +6582,7 @@
    "method": "가장 싼 고기 1인분 × 1.3 + 식사·음료 2천 원으로 계산",
    "band": "1만 5천~2만 원"
   },
+  "estimate_by": {},
   "rating_combined": 3.8,
   "rating_count_combined": 7.0,
   "rating_sources": [
@@ -6616,6 +6693,7 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
+  "estimate_by": {},
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [
@@ -6726,6 +6804,7 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
+  "estimate_by": {},
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [],
@@ -6839,6 +6918,7 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
+  "estimate_by": {},
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [],
@@ -6947,6 +7027,7 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
+  "estimate_by": {},
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [
@@ -7062,6 +7143,7 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
+  "estimate_by": {},
   "rating_combined": 3.5,
   "rating_count_combined": 7.5,
   "rating_sources": [
@@ -7164,6 +7246,12 @@
    "per_person": 15000,
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
+  },
+  "estimate_by": {
+   "2": {
+    "per_person": 27000,
+    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산 (2명 기준: 2명이 시키기 어려운 큰 메뉴는 빼고 계산)"
+   }
   },
   "rating_combined": null,
   "rating_count_combined": 0,
@@ -7271,6 +7359,7 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
+  "estimate_by": {},
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [
@@ -7379,6 +7468,7 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
+  "estimate_by": {},
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [],
@@ -7518,6 +7608,7 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
+  "estimate_by": {},
   "rating_combined": 3.8,
   "rating_count_combined": 10.0,
   "rating_sources": [
@@ -7658,6 +7749,7 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
+  "estimate_by": {},
   "rating_combined": 4.0,
   "rating_count_combined": 10.0,
   "rating_sources": [
@@ -7765,6 +7857,7 @@
    "method": "간식·디저트 메뉴 가격 중앙값",
    "band": "1만 원 이하"
   },
+  "estimate_by": {},
   "rating_combined": 3.4,
   "rating_count_combined": 5.5,
   "rating_sources": [
@@ -7899,6 +7992,7 @@
    "method": "가장 싼 고기 1인분 × 1.3 + 식사·음료 2천 원으로 계산",
    "band": "2만 원 초과"
   },
+  "estimate_by": {},
   "rating_combined": 4.4,
   "rating_count_combined": 6.0,
   "rating_sources": [
@@ -8036,6 +8130,7 @@
    "method": "가장 싼 고기 1인분 × 1.3 + 식사·음료 2천 원으로 계산",
    "band": "1만 5천~2만 원"
   },
+  "estimate_by": {},
   "rating_combined": 4.2,
   "rating_count_combined": 4.5,
   "rating_sources": [
@@ -8144,6 +8239,7 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
+  "estimate_by": {},
   "rating_combined": 3.4,
   "rating_count_combined": 6.0,
   "rating_sources": [
@@ -9404,6 +9500,7 @@
    "method": "가장 싼 고기 1인분 × 1.3 + 식사·음료 2천 원으로 계산",
    "band": "1만 5천~2만 원"
   },
+  "estimate_by": {},
   "rating_combined": 4.1,
   "rating_count_combined": 7.0,
   "rating_sources": [

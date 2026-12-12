@@ -82,29 +82,40 @@ def _round500(x: float) -> int:
 
 
 def estimate_per_person(category: str, items: list[MenuItem], people: int = 6) -> Estimate:
+    """1인 비용 어림. 인원이 적으면(2~3명) 여럿이 나눠 먹는 큰 메뉴(대 등)는 시키기 어려우니 빼고 계산해요."""
     if not items:
         return Estimate(None, "메뉴 가격 정보 없음")
     cat = category or ""
+    note = ""
+    # 고깃집은 무게(200g)·1인분 단위로 시키므로 인원이 적어도 그대로 계산해요
+    if people <= 3 and not any(k in cat for k in MEAT_CATEGORIES):
+        fit = [i for i in items if servings(i.name, i.price) <= people + 0.5]
+        if fit and len(fit) < len(items):
+            items, note = fit, f" ({people}명 기준: {people}명이 시키기 어려운 큰 메뉴는 빼고 계산)"
+        elif not fit:
+            small = min(items, key=lambda i: i.price)
+            return Estimate(_round500(small.price / people + 1000),
+                            f"{people}명이 가장 작은 메뉴('{small.name}')를 나눠 먹는 값 + 음료 1천 원으로 계산")
 
     if all(re.search(r"\(?100g\)?", i.name) for i in items):
         return Estimate(None, "무게 단위 판매라 1인 비용을 어림하지 않음")
 
     if any(k in cat for k in SNACK_CATEGORIES):
         small = [i.price for i in items if i.price <= 12000] or [min(i.price for i in items)]
-        return Estimate(_round500(statistics.median(small)), "간식·디저트 메뉴 가격 중앙값")
+        return Estimate(_round500(statistics.median(small)), "간식·디저트 메뉴 가격 중앙값" + note)
 
     if any(k in cat for k in MEAT_CATEGORIES):
         per = [p for p in (meat_serving_price(i) for i in items) if p]
         if per:
             base = min(per)
-            return Estimate(_round500(base * 1.3 + 2000), "가장 싼 고기 1인분 × 1.3 + 식사·음료 2천 원으로 계산")
+            return Estimate(_round500(base * 1.3 + 2000), "가장 싼 고기 1인분 × 1.3 + 식사·음료 2천 원으로 계산" + note)
         return Estimate(None, "고기 1인분 가격을 찾지 못함")
 
     per_person = [i.price / servings(i.name, i.price) for i in items if i.price >= 2000]
     if not per_person:
         return Estimate(None, "1인 비용을 어림할 메뉴가 없음")
     return Estimate(_round500(statistics.median(per_person) + 1000),
-                    "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산")
+                    "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산" + note)
 
 
 def price_band(per_person: int | None) -> str:

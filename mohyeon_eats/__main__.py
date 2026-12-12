@@ -24,12 +24,13 @@ def main(argv=None) -> None:
     sub.add_parser("build", help="원자료로 데이터베이스와 웹페이지 데이터를 만듭니다")
 
     rc = sub.add_parser("recommend", help="동아리 회식 조건으로 추천합니다")
-    rc.add_argument("--people", type=int, default=6)
+    rc.add_argument("--mode", choices=["group", "bab"], default="group",
+                    help="group=동아리 회식, bab=밥약·동팅(선후배 1:1 식사: 2명·1시간 30분·1인 1만 2천 원 기본)")
+    rc.add_argument("--people", type=int)
     rc.add_argument("--day", default="금", help="요일 한 글자 (월~일)")
     rc.add_argument("--time", default="18:00", help="시작 시각 HH:MM")
-    rc.add_argument("--hours", type=float, default=2, help="머무를 시간")
-    rc.add_argument("--budget", type=int, default=config.DEFAULT_BUDGET_PER_PERSON,
-                    help=f"1인 예상 지출액(원). 기본 {config.DEFAULT_BUDGET_PER_PERSON:,}원")
+    rc.add_argument("--hours", type=float, help="머무를 시간 (기본: 회식 2, 밥약 1.5)")
+    rc.add_argument("--budget", type=int, help="1인 예상 지출액(원). 기본: 회식 15,000원, 밥약 12,000원")
     rc.add_argument("--first", default="meat",
                     help="먼저 볼 회식 종류 (쉼표로 여럿: meat=고깃집, chicken=치킨, tteok=떡볶이). 기본 meat")
     rc.add_argument("--no-meat-first", action="store_true", help="종류 구분 없이 점수 순서로만 봅니다")
@@ -64,14 +65,21 @@ def main(argv=None) -> None:
         recs = build.main()
         print(f"{len(recs)}곳을 정리했어요 → {build.OUT}")
     elif a.cmd == "recommend":
+        bab = a.mode == "bab"
+        a.people = a.people or (config.BAB_PEOPLE if bab else 6)
+        a.hours = a.hours or (config.BAB_DURATION_MIN / 60 if bab else 2)
+        a.budget = a.budget or (config.BAB_BUDGET_PER_PERSON if bab else config.DEFAULT_BUDGET_PER_PERSON)
+        if bab and a.first == "meat":
+            a.first = ""  # 밥약은 회식 종류를 따로 앞세우지 않아요
         recs = build.main()
         ranked = recommend.rank(recs, a.people, a.day, a.time, int(a.hours * 60), a.budget, a.max_walk,
-                                first_types=() if a.no_meat_first else tuple(t for t in a.first.split(",") if t))[: a.top]
+                                first_types=() if a.no_meat_first else tuple(t for t in a.first.split(",") if t),
+                                mode=a.mode)[: a.top]
         if a.json:
             print(json.dumps(ranked, ensure_ascii=False, indent=1))
             return
-        first = "" if a.no_meat_first else " · " + "·".join(config.FOOD_TYPES.get(t, t) for t in a.first.split(",") if t) + " 먼저"
-        print(f"{a.people}명 · {a.day}요일 {a.time}부터 {a.hours:g}시간 · 1인 예상 지출 {a.budget:,}원{first}\n")
+        first = "" if a.no_meat_first or not a.first else " · " + "·".join(config.FOOD_TYPES.get(t, t) for t in a.first.split(",") if t) + " 먼저"
+        print(f"{'[밥약·동팅] ' if bab else ''}{a.people}명 · {a.day}요일 {a.time}부터 {a.hours:g}시간 · 1인 예상 지출 {a.budget:,}원{first}\n")
         for i, r in enumerate(ranked, 1):
             est = f"{r['est']:,}원" if r["est"] else "가격 미상"
             tag = f" [{config.FOOD_TYPES[r['food_type']]}]" if r.get("food_type") else ""

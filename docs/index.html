@@ -61,6 +61,12 @@ button,select,input{font:inherit;font-size:16px;color:var(--ink)}
 select,input[type=number],input[type=time],input[type=month]{min-height:46px;border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg);width:100%}
 .chk{display:flex!important;align-items:center;gap:10px;font-weight:400!important;font-size:15px!important;min-height:44px}
 .chk input{width:20px;height:20px;accent-color:var(--blue)}
+.mode{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--navy);border-radius:12px;overflow:hidden}
+.mode button{min-height:50px;border:0;background:var(--bg);cursor:pointer;font-size:16px;font-weight:600}
+.mode button+button{border-left:1.5px solid var(--navy)}
+.mode button[aria-pressed=true]{background:var(--navy);color:#fff}
+.mode small{font-weight:400;opacity:.8}
+.modenote{margin:-6px 0 0}
 .types{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
 .types legend{font-weight:600;font-size:15px;margin-bottom:6px;padding:0}
 .types label{position:relative}
@@ -81,6 +87,11 @@ select,input[type=number],input[type=time],input[type=month]{min-height:46px;bor
 </style>
 <section class="band"><div class="wrap plan">
 <form class="ctl" id="ctl" onsubmit="return false">
+<div class="mode" role="group" aria-label="모임 종류" id="mode">
+<button type="button" data-m="group" aria-pressed="true">동아리 회식</button>
+<button type="button" data-m="bab" aria-pressed="false">밥약·동팅 <small>(1:1)</small></button>
+</div>
+<p class="modenote note" id="modeNote"></p>
 <div class="row3">
 <label>인원<input type="number" id="people" min="2" max="30" value="6" inputmode="numeric"></label>
 <label>요일<select id="day"></select></label>
@@ -200,9 +211,9 @@ select,input[type=number],input[type=time],input[type=month]{min-height:46px;bor
 </div></section>
 
 
-<script src="data.js?v=20261212g"></script>
-<script src="score.js?v=20261212g"></script>
-<script src="config.js?v=20261212g"></script>
+<script src="data.js?v=20261212h"></script>
+<script src="score.js?v=20261212h"></script>
+<script src="config.js?v=20261212h"></script>
 <script>
 {
 const D = window.MOHYEON_DATA, S = window.MohyeonScore;
@@ -219,13 +230,28 @@ const today = new Date(); $("day").value = state.day || DAYS[(today.getDay() + 6
 for (const k of ["people", "start", "dur", "walk"]) if (state[k] != null) $(k).value = state[k];
 $("needSeat").checked = !!state.needSeat;
 const typeBoxes = [...document.querySelectorAll("#types input")];
+const MODES = {
+  group: {people: 6, dur: 120, budget: D.default_budget, note: "여럿이 가는 동아리 회식이에요. 나누어 앉아도 되니 매장이 너무 좁지만 않으면 돼요."},
+  bab: {people: 2, dur: 90, budget: D.bab_budget, note: "선후배 1:1 식사(밥약·동팅)예요. 2명이 시키기 좋은 메뉴로 1인 비용을 계산하고, 대화하기 좋도록 술 손님이 많은 곳은 조금 낮춰요."},
+};
+state.mode = state.mode === "bab" ? "bab" : "group";
+function setMode(m, reset) {
+  state.mode = m;
+  document.querySelectorAll("#mode button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === m));
+  $("modeNote").textContent = MODES[m].note;
+  if (reset) {
+    $("people").value = MODES[m].people; $("dur").value = MODES[m].dur; $("budget").value = "";
+    typeBoxes.forEach(b => b.checked = m === "group" && b.value === "meat");
+  }
+  $("budget").placeholder = MODES[m].budget.toLocaleString("ko-KR") + " (기본)";
+}
 if (Array.isArray(state.types)) typeBoxes.forEach(b => b.checked = state.types.includes(b.value));
 $("budget").placeholder = D.default_budget.toLocaleString("ko-KR") + " (기본)";
 if (state.budget) $("budget").value = state.budget;
 
 function opts() {
   return {people: Math.max(2, +$("people").value || 6), day: $("day").value, start: $("start").value || "18:00",
-          duration: +$("dur").value, budget: +$("budget").value || D.default_budget, walk: +$("walk").value,
+          duration: +$("dur").value, budget: +$("budget").value || MODES[state.mode].budget, walk: +$("walk").value, mode: state.mode,
           needSeat: $("needSeat").checked, types: typeBoxes.filter(b => b.checked).map(b => b.value)};
 }
 
@@ -235,12 +261,12 @@ const ST = {active: "g", likely: "w", check: "r"}, CAP = {confirmed: "g", likely
 let ranked = [], scoredAll = [];
 function run() {
   const o = opts();
-  try { localStorage.setItem("mohyeon-opt", JSON.stringify({types: o.types, people: o.people, day: o.day, start: o.start, dur: o.duration, walk: o.walk, needSeat: o.needSeat, budget: $("budget").value})); } catch (e) {}
+  try { localStorage.setItem("mohyeon-opt", JSON.stringify({mode: o.mode, types: o.types, people: o.people, day: o.day, start: o.start, dur: o.duration, walk: o.walk, needSeat: o.needSeat, budget: $("budget").value})); } catch (e) {}
   scoredAll = D.restaurants.filter(r => r.map_id).map(r => ({r, s: S.score(r, o, D.weights)}));
   ranked = scoredAll.filter(x => x.s.eligible && (x.r.walk_min || 99) <= o.walk && (!o.needSeat || !["caution", "unlikely"].includes(x.r.capacity.level)))
                     .sort((a, b) => (S.typePriority(b.r, o.types) - S.typePriority(a.r, o.types)) || b.s.score - a.s.score || a.r.walk_min - b.r.walk_min);
   const excluded = scoredAll.length - ranked.length;
-  $("sum").innerHTML = `<span><b>${ranked.length}</b> 곳이 조건에 맞아요</span><span class="note">${o.types.length ? o.types.map(t => D.food_types[t]).join("·") + " 먼저 · " : ""}${o.people}명 · ${o.day}요일 ${esc(o.start)}부터 ${o.duration / 60}시간 · 1인 예상 지출 ${won(o.budget)} · 술집과 그 시간에 문 닫는 곳 등 ${excluded}곳 제외</span>`;
+  $("sum").innerHTML = `<span><b>${ranked.length}</b> 곳이 조건에 맞아요</span><span class="note">${o.mode === "bab" ? "밥약·동팅 · " : ""}${o.types.length ? o.types.map(t => D.food_types[t]).join("·") + " 먼저 · " : ""}${o.people}명 · ${o.day}요일 ${esc(o.start)}부터 ${o.duration / 60}시간 · 1인 예상 지출 ${won(o.budget)} · 술집과 그 시간에 문 닫는 곳 등 ${excluded}곳 제외</span>`;
   $("list").innerHTML = ranked.length ? ranked.slice(0, 15).map((x, i) => card(x, i + 1)).join("") :
     `<div class="empty">조건에 맞는 곳이 없어요. 시간을 앞당기거나 걷는 거리를 늘려 보세요.</div>`;
   draw();
@@ -256,7 +282,7 @@ function card({r, s}, n) {
 <div class="rank">${n}</div>
 <div><h3>${esc(r.name)}<span class="cat">${esc(r.category)}</span></h3></div>
 <div class="sc"><b>${Math.round(s.score)}</b><span>점 / 100</span></div>
-<div class="facts"><span>1인 약 <strong>${won(r.estimate.per_person)}</strong></span><span>도보 ${r.walk_source === "kakao" ? "" : "약 "}${r.walk_min}분 · ${r.walk_source === "kakao" && r.walk_route_m ? (r.walk_route_m / 1000).toFixed(1) + "km" : "약 " + (r.distance_m * 1.35 / 1000).toFixed(1) + "km"}</span><span>${close}${off}</span><span>${rating}</span></div>
+<div class="facts"><span>1인 약 <strong>${won(S.estimateFor(r, opts().people))}</strong></span><span>도보 ${r.walk_source === "kakao" ? "" : "약 "}${r.walk_min}분 · ${r.walk_source === "kakao" && r.walk_route_m ? (r.walk_route_m / 1000).toFixed(1) + "km" : "약 " + (r.distance_m * 1.35 / 1000).toFixed(1) + "km"}</span><span>${close}${off}</span><span>${rating}</span></div>
 <div class="badges">${r.food_type ? `<span class="bd g">${esc(D.food_types[r.food_type])}</span>` : ""}${badge(r.status.code, r.status.label, ST)}${badge(r.capacity.level, r.capacity.label.replace(/^\d+명/, opts().people + "명"), CAP)}${r.alcohol.level !== "low" ? badge(r.alcohol.level, r.alcohol.label, AL) : ""}${r.good_price_shop ? '<span class="bd g">착한가격업소</span>' : ""}</div>
 ${r.community ? `<p class="cm">승인된 후기 <b>${r.community.count}건</b>${r.community.rating_avg ? ` · ★ ${r.community.rating_avg}` : ""}${r.community.cost_median ? ` · 실제 1인 약 ${won(r.community.cost_median)}` : ""}</p>` : ""}
 <ul class="why">${s.reasons.slice(1).map(x => `<li>${esc(x)}</li>`).join("")}${s.cautions.filter(x => x !== r.status.label && x !== r.alcohol.label).map(x => `<li class="c">${esc(x)}</li>`).join("")}</ul>
@@ -445,6 +471,8 @@ if (location.hash === "#review") setTimeout(() => $("review").scrollIntoView(), 
 
 for (const id of ["people", "day", "start", "dur", "budget", "walk", "needSeat"]) $(id).addEventListener("input", run);
 typeBoxes.forEach(b => b.addEventListener("change", run));
+$("mode").addEventListener("click", e => { const b = e.target.closest("button"); if (b && b.dataset.m !== state.mode) { setMode(b.dataset.m, true); run(); } });
+setMode(state.mode, false);
 run();
 }
 </script>

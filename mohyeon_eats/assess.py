@@ -156,6 +156,12 @@ def enrich(rec: dict, as_of: date, people: int = 6) -> dict:
     if com.get("cost_n", 0) >= 2:
         est = menu.Estimate(com["cost_median"], f"승인된 후기 {com['cost_n']}건의 실제 1인 비용 중앙값 (메뉴로 어림한 값: {est.per_person:,}원)" if est.per_person else f"승인된 후기 {com['cost_n']}건의 실제 1인 비용 중앙값")
     out["estimate"] = {"per_person": est.per_person, "method": est.method, "band": menu.price_band(est.per_person)}
+    # 2~3명일 때의 1인 비용 (큰 메뉴를 빼고 계산). 후기의 실제 비용이 있으면 그 값을 그대로 써요.
+    out["estimate_by"] = {}
+    for n in config.SMALL_PARTY_SIZES:
+        e = est if com.get("cost_n", 0) >= 2 else menu.estimate_per_person(rec.get("category") or "", items, n)
+        if e.per_person is not None and e.per_person != est.per_person:
+            out["estimate_by"][str(n)] = {"per_person": e.per_person, "method": e.method}
     out.update(rate(out))
     sched = hours.parse(rec.get("hours"))
     out["closed_days"] = "".join(sched.closed_days())
@@ -278,10 +284,20 @@ def meat_priority(rec: dict) -> bool:
     return type_priority(rec, ("meat",))
 
 
+def estimate_for(rec: dict, people: int) -> int | None:
+    """인원에 맞는 1인 비용: 2~3명이면 따로 계산해 둔 값(큰 메뉴 제외), 아니면 기본값."""
+    alt = (rec.get("estimate_by") or {}).get(str(people))
+    return alt["per_person"] if alt else rec["estimate"]["per_person"]
+
+
 def score(rec: dict, people: int, day: str, start: str, duration_min: int = 120,
-          budget: int | None = None, weights: config.Weights | None = None) -> dict:
-    """회식 조건에 맞는 정도를 0~100점으로 계산하고 이유를 돌려줍니다. budget은 1인 예상 지출액(원)."""
+          budget: int | None = None, weights: config.Weights | None = None, mode: str = "group") -> dict:
+    """회식 조건에 맞는 정도를 0~100점으로 계산하고 이유를 돌려줍니다. budget은 1인 예상 지출액(원).
+    mode="bab"(밥약·동팅)이면 매장 크기는 거의 보지 않고, 술 손님이 많은 곳은 조금 감점해요."""
+    import dataclasses
     w = weights or config.Weights()
+    if mode == "bab":
+        w = dataclasses.replace(w, capacity=config.BAB_CAPACITY_WEIGHT)
     budget = budget or config.DEFAULT_BUDGET_PER_PERSON
     reasons, cautions = [], []
 
@@ -294,7 +310,7 @@ def score(rec: dict, people: int, day: str, start: str, duration_min: int = 120,
     cap = {"confirmed": 1.0, "likely": 0.9, "unknown": 0.75, "caution": 0.3, "unlikely": 0.0}[rec["capacity"]["level"]]
     reasons.append(rec["capacity"]["label"])
 
-    est = rec["estimate"]["per_person"]
+    est = estimate_for(rec, people)
     if est is None:
         bud = 0.4
         cautions.append("1인 비용을 어림할 수 없어요")
@@ -339,4 +355,6 @@ def score(rec: dict, people: int, day: str, start: str, duration_min: int = 120,
         cautions.append("같은 건물에 유흥주점이 있어요 (다른 업소)")
     if rec["alcohol"]["level"] == "common":
         cautions.append(rec["alcohol"]["label"])
+        if mode == "bab":
+            total *= config.BAB_ALCOHOL_PENALTY  # 1:1 식사는 대화가 중요해서 조금 감점
     return {"score": round(total, 1), "eligible": True, "reasons": reasons, "cautions": cautions}
