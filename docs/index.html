@@ -33,16 +33,17 @@ button,select,input{font:inherit;font-size:16px;color:var(--ink)}
 .top{position:relative;overflow:hidden;background:var(--navy);color:#fff;border-bottom:8px solid var(--yel);padding-block:clamp(32px,5vw,68px)}
 .top::after{content:"";position:absolute;right:max(-120px,-8vw);top:50%;width:min(520px,70vw);aspect-ratio:1;transform:translateY(-50%);border-radius:50%;
   background:repeating-radial-gradient(circle,transparent 0 46px,rgba(245,184,0,.32) 46px 48px);pointer-events:none}
-.top::before{content:"";position:absolute;right:calc(max(-120px,-8vw) + min(260px,35vw) - 9px);top:calc(50% - 9px);width:18px;height:18px;border-radius:50%;background:var(--yel);box-shadow:0 0 0 6px rgba(245,184,0,.25);z-index:1}
+.top .emblem{position:absolute;right:calc(max(-120px,-8vw) + min(260px,35vw) - 56px);top:calc(50% - 56px);width:112px;height:112px;border-radius:50%;
+  image-rendering:pixelated;box-shadow:0 0 0 6px rgba(245,184,0,.55),0 0 0 14px rgba(245,184,0,.18);z-index:1}
 .top .wrap{position:relative;z-index:2}
 .top .kicker{display:inline-block;background:var(--yel);color:var(--navy);font-weight:800;font-size:14px;letter-spacing:.02em;padding:4px 12px;border-radius:999px;margin-bottom:14px}
 .top h1{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-size:clamp(38px,6.4vw,64px);letter-spacing:.01em}
 .top h1 em{font-style:normal;color:var(--yel)}
 .top p{margin:14px 0 0;max-width:58ch;color:#dfe7fb}
 .top .meta{display:inline-block;font-size:13px;color:#fff;margin-top:16px;padding:6px 12px;border:1px solid rgba(255,255,255,.28);border-radius:8px;background:rgba(255,255,255,.06)}
-@media(max-width:700px){.top::after,.top::before{display:none}}
+@media(max-width:700px){.top::after{display:none}.top .emblem{right:16px;top:16px;width:52px;height:52px;box-shadow:0 0 0 3px rgba(245,184,0,.55)}}
 </style>
-<header class="band top"><div class="wrap">
+<header class="band top"><img class="emblem" src="emblem-mosaic.png" alt="" width="112" height="112"><div class="wrap">
 <span class="kicker">동아리 회식 장소 추천</span>
 <h1>모현 <em>회식</em> 맛집 찾기</h1>
 <p>학교 주변 식당을 동아리 회식 조건으로 골라 드려요. 몇 명인지, 언제 가는지, 1인에 얼마쯤 쓸지 정하면 영업 여부와 자리, 가격, 거리를 따져 순위를 매겨요. 회식은 주로 고깃집에서 하니 조건에 맞는 고깃집을 먼저 보여 드려요.</p>
@@ -188,9 +189,9 @@ select,input[type=number],input[type=time],input[type=month]{min-height:46px;bor
 </div></section>
 
 
-<script src="data.js?v=20261212b"></script>
-<script src="score.js?v=20261212b"></script>
-<script src="config.js?v=20261212b"></script>
+<script src="data.js?v=20261212c"></script>
+<script src="score.js?v=20261212c"></script>
+<script src="config.js?v=20261212c"></script>
 <script>
 {
 const D = window.MOHYEON_DATA, S = window.MohyeonScore;
@@ -238,7 +239,7 @@ function card({r, s}, n) {
   const ev = (t, a) => a && a.length ? `<h4>${t}</h4><ul>${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
   const close = r.weekday_close ? `평일 ${esc(r.weekday_close)} 마감` : "영업시간 미등록";
   const off = r.closed_days ? ` · ${esc(r.closed_days)} 휴무` : "";
-  const rating = r.rating != null ? `★ ${r.rating} (${r.rating_count})` : "별점 없음";
+  const rating = r.rating_combined != null ? `★ ${r.rating_combined} <span class="note">(네이버·후기 종합)</span>` : "별점 근거 부족";
   return `<article class="card" id="c${esc(r.kakao_id)}">
 <div class="rank">${n}</div>
 <div><h3>${esc(r.name)}<span class="cat">${esc(r.category)}</span></h3></div>
@@ -249,7 +250,7 @@ ${r.community ? `<p class="cm">승인된 후기 <b>${r.community.count}건</b>${
 <ul class="why">${s.reasons.slice(1).map(x => `<li>${esc(x)}</li>`).join("")}${s.cautions.filter(x => x !== r.status.label && x !== r.alcohol.label).map(x => `<li class="c">${esc(x)}</li>`).join("")}</ul>
 ${g}
 <details class="more"><summary>판단 근거와 메뉴 보기</summary>
-${ev("영업 상태", r.status.evidence)}${ev("자리", r.capacity.evidence)}${ev("술", r.alcohol.evidence)}
+${ev("영업 상태", r.status.evidence)}${ev("별점 근거", r.rating_sources)}${ev("자리", r.capacity.evidence)}${ev("술", r.alcohol.evidence)}
 <h4>가격</h4><ul><li>${esc(r.estimate.method)}</li>${(r.menu || "").split(";").filter(Boolean).map(m => { const i = m.lastIndexOf("="); return `<li>${esc(m.slice(0, i))} ${(+m.slice(i + 1)).toLocaleString("ko-KR")}원</li>`; }).join("")}</ul>
 <h4>영업시간</h4><ul><li>${esc(r.hours || "등록 안 됨")}</li></ul>
 ${r.community ? `<h4>후기</h4><ul>${r.community.recent.map(v => `<li>${v.rating ? "★".repeat(+v.rating) + " " : ""}${esc(v.text || "")} <span class="note">${esc([v.visited, v.people ? v.people + "명" : "", v.cost ? (+v.cost).toLocaleString("ko-KR") + "원" : "", v.channel].filter(Boolean).join(" · "))}</span></li>`).join("")}</ul>` : ""}

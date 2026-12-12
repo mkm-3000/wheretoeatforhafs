@@ -51,12 +51,8 @@
 
   function fmtWon(n) { return n.toLocaleString("ko-KR"); }
 
-  // 고깃집: 카카오맵 업종이 육류·고기·갈비이거나 가이드 분류가 '고깃집' (mohyeon_eats/assess.py 의 is_meat 와 같음)
-  function isMeat(rec) {
-    if (rec.meat !== undefined) return !!rec.meat;
-    var cat = rec.category || "", sec = (rec.guide && rec.guide.section) || "";
-    return /육류|고기|갈비/.test(cat) || sec === "고깃집";
-  }
+  // 고깃집(소고기·돼지고기 구이집) 여부는 데이터를 만들 때 mohyeon_eats/assess.py 의 is_meat 로 정해 rec.meat 에 넣어 둬요.
+  function isMeat(rec) { return !!rec.meat; }
   // '고깃집 먼저 보기'에서 맨 위 묶음에 올릴지: 고깃집이면서 영업 중이거나 영업 추정
   function meatPriority(rec) { return isMeat(rec) && (rec.status.code === "active" || rec.status.code === "likely"); }
 
@@ -81,10 +77,8 @@
     var dist = walk <= 10 ? 1 : walk <= 15 ? 0.8 : walk <= 20 ? 0.5 : 0.2;
     if (rec.walk_source === "kakao") reasons.push("학교에서 걸어서 " + walk + "분 (카카오 도보 길찾기, " + fmtWon(rec.walk_route_m || 0) + "m)");
     else reasons.push("학교에서 걸어서 약 " + walk + "분 (직선거리 " + fmtWon(rec.distance_m || 0) + "m 기준 추정)");
-    var r = rec.rating_combined !== undefined ? rec.rating_combined : rec.rating;
-    var n = (rec.rating_count_combined !== undefined ? rec.rating_count_combined : rec.rating_count) || 0, rep;
-    if (r == null) rep = 0.4;
-    else { var sh = (r * n + 3.8 * 5) / (n + 5); rep = Math.min(1, Math.max(0, (sh - 3) / 2)); }
+    var r = rec.rating_combined, rep;  // 이미 근거 수만큼 기준 별점으로 끌어당긴 값 (assess.py 의 rate)
+    rep = r == null ? 0.4 : Math.min(1, Math.max(0, (r - 3) / 2));
     var stat = { active: 1, likely: 0.6, check: 0.2 }[st];
     if (st !== "active") cautions.push(rec.status.label);
     var total = cap * w.capacity + bud * w.budget + hrs * w.hours + dist * w.distance + rep * w.reputation + stat * w.status;

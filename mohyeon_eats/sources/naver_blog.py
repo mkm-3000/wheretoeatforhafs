@@ -16,6 +16,10 @@ from .http import get_json
 URL = "https://openapi.naver.com/v1/search/blog.json"
 CLOSED = re.compile(r"폐업|휴업|문을? 닫|영업 종료|없어졌")
 GROUP = re.compile(r"단체|회식|모임|동아리|여럿이")
+# 별점을 어림하려고 글 제목·요약에 나온 좋은 말과 아쉬운 말을 셉니다 (본문은 저장하지 않아요).
+POSITIVE = re.compile(r"맛있|존맛|맛집|추천|최고|만족|친절|재방문|또 ?갈|또 ?올|단골|푸짐|가성비 ?좋|강추|인생")
+NEGATIVE = re.compile(r"별로|실망|불친절|아쉬|맛없|비추|다시는|최악|비싸|불만|위생|느려|오래 ?걸")
+AD = re.compile(r"협찬|체험단|원고료|제공받|소정의")
 TAG = re.compile(r"<[^>]+>")
 
 
@@ -44,4 +48,8 @@ def activity(items: list[dict], name: str, as_of: date) -> dict:
         "latest_link": max(rel, key=lambda x: x[0])[2] if rel else None,
         "closed_mentions": sum(1 for _, t, _ in rel if CLOSED.search(t)),
         "group_mentions": sum(1 for _, t, _ in rel if GROUP.search(t)),
+        # 협찬·체험단 글은 별점 어림에서 빼요
+        "positive_posts": sum(1 for _, t, _ in rel if POSITIVE.search(t) and not NEGATIVE.search(t) and not AD.search(t)),
+        "negative_posts": sum(1 for _, t, _ in rel if NEGATIVE.search(t) and not AD.search(t)),
+        "ad_posts": sum(1 for _, t, _ in rel if AD.search(t)),
     }

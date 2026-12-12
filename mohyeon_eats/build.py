@@ -61,8 +61,7 @@ def load_details(path: Path) -> dict[str, dict]:
             "parking": "; ".join(parking) or None,
             "good_price_shop": bool(good),
             "menu": menu_s or None,
-            "rating": rating,
-            "rating_count": nrev,
+            # 카카오맵 별점은 쓰지 않아요 (별점은 assess.rate 에서 네이버 플레이스·블로그·사이트 후기로 다시 매겨요)
             "review_keywords": _kv_counts(kw),
             "last_review": last_r,
             "last_blog": last_b,
@@ -127,7 +126,7 @@ def assemble(details: dict, geos: dict, guide: list[dict], as_of=config.DATA_AS_
 FLAT_COLUMNS = [
     "kakao_id", "name", "source", "category", "address", "tel", "lat", "lon", "distance_m", "walk_min", "walk_source", "walk_route_m",
     "status_code", "status_label", "capacity_level", "capacity_label", "alcohol_level", "alcohol_label",
-    "est_per_person", "price_band", "weekday_close", "closed_days", "hours", "rating", "rating_count",
+    "est_per_person", "price_band", "weekday_close", "closed_days", "hours", "rating", "rating_evidence",
     "last_review", "last_blog", "community_reviews", "community_rating", "facilities", "parking", "pay_options", "good_price_shop", "guide_section",
     "guide_note", "kakao_url",
 ]
@@ -144,7 +143,7 @@ def flatten(r: dict) -> dict:
         "alcohol_level": r["alcohol"]["level"], "alcohol_label": r["alcohol"]["label"],
         "est_per_person": r["estimate"]["per_person"], "price_band": r["estimate"]["band"],
         "weekday_close": r.get("weekday_close"), "closed_days": r.get("closed_days"), "hours": r.get("hours"),
-        "rating": r.get("rating"), "rating_count": r.get("rating_count"),
+        "rating": r.get("rating_combined"), "rating_evidence": " / ".join(r.get("rating_sources") or []),
         "last_review": r.get("last_review"), "last_blog": r.get("last_blog"),
         "community_reviews": (r.get("community") or {}).get("count", 0),
         "community_rating": (r.get("community") or {}).get("rating_avg"),
@@ -246,6 +245,22 @@ def apply_manual(records: list[dict], path: Path) -> int:
     return n
 
 
+def apply_naver_place(records: list[dict], path: Path) -> int:
+    """사람이 네이버 플레이스에서 직접 확인한 별점(data/naver_place.csv)을 붙입니다."""
+    if not path.exists():
+        return 0
+    n = 0
+    for row in load_guide(path):
+        if not (row.get("star") or "").strip():
+            continue
+        for r in records:
+            if row["name"] in (r["name"], (r.get("guide") or {}).get("name")):
+                r["naver_place"] = {"star": float(row["star"]), "count": int(row.get("count") or 0),
+                                    "checked": row.get("checked") or None}
+                n += 1
+    return n
+
+
 def main() -> list[dict]:
     OUT.mkdir(parents=True, exist_ok=True)
     details = load_details(RAW / "kakao_details_2026-12-11.jsonl")
@@ -261,8 +276,10 @@ def main() -> list[dict]:
         report = json.loads(refresh_path.read_text(encoding="utf-8"))
         apply_report(records, report)
     apply_manual(records, ROOT / "data" / "manual_status.csv")
+    apply_naver_place(records, ROOT / "data" / "naver_place.csv")
     for r in records:
         r["meat"] = assess.is_meat(r)
+        r.update(assess.rate(r))
     community_mod.write_issue_templates(records)
     (OUT / "restaurants.json").write_text(json.dumps(records, ensure_ascii=False, indent=1), encoding="utf-8")
     write_csv(records, OUT / "restaurants.csv")

@@ -151,24 +151,61 @@ def enrich(rec: dict, as_of: date, people: int = 6) -> dict:
     if com.get("cost_n", 0) >= 2:
         est = menu.Estimate(com["cost_median"], f"승인된 후기 {com['cost_n']}건의 실제 1인 비용 중앙값 (메뉴로 어림한 값: {est.per_person:,}원)" if est.per_person else f"승인된 후기 {com['cost_n']}건의 실제 1인 비용 중앙값")
     out["estimate"] = {"per_person": est.per_person, "method": est.method, "band": menu.price_band(est.per_person)}
-    r, n = rec.get("rating"), rec.get("rating_count") or 0
-    if com.get("rating_n"):
-        total = (r or 0) * (n if r is not None else 0) + com["rating_avg"] * com["rating_n"]
-        cnt = (n if r is not None else 0) + com["rating_n"]
-        out["rating_combined"], out["rating_count_combined"] = round(total / cnt, 2), cnt
-    else:
-        out["rating_combined"], out["rating_count_combined"] = r, n
+    out.update(rate(out))
     sched = hours.parse(rec.get("hours"))
     out["closed_days"] = "".join(sched.closed_days())
     out["weekday_close"] = hours.fmt(sched.weekday_close()) if sched.weekday_close() is not None else None
     return out
 
 
+def rate(rec: dict) -> dict:
+    """별점을 다시 매깁니다 (카카오맵 별점은 쓰지 않아요).
+
+    근거 세 가지를 가중 평균하고, 근거가 적을수록 기준 별점(config.RATING_PRIOR) 쪽으로 끌어당겨요.
+    - 네이버 플레이스 별점: 사람이 직접 확인해 data/naver_place.csv 에 적은 값. 참여 수만큼 반영
+    - 네이버 블로그 후기: 좋은 말이 나온 글 비율을 1~5점으로 바꾼 값. 글 1개를 후기 0.5건으로 반영(협찬 글 제외)
+    - 이 사이트에 승인된 후기 별점: 1건을 1건으로 반영
+    """
+    parts, sources = [], []
+    place = rec.get("naver_place") or {}
+    if place.get("star") and place.get("count"):
+        w = min(int(place["count"]), config.RATING_PLACE_MAX)
+        parts.append((float(place["star"]), w))
+        sources.append(f"네이버 플레이스 ★{float(place['star']):.2f} ({int(place['count'])}명, {place.get('checked') or '확인일 미상'} 확인)")
+    nb = rec.get("naver_blog") or {}
+    pos, neg = nb.get("positive_posts") or 0, nb.get("negative_posts") or 0
+    if pos + neg:
+        star = 1 + 4 * (pos + 1) / (pos + neg + 2)
+        parts.append((star, min(pos + neg, config.RATING_BLOG_MAX) * config.RATING_BLOG_WEIGHT))
+        sources.append(f"네이버 블로그 후기 좋은 말 {pos}개 · 아쉬운 말 {neg}개 (→ ★{star:.1f}, 협찬 글 제외)")
+    com = rec.get("community") or {}
+    if com.get("rating_n"):
+        parts.append((com["rating_avg"], com["rating_n"]))
+        sources.append(f"이 사이트 승인 후기 ★{com['rating_avg']} ({com['rating_n']}건)")
+    weight = sum(w for _, w in parts)
+    if weight < config.RATING_MIN_EVIDENCE:
+        return {"rating_combined": None, "rating_count_combined": 0, "rating_sources": sources}
+    k = config.RATING_PRIOR_WEIGHT
+    value = (config.RATING_PRIOR * k + sum(v * w for v, w in parts)) / (k + weight)
+    return {"rating_combined": round(value, 1), "rating_count_combined": round(weight, 1), "rating_sources": sources}
+
+
 def is_meat(rec: dict) -> bool:
-    """고깃집인지: 카카오맵 업종이 육류·고기·갈비이거나 가이드 분류가 '고깃집'."""
+    """소고기·돼지고기를 구워 먹는 고깃집인지.
+
+    카카오맵 업종이 육류·고기·갈비이거나 가이드 분류가 '고깃집'인 곳 중에서, 해물·생선·회, 닭·오리, 곱창·막창, 육회
+    가게는 빼요. 업종이 '갈비'뿐이면(갈비탕집일 수 있어) 메뉴에 구이 단서가 있을 때만 고깃집으로 봐요.
+    """
     cat = rec.get("category") or ""
     section = (rec.get("guide") or {}).get("section") or ""
-    return any(k in cat for k in config.MEAT_CATEGORIES) or section in config.MEAT_GUIDE_SECTIONS
+    if any(k in cat or k in (rec.get("name") or "") for k in config.MEAT_EXCLUDE):
+        return False
+    if section in config.MEAT_GUIDE_SECTIONS or any(k in cat for k in ("육류", "고기")):
+        return True
+    if "갈비" in cat:
+        menu_s = rec.get("menu") or ""
+        return not menu_s or any(k in menu_s for k in config.MEAT_GRILL_MENU)
+    return False
 
 
 def meat_priority(rec: dict) -> bool:
@@ -224,12 +261,8 @@ def score(rec: dict, people: int, day: str, start: str, duration_min: int = 120,
     else:
         reasons.append(f"학교에서 걸어서 약 {walk}분 (직선거리 {rec.get('distance_m', 0):,}m 기준 추정)")
 
-    r, n = rec.get("rating_combined", rec.get("rating")), rec.get("rating_count_combined", rec.get("rating_count")) or 0
-    if r is None:
-        rep = 0.4
-    else:
-        shrunk = (r * n + 3.8 * 5) / (n + 5)
-        rep = min(1.0, max(0.0, (shrunk - 3.0) / 2.0))
+    r = rec.get("rating_combined")  # rate() 에서 이미 근거 수만큼 기준 별점으로 끌어당긴 값
+    rep = 0.4 if r is None else min(1.0, max(0.0, (r - 3.0) / 2.0))
 
     stat = {"active": 1.0, "likely": 0.6, "check": 0.2}[st]
     if st != "active":

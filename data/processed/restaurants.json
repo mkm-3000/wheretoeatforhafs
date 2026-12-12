@@ -8,8 +8,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": "닭도리탕 (대)=48000;닭도리탕 (중)=35000;제육볶음 (대)=40000;제육볶음 (중)=35000",
-  "rating": 4.2,
-  "rating_count": 11,
   "review_keywords": {
    "맛": 2,
    "친절": 2,
@@ -71,8 +69,9 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 4.2,
-  "rating_count_combined": 11,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "일",
   "weekday_close": "20:30",
   "license": {
@@ -104,8 +103,6 @@
   "parking": "무료 주차",
   "good_price_shop": false,
   "menu": "부대찌개세트=25000;골뱅이와 소면=25000;쏘야=14000;국물떡볶이=15000",
-  "rating": 5,
-  "rating_count": 2,
   "review_keywords": {
    "맛": 2,
    "친절": 2,
@@ -165,8 +162,9 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 5,
-  "rating_count_combined": 2,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "일",
   "weekday_close": "24:00",
   "license": {
@@ -198,8 +196,6 @@
   "parking": "주차장 넓고 주차 가능",
   "good_price_shop": false,
   "menu": "낙지볶음(1인)=14000;반반낙지보쌈 (소)=66000;낙지철판두루치기(1인)=16000;낙지갈비탕(1인)=17000",
-  "rating": 4.3,
-  "rating_count": 12,
   "review_keywords": {
    "맛": 6,
    "주차": 5,
@@ -281,8 +277,9 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 5천~2만 원"
   },
-  "rating_combined": 4.3,
-  "rating_count_combined": 12,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "일",
   "weekday_close": "21:00",
   "license": {
@@ -314,8 +311,6 @@
   "parking": null,
   "good_price_shop": true,
   "menu": "로제떡볶이=4500;기름떡볶이=2500;라면=4500;순대=17000",
-  "rating": 5,
-  "rating_count": 2,
   "review_keywords": {
    "맛": 1,
    "가성비": 1
@@ -390,8 +385,9 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": 5,
-  "rating_count_combined": 2,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "화일",
   "weekday_close": "19:30",
   "license": {
@@ -425,8 +421,6 @@
   "parking": "무료 주차",
   "good_price_shop": false,
   "menu": "마라탕(100g)=1600;마라상궈(100g)=3000",
-  "rating": 3.5,
-  "rating_count": 10,
   "review_keywords": {
    "맛": 2,
    "가성비": 1,
@@ -490,8 +484,9 @@
    "method": "무게 단위 판매라 1인 비용을 어림하지 않음",
    "band": "가격 정보 부족"
   },
-  "rating_combined": 3.5,
-  "rating_count_combined": 10,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "21:00",
   "license": {
@@ -523,8 +518,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": "순살 한마리+콜라=18000;순살 두마리+떡볶이+콜라=34500;순살 한마리+피자+콜라=32000;순살 두마리+콜라=26500",
-  "rating": 3.6,
-  "rating_count": 5,
   "review_keywords": {
    "가성비": 1
   },
@@ -582,8 +575,9 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 3.6,
-  "rating_count_combined": 5,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "24:00",
   "license": {
@@ -615,8 +609,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": null,
-  "rating": null,
-  "rating_count": null,
   "review_keywords": {},
   "last_review": null,
   "last_blog": "2025-09-04",
@@ -669,6 +661,7 @@
   },
   "rating_combined": null,
   "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "금",
   "weekday_close": "21:30",
   "license": {
@@ -700,8 +693,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": "치즈닭갈비=13000;닭갈비=11000",
-  "rating": 2.5,
-  "rating_count": 2,
   "review_keywords": {
    "맛": 1,
    "주차": 1
@@ -756,8 +747,9 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 2.5,
-  "rating_count_combined": 2,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": null,
   "license": {
@@ -789,8 +781,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": "우동=9000;어묵우동=10000;어묵탕=22000;어묵=10000",
-  "rating": null,
-  "rating_count": null,
   "review_keywords": {},
   "last_review": null,
   "last_blog": "2026-10-30",
@@ -841,6 +831,7 @@
   },
   "rating_combined": null,
   "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "다음 날 03:00",
   "license": {
@@ -875,8 +866,6 @@
   "parking": "식당 앞 주차 가능하나 협소, 근처 상가 공용 주차장 이용 가능",
   "good_price_shop": false,
   "menu": "월남쌈소고기샤브=14000;월남쌈소고기샤브＋해물=20000;소고기샤브=14000;소고기샤브＋해물=20000",
-  "rating": 4.2,
-  "rating_count": 10,
   "review_keywords": {
    "맛": 4,
    "가성비": 3,
@@ -953,8 +942,9 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 4.2,
-  "rating_count_combined": 10,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "22:00",
   "license": {
@@ -986,8 +976,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": "철판닭갈비=13000;콩나물국밥=6000;물막국수=8000;비빔막국수=8000",
-  "rating": 5,
-  "rating_count": 1,
   "review_keywords": {
    "맛": 1
   },
@@ -1040,8 +1028,9 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": 5,
-  "rating_count_combined": 1,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "21:00",
   "license": {
@@ -1073,8 +1062,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": "갈매기살 (200g)=12000;삼겹살 (200g)=9500;벌집껍데기 (200g)=12000;갈항이 (200g)=12000",
-  "rating": 5,
-  "rating_count": 3,
   "review_keywords": {},
   "last_review": "2021-10-31",
   "last_blog": "2024-10-13",
@@ -1131,8 +1118,9 @@
    "method": "가장 싼 고기 1인분 × 1.3 + 식사·음료 2천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 5,
-  "rating_count_combined": 3,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": null,
   "license": {
@@ -1164,8 +1152,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": "후라이드치킨=18000;양념 치킨=19000;간장 치킨=20000;겨자 치킨=20000",
-  "rating": 2.7,
-  "rating_count": 3,
   "review_keywords": {
    "맛": 1,
    "가성비": 1,
@@ -1224,8 +1210,9 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": 2.7,
-  "rating_count_combined": 3,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": null,
   "license": {
@@ -1257,8 +1244,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": "갈비덮밥=10900;봉감파스타=9900;크림새우파스타=9900;해장파스타=10900",
-  "rating": 4.5,
-  "rating_count": 10,
   "review_keywords": {
    "맛": 3,
    "가성비": 2,
@@ -1320,8 +1305,9 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 4.5,
-  "rating_count_combined": 10,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "21:00",
   "license": {
@@ -1353,8 +1339,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": "모듬초밥(12p)=16000;광어초밥(12p)=22000;생연어초밥(12p)=22000;광어반연어반(12p)=22000",
-  "rating": 4.4,
-  "rating_count": 9,
   "review_keywords": {
    "맛": 4,
    "가성비": 4,
@@ -1418,8 +1402,9 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 5천~2만 원"
   },
-  "rating_combined": 4.4,
-  "rating_count_combined": 9,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "일",
   "weekday_close": "20:30",
   "license": {
@@ -1455,8 +1440,6 @@
   "parking": "매장 바로 앞 주차 가능",
   "good_price_shop": false,
   "menu": "족발·보쌈 1인 도시락=16900;족발=38000;직화불족발 세트=40000;마늘족발 세트=40000",
-  "rating": 5,
-  "rating_count": 2,
   "review_keywords": {
    "맛": 2,
    "가성비": 2,
@@ -1537,8 +1520,9 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 5,
-  "rating_count_combined": 2,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "23:00",
   "license": {
@@ -1570,8 +1554,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": null,
-  "rating": 1,
-  "rating_count": 2,
   "review_keywords": {
    "주차": 1
   },
@@ -1628,8 +1610,9 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
-  "rating_combined": 1,
-  "rating_count_combined": 2,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": null,
   "license": {
@@ -1661,8 +1644,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": "순살 반반숯불치킨=24500;슈프림 빨간양념 숯불치킨=22900;열라 숯불치킨=21900;열라만두 숯불치킨=23900",
-  "rating": 5,
-  "rating_count": 2,
   "review_keywords": {
    "맛": 1,
    "가성비": 1,
@@ -1723,8 +1704,9 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 5,
-  "rating_count_combined": 2,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "24:00",
   "license": {
@@ -1756,8 +1738,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": "소곱창구이 (1인, 2인 이상)=20000;소곱창전골 (중)=47000;소막창구이 (1인, 2인 이상)=23000",
-  "rating": 5,
-  "rating_count": 7,
   "review_keywords": {
    "맛": 3,
    "친절": 3,
@@ -1842,8 +1822,9 @@
    "method": "가장 싼 고기 1인분 × 1.3 + 식사·음료 2천 원으로 계산",
    "band": "2만 원 초과"
   },
-  "rating_combined": 5,
-  "rating_count_combined": 7,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "일",
   "weekday_close": "22:00",
   "license": {
@@ -1875,8 +1856,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": "고추장레드크런치=24000;고추장레드크런치 반반=24000;대파 간장 치킨=24000;대파 간장 치킨 반반=25000",
-  "rating": 1,
-  "rating_count": 1,
   "review_keywords": {},
   "last_review": "2026-07-02",
   "last_blog": "2026-11-15",
@@ -1925,8 +1904,9 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 1,
-  "rating_count_combined": 1,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "24:00",
   "license": {
@@ -1958,8 +1938,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": null,
-  "rating": null,
-  "rating_count": null,
   "review_keywords": {},
   "last_review": null,
   "last_blog": null,
@@ -2010,6 +1988,7 @@
   },
   "rating_combined": null,
   "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "24:00",
   "license": {
@@ -2043,8 +2022,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": "순대곱창=13000;소곱창전골(중)=32000;야채곱창=12000;알곱창=14000",
-  "rating": 5,
-  "rating_count": 2,
   "review_keywords": {
    "맛": 2,
    "친절": 2,
@@ -2130,8 +2107,9 @@
    "method": "가장 싼 고기 1인분 × 1.3 + 식사·음료 2천 원으로 계산",
    "band": "1만 5천~2만 원"
   },
-  "rating_combined": 5,
-  "rating_count_combined": 2,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "토",
   "weekday_close": "23:00",
   "license": {
@@ -2163,8 +2141,6 @@
   "parking": "무료 주차",
   "good_price_shop": false,
   "menu": null,
-  "rating": 5,
-  "rating_count": 3,
   "review_keywords": {
    "맛": 3,
    "가성비": 3,
@@ -2226,8 +2202,9 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
-  "rating_combined": 5,
-  "rating_count_combined": 3,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "일",
   "weekday_close": "23:00",
   "license": {
@@ -2259,8 +2236,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": "선도부의 특별 알바 세트=27000;할라피뇨싸이버거세트=9200;불고기페퍼로니 싱글피자=9700;꽉트로미트피자=21500",
-  "rating": 2.1,
-  "rating_count": 7,
   "review_keywords": {
    "맛": 1,
    "가성비": 1,
@@ -2319,8 +2294,9 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 2.1,
-  "rating_count_combined": 7,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "22:00",
   "license": {
@@ -2354,8 +2330,6 @@
   "parking": "매장 옆과 건물 내 2~4대 주차 가능, 근처 외대로 노상 공영주차장 이용 가능",
   "good_price_shop": false,
   "menu": "옹심이 메밀칼국수=11000;옹심이 (만)=12000;메밀칼국수=10000;코다리냉면=11000",
-  "rating": 5,
-  "rating_count": 26,
   "review_keywords": {
    "맛": 16,
    "친절": 14,
@@ -2432,8 +2406,9 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 5,
-  "rating_count_combined": 26,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "일",
   "weekday_close": "21:00",
   "license": {
@@ -2465,8 +2440,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": "대구뽈찌개=9000;동태찌개=8000;부대찌개=8000;해물찜(소)=42000",
-  "rating": 5,
-  "rating_count": 1,
   "review_keywords": {},
   "last_review": "2021-07-08",
   "last_blog": "2025-10-02",
@@ -2517,8 +2490,9 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": 5,
-  "rating_count_combined": 1,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "21:30",
   "license": {
@@ -2550,8 +2524,6 @@
   "parking": "무료 주차",
   "good_price_shop": false,
   "menu": "길동우동=6900;얼큰우동=8000;튀김우동=8000;냉우동=8500",
-  "rating": 4.5,
-  "rating_count": 4,
   "review_keywords": {
    "맛": 3,
    "가성비": 2,
@@ -2610,8 +2582,9 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": 4.5,
-  "rating_count_combined": 4,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "월",
   "weekday_close": "21:00",
   "license": {
@@ -2643,8 +2616,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": null,
-  "rating": 5,
-  "rating_count": 1,
   "review_keywords": {},
   "last_review": "2024-01-09",
   "last_blog": "2026-11-23",
@@ -2695,8 +2666,9 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
-  "rating_combined": 5,
-  "rating_count_combined": 1,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "일",
   "weekday_close": "20:30",
   "license": {
@@ -2728,8 +2700,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": "동태+내장전골=28000;동태전골=22000;내장전골=22000;닭볶음탕=30000",
-  "rating": 2.3,
-  "rating_count": 3,
   "review_keywords": {},
   "last_review": "2024-12-19",
   "last_blog": "2026-07-24",
@@ -2807,8 +2777,9 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 2.3,
-  "rating_count_combined": 3,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "23:00",
   "license": {
@@ -2844,8 +2815,6 @@
   "parking": "매장 앞 1~2대 주차 가능, 내부 주차장 있음 다만 매우 협소함",
   "good_price_shop": false,
   "menu": "엄마손칼국수=9900;들깨 칼국수=10900;엄마손왕돈까스=10900;카레돈까스=10900",
-  "rating": 3.6,
-  "rating_count": 16,
   "review_keywords": {
    "맛": 4,
    "가성비": 2,
@@ -2924,8 +2893,9 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 3.6,
-  "rating_count_combined": 16,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "21:00",
   "license": {
@@ -2957,8 +2927,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": "인절미설빙=9900",
-  "rating": 5,
-  "rating_count": 5,
   "review_keywords": {
    "맛": 3,
    "친절": 3,
@@ -3038,8 +3006,9 @@
    "method": "간식·디저트 메뉴 가격 중앙값",
    "band": "1만 원 이하"
   },
-  "rating_combined": 5,
-  "rating_count_combined": 5,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "22:00",
   "license": {
@@ -3071,8 +3040,6 @@
   "parking": "건물 앞 지정 구역과 건물 뒤편 공간에 주차 가능",
   "good_price_shop": false,
   "menu": null,
-  "rating": 1,
-  "rating_count": 1,
   "review_keywords": {},
   "last_review": "2026-07-27",
   "last_blog": "2026-11-28",
@@ -3145,8 +3112,9 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
-  "rating_combined": 1,
-  "rating_count_combined": 1,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "22:00",
   "license": {
@@ -3178,8 +3146,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": "육본향스페셜 (한우 모듬)=129000;육 (한돈 모듬)=38000;본 (한우 모듬)=69000;향 (한우 모듬)=99000",
-  "rating": 5,
-  "rating_count": 4,
   "review_keywords": {
    "맛": 4,
    "친절": 4,
@@ -3239,8 +3205,9 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "2만 원 초과"
   },
-  "rating_combined": 5,
-  "rating_count_combined": 4,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "일",
   "weekday_close": "23:00",
   "license": {
@@ -3272,8 +3239,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": "엽기떡볶이=14000;로제떡볶이=16000;마라떡볶이=16000;마라로제떡볶이=18000",
-  "rating": 3.5,
-  "rating_count": 2,
   "review_keywords": {
    "맛": 1
   },
@@ -3328,8 +3293,9 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": 3.5,
-  "rating_count_combined": 2,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "21:15",
   "license": {
@@ -3361,8 +3327,6 @@
   "parking": "무료 주차",
   "good_price_shop": false,
   "menu": "콤비네이션피자+콜라=16000;페페로니피자+콜라=16000;불갈비피자+콜라=17500;갈릭치킨피자+콜라=17500",
-  "rating": 3.8,
-  "rating_count": 9,
   "review_keywords": {
    "맛": 2,
    "가성비": 1,
@@ -3422,8 +3386,9 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": 3.8,
-  "rating_count_combined": 9,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "23:00",
   "license": {
@@ -3455,8 +3420,6 @@
   "parking": "무료 주차",
   "good_price_shop": false,
   "menu": "왕산돈까스=10000;정식=13000;생선까스=10000;함박스테이크=10000",
-  "rating": 4.3,
-  "rating_count": 16,
   "review_keywords": {
    "맛": 8,
    "가성비": 8,
@@ -3535,8 +3498,9 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 4.3,
-  "rating_count_combined": 16,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "일",
   "weekday_close": "19:30",
   "license": {
@@ -3572,8 +3536,6 @@
   "parking": "매장 앞 넓은 전용 주차장 이용 가능, 발렛파킹 가능",
   "good_price_shop": false,
   "menu": "돼지한마리수제양념갈비(1kg)=65000;옛날청국장=10000;한우A++한마리(800g)=180000;한우A++생등심(200g)=45000",
-  "rating": 4.5,
-  "rating_count": 10,
   "review_keywords": {
    "맛": 4,
    "친절": 4,
@@ -3655,8 +3617,9 @@
    "method": "가장 싼 고기 1인분 × 1.3 + 식사·음료 2천 원으로 계산",
    "band": "1만 5천~2만 원"
   },
-  "rating_combined": 4.5,
-  "rating_count_combined": 10,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "22:00",
   "license": {
@@ -3688,8 +3651,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": null,
-  "rating": 4.3,
-  "rating_count": 7,
   "review_keywords": {
    "맛": 4,
    "가성비": 3,
@@ -3749,8 +3710,9 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
-  "rating_combined": 4.3,
-  "rating_count_combined": 7,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "22:00",
   "license": {
@@ -3782,8 +3744,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": "뼈해장국=9000;순대국=9000;뚝배기불고기=9000;황태콩나물해장국=8000",
-  "rating": null,
-  "rating_count": null,
   "review_keywords": {},
   "last_review": null,
   "last_blog": "2024-09-02",
@@ -3839,6 +3799,7 @@
   },
   "rating_combined": null,
   "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "22:00",
   "license": {
@@ -3872,8 +3833,6 @@
   "parking": "가게 앞 전용 주차장 2-3대 주차 가능",
   "good_price_shop": false,
   "menu": "족발+쟁반국수+김치찌개+계란찜=41000;불족발+쟁반국수+김치찌개+계란=43000;직화구이 족발 세트=43000;마늘족발 세트=44000",
-  "rating": 4.3,
-  "rating_count": 3,
   "review_keywords": {
    "맛": 2,
    "친절": 1,
@@ -3946,8 +3905,9 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 4.3,
-  "rating_count_combined": 3,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "일",
   "weekday_close": "23:00",
   "meat": false
@@ -3961,8 +3921,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": null,
-  "rating": 3.6,
-  "rating_count": 8,
   "review_keywords": {
    "가성비": 4,
    "맛": 3,
@@ -4022,8 +3980,9 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
-  "rating_combined": 3.6,
-  "rating_count_combined": 8,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "일",
   "weekday_close": "21:00",
   "license": {
@@ -4055,8 +4014,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": "제로 뉴진면 떡볶이=7100;제로 뉴진면 로제떡볶이=7400;휴게소 소시지=4800;멘보샤 (4p)=5900",
-  "rating": 5,
-  "rating_count": 1,
   "review_keywords": {
    "맛": 1,
    "분위기": 1
@@ -4110,8 +4067,9 @@
    "method": "간식·디저트 메뉴 가격 중앙값",
    "band": "1만 원 이하"
   },
-  "rating_combined": 5,
-  "rating_count_combined": 1,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "다음 날 03:00",
   "license": {
@@ -4143,8 +4101,6 @@
   "parking": "주차 가능",
   "good_price_shop": true,
   "menu": "브리또=4000;퀘사디아=6000;치킨샐러드=6000;브리또&음료&감자튀김=7000",
-  "rating": 4.8,
-  "rating_count": 31,
   "review_keywords": {
    "친절": 17,
    "맛": 16,
@@ -4224,8 +4180,9 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": 4.8,
-  "rating_count_combined": 31,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "토",
   "weekday_close": "19:30",
   "same_building_adult": [
@@ -4264,8 +4221,6 @@
   "parking": "무료 주차",
   "good_price_shop": false,
   "menu": "병아리김밥=1200;치즈 김밥=1500;참치마요 김밥=1600;볶음김치 김밥=1700",
-  "rating": 5,
-  "rating_count": 1,
   "review_keywords": {
    "맛": 1,
    "가성비": 1,
@@ -4325,8 +4280,9 @@
    "method": "1인 비용을 어림할 메뉴가 없음",
    "band": "가격 정보 부족"
   },
-  "rating_combined": 5,
-  "rating_count_combined": 1,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "일",
   "weekday_close": "20:00",
   "same_building_adult": [
@@ -4365,8 +4321,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": "시원하냉=9000;비냉=9000;불타오르냉=9500;혼자먹냉=12000",
-  "rating": null,
-  "rating_count": null,
   "review_keywords": {},
   "last_review": null,
   "last_blog": null,
@@ -4420,6 +4374,7 @@
   },
   "rating_combined": null,
   "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "11:50",
   "meat": false
@@ -4435,8 +4390,6 @@
   "parking": "내부 주차장 있음, 다만 매우 협소함",
   "good_price_shop": false,
   "menu": "돼지김치찌개(밥포함)=11000;돼지김치두루치기(밥포함)=12000;달걀말이=7500;찌개 1인 세트=15000",
-  "rating": 5,
-  "rating_count": 10,
   "review_keywords": {
    "맛": 7,
    "가성비": 5,
@@ -4517,8 +4470,9 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 5,
-  "rating_count_combined": 10,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "23:00",
   "license": {
@@ -4550,8 +4504,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": null,
-  "rating": 5,
-  "rating_count": 2,
   "review_keywords": {
    "맛": 2,
    "가성비": 2,
@@ -4613,8 +4565,9 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
-  "rating_combined": 5,
-  "rating_count_combined": 2,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "24:00",
   "license": {
@@ -4646,8 +4599,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": null,
-  "rating": 5,
-  "rating_count": 2,
   "review_keywords": {},
   "last_review": "2023-05-03",
   "last_blog": null,
@@ -4699,8 +4650,9 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
-  "rating_combined": 5,
-  "rating_count_combined": 2,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "일",
   "weekday_close": "21:30",
   "meat": true
@@ -4714,8 +4666,6 @@
   "parking": "근처 무료 공용주차장 이용 가능",
   "good_price_shop": false,
   "menu": "[연어유부초밥]=6900;마늘듬뿍육회덮밥=9900;마늘듬뿍육회=17900;[혼밥세트 A]=13400",
-  "rating": 4.3,
-  "rating_count": 11,
   "review_keywords": {
    "맛": 6,
    "가성비": 5,
@@ -4796,8 +4746,9 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": 4.3,
-  "rating_count_combined": 11,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "다음 날 01:00",
   "license": {
@@ -4829,8 +4780,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": "반반윙박스20pcs=24000;허니갈릭윙박스20pcs=23000;허니한마리=19000;레드한마리=20000",
-  "rating": 2.9,
-  "rating_count": 7,
   "review_keywords": {
    "맛": 1,
    "친절": 1
@@ -4892,8 +4841,9 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": 2.9,
-  "rating_count_combined": 7,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "24:00",
   "license": {
@@ -4925,8 +4875,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": "해물쟁반짜장=18000;제육덮밥=9000;짜장면=7000;간짜장=8000",
-  "rating": 2.4,
-  "rating_count": 18,
   "review_keywords": {
    "맛": 2,
    "친절": 2,
@@ -4987,8 +4935,9 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": 2.4,
-  "rating_count_combined": 18,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "20:00",
   "license": {
@@ -5022,8 +4971,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": "꿔바로우=16000;양꼬치=13000;당면잡채볶음=16000;크림새우=18000",
-  "rating": 3.6,
-  "rating_count": 11,
   "review_keywords": {
    "친절": 4,
    "맛": 3,
@@ -5107,8 +5054,9 @@
    "method": "가장 싼 고기 1인분 × 1.3 + 식사·음료 2천 원으로 계산",
    "band": "1만 5천~2만 원"
   },
-  "rating_combined": 3.6,
-  "rating_count_combined": 11,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "다음 날 01:00",
   "license": {
@@ -5140,8 +5088,6 @@
   "parking": "무료 주차",
   "good_price_shop": false,
   "menu": "마라탕=11900;꿔바로우=12000;마라샹궈=18000;홍콩식볶음밥=8000",
-  "rating": 4.2,
-  "rating_count": 9,
   "review_keywords": {
    "맛": 4,
    "친절": 2,
@@ -5198,8 +5144,9 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 4.2,
-  "rating_count_combined": 9,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "일",
   "weekday_close": "21:30",
   "license": {
@@ -5231,8 +5178,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": "맵닭(2~3인분)=19000;신전떡볶이=4500;치즈떡볶이=6500;로제떡볶이=6500",
-  "rating": 2.3,
-  "rating_count": 4,
   "review_keywords": {},
   "last_review": "2026-08-11",
   "last_blog": null,
@@ -5284,8 +5229,9 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": 2.3,
-  "rating_count_combined": 4,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "21:00",
   "license": {
@@ -5317,8 +5263,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": null,
-  "rating": null,
-  "rating_count": null,
   "review_keywords": {},
   "last_review": null,
   "last_blog": "2024-02-09",
@@ -5376,6 +5320,7 @@
   },
   "rating_combined": null,
   "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "다음 날 03:00",
   "license": {
@@ -5409,8 +5354,6 @@
   "parking": "무료 주차",
   "good_price_shop": false,
   "menu": "가래떡 떡볶이 세트=18500;밀떡볶이 세트=18500;짜장떡볶이 세트=18500;로제떡볶이 세트=19500",
-  "rating": 5,
-  "rating_count": 2,
   "review_keywords": {
    "맛": 2,
    "가성비": 1,
@@ -5470,8 +5413,9 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": 5,
-  "rating_count_combined": 2,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "21:00",
   "license": {
@@ -5503,8 +5447,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": "철뚝삼겹살 냉동 1인분=11000;철뚝우삼겹 냉동 1인분=12000;철뚝대패목살 1인분=13000;철뚝꽃삼겹 1인분=14000",
-  "rating": 4.5,
-  "rating_count": 6,
   "review_keywords": {
    "가성비": 5,
    "맛": 4,
@@ -5587,8 +5529,9 @@
    "method": "가장 싼 고기 1인분 × 1.3 + 식사·음료 2천 원으로 계산",
    "band": "1만 5천~2만 원"
   },
-  "rating_combined": 4.5,
-  "rating_count_combined": 6,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "토",
   "weekday_close": "22:00",
   "license": {
@@ -5620,8 +5563,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": null,
-  "rating": 4,
-  "rating_count": 2,
   "review_keywords": {
    "가성비": 2,
    "친절": 2,
@@ -5680,8 +5621,9 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
-  "rating_combined": 4,
-  "rating_count_combined": 2,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "19:30",
   "license": {
@@ -5713,8 +5655,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": "날으는 정식=19000;비빔밥 세트=19000;날으는 김밥=4000;치즈김밥=5000",
-  "rating": 4.6,
-  "rating_count": 8,
   "review_keywords": {
    "맛": 3,
    "친절": 2,
@@ -5773,8 +5713,9 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": 4.6,
-  "rating_count_combined": 8,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "토",
   "weekday_close": "19:10",
   "license": {
@@ -5806,8 +5747,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": "세트메뉴(1인분, 2인이상)=15000;추어탕=11000;통추어탕=13000;우렁추어탕=14000",
-  "rating": 4.3,
-  "rating_count": 12,
   "review_keywords": {
    "맛": 9,
    "친절": 8,
@@ -5871,8 +5810,9 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 4.3,
-  "rating_count_combined": 12,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "21:00",
   "license": {
@@ -5904,8 +5844,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": "콰삭킹=24000;뿌링클=23000;HOT후라이드=23000;뿌링클 순살=26000",
-  "rating": 4.8,
-  "rating_count": 11,
   "review_keywords": {
    "맛": 1
   },
@@ -5964,8 +5902,9 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 4.8,
-  "rating_count_combined": 11,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "23:30",
   "license": {
@@ -5997,8 +5936,6 @@
   "parking": "무료 주차",
   "good_price_shop": false,
   "menu": "치킨타코피자=15900;비프타코피자=15900;콘치즈피자=10900;프리미엄스테이크피자=15900",
-  "rating": 3.9,
-  "rating_count": 7,
   "review_keywords": {
    "맛": 1,
    "가성비": 1,
@@ -6059,8 +5996,9 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": 3.9,
-  "rating_count_combined": 7,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "일",
   "weekday_close": "22:30",
   "license": {
@@ -6092,8 +6030,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": "모둠보쌈=42000;의성마늘떡보쌈=45000;2인세트 커플원쌈=52000;불맛낙지원쌈=52000",
-  "rating": null,
-  "rating_count": null,
   "review_keywords": {},
   "last_review": null,
   "last_blog": "2025-04-15",
@@ -6147,6 +6083,7 @@
   },
   "rating_combined": null,
   "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "화",
   "weekday_close": "23:00",
   "license": {
@@ -6178,8 +6115,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": "마미쿡버거=5900;마미쿡치즈버거=6900;마미쿡베이컨치즈버거=7900;마미쿡더블치즈버거=8900",
-  "rating": 5,
-  "rating_count": 1,
   "review_keywords": {},
   "last_review": "2026-02-23",
   "last_blog": null,
@@ -6234,8 +6169,9 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": 5,
-  "rating_count_combined": 1,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "21:00",
   "license": {
@@ -6267,8 +6203,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": "기뚝 삼겹국밥=10000;살코기 순대국밥=10000;해장 다섞어 국밥=12000;기뚝 수육국밥=9000",
-  "rating": 4.3,
-  "rating_count": 3,
   "review_keywords": {
    "맛": 2,
    "가성비": 1,
@@ -6325,8 +6259,9 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 4.3,
-  "rating_count_combined": 3,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "20:00",
   "license": {
@@ -6363,8 +6298,6 @@
   "parking": "1층과 매장 앞에 넓은 주차 공간이 있으며 2층 주차장도 있어 주차 스트레스 없이 편리함",
   "good_price_shop": false,
   "menu": "짜장=7000;낙지짬뽕=16000;짬뽕=10000;크림새우=14000",
-  "rating": 4.8,
-  "rating_count": 5,
   "review_keywords": {
    "맛": 5,
    "친절": 4,
@@ -6447,8 +6380,9 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": 4.8,
-  "rating_count_combined": 5,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "일",
   "weekday_close": "14:00",
   "license": {
@@ -6485,8 +6419,6 @@
   "parking": "전용 주차장 넉넉하게 마련되어 편리하게 방문 가능, 매장 주차장 무료 이용 가능",
   "good_price_shop": false,
   "menu": "곤드레가마솥밥정식(2인이상)=15000;곤드레가마솥밥(2인이상)=12000;흑미고구마가마솥밥(2인이상)=12000;더덕영양가마솥밥(2인이상)=12000",
-  "rating": 4.5,
-  "rating_count": 11,
   "review_keywords": {
    "맛": 5,
    "주차": 5,
@@ -6568,8 +6500,9 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 4.5,
-  "rating_count_combined": 11,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "월",
   "weekday_close": "22:00",
   "license": {
@@ -6601,8 +6534,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": "버라이어티(10개입)=25600;글레이즈드팩(6개입)=12600;버라이어티(6개입)=14800;찰리 브라운 츄이링=3900",
-  "rating": null,
-  "rating_count": null,
   "review_keywords": {},
   "last_review": null,
   "last_blog": null,
@@ -6660,6 +6591,7 @@
   },
   "rating_combined": null,
   "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "토일",
   "weekday_close": "14:00",
   "license": {
@@ -6693,8 +6625,6 @@
   "parking": "가게 앞 무료 주차 가능",
   "good_price_shop": false,
   "menu": "양꼬치=15000;마라양꼬치=16000;양고급갈비=35000;양갈비살=22000",
-  "rating": 3,
-  "rating_count": 4,
   "review_keywords": {
    "맛": 2,
    "가성비": 1
@@ -6775,8 +6705,9 @@
    "method": "가장 싼 고기 1인분 × 1.3 + 식사·음료 2천 원으로 계산",
    "band": "2만 원 초과"
   },
-  "rating_combined": 3,
-  "rating_count_combined": 4,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "일",
   "weekday_close": "24:00",
   "license": {
@@ -6813,8 +6744,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": "갈비돌솥정식 (1인분)=20000;무안막갈비 (250g)=15000;잔치국수=5000;돌솥누룽지=5000",
-  "rating": 4.3,
-  "rating_count": 15,
   "review_keywords": {
    "맛": 10,
    "가성비": 9,
@@ -6896,8 +6825,9 @@
    "method": "가장 싼 고기 1인분 × 1.3 + 식사·음료 2천 원으로 계산",
    "band": "1만 5천~2만 원"
   },
-  "rating_combined": 4.3,
-  "rating_count_combined": 15,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "21:30",
   "license": {
@@ -6929,8 +6859,6 @@
   "parking": null,
   "good_price_shop": false,
   "menu": null,
-  "rating": 4,
-  "rating_count": 2,
   "review_keywords": {},
   "last_review": "2023-05-12",
   "last_blog": null,
@@ -6983,8 +6911,9 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
-  "rating_combined": 4,
-  "rating_count_combined": 2,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "19:00",
   "license": {
@@ -7048,7 +6977,10 @@
    "source": "제보",
    "note": "저장소 관리자(mkm-3000)가 폐업을 직접 확인해 알려 줌"
   },
-  "meat": true
+  "meat": true,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": []
  },
  {
   "kakao_id": null,
@@ -7101,7 +7033,10 @@
     }
    ]
   },
-  "meat": true
+  "meat": true,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": []
  },
  {
   "kakao_id": null,
@@ -7136,7 +7071,10 @@
    "method": "정보 없음",
    "band": "가격 정보 부족"
   },
-  "meat": false
+  "meat": false,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": []
  },
  {
   "kakao_id": null,
@@ -7171,7 +7109,10 @@
    "method": "정보 없음",
    "band": "가격 정보 부족"
   },
-  "meat": false
+  "meat": false,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": []
  },
  {
   "kakao_id": null,
@@ -7206,7 +7147,10 @@
    "method": "정보 없음",
    "band": "가격 정보 부족"
   },
-  "meat": false
+  "meat": false,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": []
  },
  {
   "kakao_id": null,
@@ -7259,7 +7203,10 @@
     }
    ]
   },
-  "meat": false
+  "meat": false,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": []
  },
  {
   "kakao_id": null,
@@ -7312,7 +7259,10 @@
     }
    ]
   },
-  "meat": false
+  "meat": false,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": []
  },
  {
   "kakao_id": null,
@@ -7365,7 +7315,10 @@
     }
    ]
   },
-  "meat": false
+  "meat": false,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": []
  },
  {
   "kakao_id": null,
@@ -7418,7 +7371,10 @@
     }
    ]
   },
-  "meat": false
+  "meat": false,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": []
  },
  {
   "kakao_id": null,
@@ -7471,7 +7427,10 @@
     }
    ]
   },
-  "meat": false
+  "meat": false,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": []
  },
  {
   "kakao_id": null,
@@ -7506,7 +7465,10 @@
    "method": "정보 없음",
    "band": "가격 정보 부족"
   },
-  "meat": false
+  "meat": false,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": []
  },
  {
   "kakao_id": null,
@@ -7560,7 +7522,10 @@
     }
    ]
   },
-  "meat": false
+  "meat": false,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": []
  },
  {
   "kakao_id": null,
@@ -7613,7 +7578,10 @@
     }
    ]
   },
-  "meat": false
+  "meat": false,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": []
  },
  {
   "kakao_id": null,
@@ -7666,7 +7634,10 @@
     }
    ]
   },
-  "meat": true
+  "meat": true,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": []
  },
  {
   "kakao_id": null,
@@ -7719,7 +7690,10 @@
     }
    ]
   },
-  "meat": false
+  "meat": false,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": []
  },
  {
   "kakao_id": null,
@@ -7754,7 +7728,10 @@
    "method": "정보 없음",
    "band": "가격 정보 부족"
   },
-  "meat": false
+  "meat": false,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": []
  },
  {
   "kakao_id": null,
@@ -7788,7 +7765,10 @@
    "method": "정보 없음",
    "band": "가격 정보 부족"
   },
-  "meat": false
+  "meat": false,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": []
  },
  {
   "kakao_id": null,
@@ -7850,7 +7830,10 @@
    "source": "제보",
    "note": "저장소 관리자(mkm-3000)가 영업 중임을 직접 확인해 알려 줌 (카카오맵에는 아직 없음)"
   },
-  "meat": true
+  "meat": true,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": []
  },
  {
   "kakao_id": null,
@@ -7884,6 +7867,9 @@
    "method": "정보 없음",
    "band": "가격 정보 부족"
   },
-  "meat": false
+  "meat": false,
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": []
  }
 ]

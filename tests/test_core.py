@@ -116,10 +116,25 @@ class AssessTest(unittest.TestCase):
 
     def test_is_meat(self):
         self.assertTrue(assess.is_meat(_rec(category="육류,고기")))
-        self.assertTrue(assess.is_meat(_rec(category="갈비")))
+        self.assertTrue(assess.is_meat(_rec(category="갈비", menu="돼지갈비 (250g)=15000")))
+        self.assertFalse(assess.is_meat(_rec(category="갈비", menu="갈비탕=12000;냉면=9000")))  # 갈비탕집
         self.assertTrue(assess.is_meat({**_rec(category=None), "guide": {"section": "고깃집"}}))
         self.assertFalse(assess.is_meat(_rec(category="곱창,막창")))
+        self.assertFalse(assess.is_meat(_rec(category="해물,생선")))
+        self.assertFalse(assess.is_meat(_rec(category="육류,고기", name="장어구이 명가")))
+        self.assertFalse(assess.is_meat(_rec(category="닭요리")))
         self.assertFalse(assess.is_meat(_rec(category="한식")))
+
+    def test_rating_ignores_kakao_and_blends_naver(self):
+        r = _rec()  # _rec 에는 카카오 별점 4.5가 들어 있지만 쓰지 않아요
+        self.assertIsNone(r["rating_combined"])
+        place = assess.rate({**r, "naver_place": {"star": 4.6, "count": 40, "checked": "2026-12-12"}})
+        self.assertTrue(4.4 <= place["rating_combined"] <= 4.6)
+        few = assess.rate({**r, "naver_place": {"star": 5.0, "count": 3}})
+        self.assertLess(few["rating_combined"], 4.5)  # 참여가 적으면 기준 별점 쪽으로 끌려와요
+        blog = assess.rate({**r, "naver_blog": {"positive_posts": 2, "negative_posts": 8}})
+        self.assertLess(blog["rating_combined"], config.RATING_PRIOR)
+        self.assertTrue(any("블로그" in x for x in blog["rating_sources"]))
 
     def test_meat_first_ranking(self):
         from mohyeon_eats import recommend
@@ -439,7 +454,8 @@ class CommunityTest(unittest.TestCase):
         self.assertEqual(r["estimate"]["per_person"], 12000)
         self.assertIn("후기", r["estimate"]["method"])
         self.assertEqual(r["alcohol"]["level"], "common")
-        self.assertGreater(r["rating_count_combined"], r["rating_count"])
+        self.assertEqual(r["rating_count_combined"], 0)  # 후기 2건은 근거 부족(3 미만)이라 별점을 매기지 않아요
+        self.assertIn("승인 후기", " ".join(r["rating_sources"]))
 
     def test_resolve_place(self):
         from mohyeon_eats import community
