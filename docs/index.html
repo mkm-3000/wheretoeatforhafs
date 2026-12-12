@@ -61,7 +61,13 @@ select,input[type=number],input[type=time],input[type=month]{min-height:46px;bor
 .chk{display:flex!important;align-items:center;gap:10px;font-weight:400!important;font-size:15px!important;min-height:44px}
 .chk input{width:20px;height:20px;accent-color:var(--blue)}
 .mapbox{border:1.5px solid var(--line);border-radius:14px;padding:10px;background:var(--card)}
-.fig{position:relative;min-height:380px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig{position:relative;min-height:380px}.fig>svg,.fig>.kmap{position:absolute;inset:0;width:100%;height:100%}
+.fig>.kmap{border-radius:8px;overflow:hidden}.fig.kakao>svg{display:none}
+.kpin{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--btn);color:#fff;font:800 12px/1 "Noto Sans KR",sans-serif;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);cursor:pointer;padding:0}
+.kdot{width:10px;height:10px;border-radius:50%;border:1.5px solid #fff;box-shadow:0 0 2px rgba(0,0,0,.4)}
+.kschool{display:flex;align-items:center;gap:5px;font:700 13px/1 "Noto Sans KR",sans-serif;color:#18191d;white-space:nowrap}
+.kschool i{width:16px;height:16px;border-radius:3px;background:#0d2b6b;border:2px solid #f5b800}
+.kring{font:600 11px/1 "Noto Sans KR",sans-serif;color:#0d2b6b;background:rgba(255,255,255,.85);padding:2px 5px;border-radius:4px}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-top:8px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 </style>
@@ -80,7 +86,7 @@ select,input[type=number],input[type=time],input[type=month]{min-height:46px;bor
 <label class="chk"><input type="checkbox" id="meatFirst" checked> 고깃집 먼저 보기</label>
 <label class="chk"><input type="checkbox" id="needSeat"> 단체석 근거가 있는 곳만 보기</label>
 </form>
-<div class="mapbox"><div class="fig" id="map" role="img" aria-label="학교 기준 식당 위치 지도"><svg></svg></div>
+<div class="mapbox"><div class="fig" id="map" aria-label="학교 기준 식당 위치 지도"><svg role="img" aria-label="학교 기준 식당 위치 지도"></svg><div class="kmap" id="kmap" hidden></div></div>
 <div class="legend"><span><i style="background:var(--blue)"></i>추천 순위</span><span><i style="background:var(--yel)"></i>조건에 맞음</span><span><i style="background:var(--line)"></i>조건 밖</span><span>원: 도보 약 5·10·15·20분</span></div></div>
 </div></section>
 
@@ -256,7 +262,66 @@ ${r.pay_options && r.pay_options.length ? `<h4>결제</h4><ul><li>${esc(r.pay_op
 }
 
 const svg = $("map").querySelector("svg");
+// 카카오맵: config.js 에 kakaoMapKey 가 있으면 실제 지도를 불러오고, 실패하면 아래의 직접 그린 지도를 그대로 써요.
+let kmap = null, kObjs = [];
+const M_PER_MIN = 70 / 1.35;  // 직선거리로 환산한 도보 1분 (mohyeon_eats/config.py 와 같음)
+function loadKakao() {
+  const key = (window.MOHYEON_CONFIG || {}).kakaoMapKey;
+  if (!key) return;
+  const sc = document.createElement("script");
+  sc.src = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${encodeURIComponent(key)}&autoload=false`;
+  sc.onload = () => { try { window.kakao.maps.load(initKakao); } catch (e) {} };
+  document.head.appendChild(sc);
+}
+function initKakao() {
+  const el = $("kmap"), K = window.kakao.maps, c = new K.LatLng(D.school.lat, D.school.lon);
+  el.hidden = false; $("map").classList.add("kakao");
+  try {
+    kmap = new K.Map(el, {center: c, level: 5});
+  } catch (e) { el.hidden = true; $("map").classList.remove("kakao"); kmap = null; return; }
+  kmap.addControl(new K.ZoomControl(), K.ControlPosition.RIGHT);
+  // 걸어서 20분 원이 다 보이도록 맞춤
+  const r = 20 * M_PER_MIN, dLat = r / 111320, dLon = r / (111320 * Math.cos(D.school.lat * Math.PI / 180));
+  kmap.setBounds(new K.LatLngBounds(new K.LatLng(D.school.lat - dLat, D.school.lon - dLon), new K.LatLng(D.school.lat + dLat, D.school.lon + dLon)));
+  new ResizeObserver(() => kmap.relayout()).observe(el);
+  draw();
+}
+function drawKakao() {
+  const K = window.kakao.maps, c = new K.LatLng(D.school.lat, D.school.lon);
+  kObjs.forEach(o => o.setMap(null)); kObjs = [];
+  const add = o => { o.setMap(kmap); kObjs.push(o); };
+  const node = (html, cls) => { const d = document.createElement("div"); d.className = cls; d.innerHTML = html; return d; };
+  [5, 10, 15, 20].forEach(min => {
+    const rad = min * M_PER_MIN;
+    add(new K.Circle({center: c, radius: rad, strokeWeight: 1.5, strokeColor: "#0d2b6b", strokeOpacity: .55,
+                      strokeStyle: min % 10 ? "shortdash" : "solid", fillColor: "#f5b800", fillOpacity: min === 5 ? .08 : 0}));
+    const lat = D.school.lat + rad * 0.87 / 111320, lon = D.school.lon + rad * 0.5 / (111320 * Math.cos(D.school.lat * Math.PI / 180));
+    add(new K.CustomOverlay({position: new K.LatLng(lat, lon), content: node(`${min}분`, "kring"), yAnchor: 0.5, xAnchor: 0}));
+  });
+  const top = new Map(ranked.slice(0, 15).map((x, i) => [x.r.kakao_id, i + 1]));
+  const okSet = new Set(ranked.map(x => x.r.kakao_id));
+  for (const r of D.restaurants) {
+    if (!r.lat || !r.kakao_id || top.has(r.kakao_id)) continue;
+    const d = node("", "kdot"); d.style.background = okSet.has(r.kakao_id) ? "#f5b800" : "#b9bcc4"; d.title = r.name;
+    add(new K.CustomOverlay({position: new K.LatLng(r.lat, r.lon), content: d, zIndex: okSet.has(r.kakao_id) ? 2 : 1}));
+  }
+  add(new K.CustomOverlay({position: c, content: node("<i></i>학교", "kschool"), xAnchor: 0.1, zIndex: 5}));
+  for (const [id, n] of [...top.entries()].reverse()) {
+    const r = D.restaurants.find(x => x.kakao_id === id);
+    const b = document.createElement("button"); b.type = "button"; b.className = "kpin"; b.textContent = n;
+    b.title = r.name; b.setAttribute("aria-label", `${n}위 ${r.name}`);
+    b.addEventListener("click", () => goCard(id));
+    add(new K.CustomOverlay({position: new K.LatLng(r.lat, r.lon), content: b, zIndex: 10 + (16 - n), clickable: true}));
+  }
+}
+function goCard(id) {
+  const el = $("c" + id); if (!el) return;
+  document.querySelectorAll(".card.hit").forEach(c => c.classList.remove("hit"));
+  el.classList.add("hit"); el.scrollIntoView({behavior: "smooth", block: "start"});
+}
+
 function draw() {
+  if (kmap) return drawKakao();
   const W = svg.clientWidth, H = svg.clientHeight;
   if (!W || !H) return;
   const lat0 = D.school.lat, lon0 = D.school.lon, k = Math.cos(lat0 * Math.PI / 180) * 111320;
@@ -292,12 +357,10 @@ function draw() {
   svg.innerHTML = h;
 }
 svg.addEventListener("click", e => {
-  const g = e.target.closest(".pin"); if (!g) return;
-  const el = $("c" + g.dataset.id); if (!el) return;
-  document.querySelectorAll(".card.hit").forEach(c => c.classList.remove("hit"));
-  el.classList.add("hit"); el.scrollIntoView({behavior: "smooth", block: "start"});
+  const g = e.target.closest(".pin"); if (g) goCard(g.dataset.id);
 });
-const mapRO = new ResizeObserver(draw); mapRO.observe(svg);
+const mapRO = new ResizeObserver(() => { if (!kmap) draw(); }); mapRO.observe(svg);
+loadKakao();
 
 $("gone").innerHTML = D.restaurants.filter(r => !r.kakao_id).map(r =>
   `<tr><td data-l="가게">${esc(r.name)}</td><td data-l="분류">${esc(r.guide.section)}</td><td data-l="가이드">${esc(r.guide.note)}</td><td data-l="상태">${esc(r.status.label)}</td></tr>`).join("");
