@@ -5,7 +5,7 @@ import unittest
 from datetime import date
 from pathlib import Path
 
-from mohyeon_eats import assess, build, geo, hours, menu, recommend
+from mohyeon_eats import assess, build, config, geo, hours, menu, recommend
 from mohyeon_eats.sources import data_go_kr, kakao_local, localdata, naver_blog
 
 AS_OF = date(2026, 12, 11)
@@ -95,21 +95,45 @@ class AssessTest(unittest.TestCase):
 
     def test_score_excludes_closed_hours_and_bars(self):
         r = _rec(hours="월화수목금토일 11:00-15:00")
-        self.assertFalse(assess.score(r, "students", 6, "금", "18:00")["eligible"])
+        self.assertFalse(assess.score(r, 6, "금", "18:00")["eligible"])
         bar = _rec(category="호프,요리주점")
-        self.assertFalse(assess.score(bar, "students", 6, "금", "18:00")["eligible"])
+        self.assertFalse(assess.score(bar, 6, "금", "18:00")["eligible"])
 
     def test_budget_changes_score(self):
         r = _rec(menu="불고기정식(1인)=18000;특선 1인 세트=20000", facilities=["단체석"])
-        cheap = assess.score(r, "students", 6, "금", "18:00")
-        rich = assess.score(r, "teacher", 6, "금", "18:00")
+        cheap = assess.score(r, 6, "금", "18:00", budget=12000)
+        rich = assess.score(r, 6, "금", "18:00", budget=25000)
         self.assertLess(cheap["score"], rich["score"])
 
-    def test_teacher_mode_penalizes_alcohol_common(self):
+    def test_default_budget_and_no_alcohol_penalty(self):
         r = _rec(category="곱창,막창", menu="야채곱창=12000", facilities=["단체석"])
-        club = assess.score(r, "club", 6, "금", "18:00", budget=20000)
-        teacher = assess.score(r, "teacher", 6, "금", "18:00", budget=20000)
-        self.assertLess(teacher["score"], club["score"])
+        default = assess.score(r, 6, "금", "18:00")
+        explicit = assess.score(r, 6, "금", "18:00", budget=config.DEFAULT_BUDGET_PER_PERSON)
+        self.assertEqual(default["score"], explicit["score"])
+        plain = assess.score({**r, "alcohol": {**r["alcohol"], "level": "low"}}, 6, "금", "18:00")
+        self.assertEqual(default["score"], plain["score"])  # 술 손님 흔한 업종도 감점 없이 주의 표시만
+        self.assertTrue(any("술" in c for c in default["cautions"]))
+
+    def test_is_meat(self):
+        self.assertTrue(assess.is_meat(_rec(category="육류,고기")))
+        self.assertTrue(assess.is_meat(_rec(category="갈비")))
+        self.assertTrue(assess.is_meat({**_rec(category=None), "guide": {"section": "고깃집"}}))
+        self.assertFalse(assess.is_meat(_rec(category="곱창,막창")))
+        self.assertFalse(assess.is_meat(_rec(category="한식")))
+
+    def test_meat_first_ranking(self):
+        from mohyeon_eats import recommend
+        recs = json.loads((build.ROOT / "data" / "processed" / "restaurants.json").read_text(encoding="utf-8"))
+        ranked = recommend.rank(recs, 6, "금", "18:00")
+        flags = [x["meat_priority"] for x in ranked]
+        self.assertTrue(any(flags))
+        n = sum(flags)
+        self.assertTrue(all(flags[:n]) and not any(flags[n:]))  # 고깃집 묶음이 맨 위에 모여 있음
+        top = ranked[:n]
+        self.assertEqual([x["score"] for x in top], sorted([x["score"] for x in top], reverse=True))
+        plain = recommend.rank(recs, 6, "금", "18:00", meat_first=False)
+        self.assertEqual([x["score"] for x in plain], sorted([x["score"] for x in plain], reverse=True))
+        self.assertEqual(sorted(x["name"] for x in ranked), sorted(x["name"] for x in plain))
 
 
 class SourcesTest(unittest.TestCase):
@@ -208,7 +232,7 @@ class SameBuildingTest(unittest.TestCase):
         r = _rec(address="경기 용인시 처인구 모현읍 외대로 20 신보빌딩 1층", kakao_id="1")
         report = {"generated": "2026-12-11", "same_building": {"1": [{"name": "채플린유흥주점", "service": "유흥주점", "address": "x"}]}}
         refresh.apply_report([r], report)
-        s = assess.score(r, "students", 6, "금", "18:00")
+        s = assess.score(r, 6, "금", "18:00")
         self.assertTrue(s["eligible"])
         self.assertIn("같은 건물에 유흥주점이 있어요 (다른 업소)", s["cautions"])
 
@@ -245,7 +269,7 @@ class BuildTest(unittest.TestCase):
         self.assertNotIn("사장님 너무 친절하시고", blob)
 
     def test_recommend_excludes_bars_and_lunch_only(self):
-        ranked = recommend.rank(self.records, "students", 6, "금", "18:00")
+        ranked = recommend.rank(self.records, 6, "금", "18:00", meat_first=False)
         names = {r["name"] for r in ranked}
         self.assertNotIn("한솔상회", names)  # 술집
         self.assertNotIn("짬백", names)  # 점심만 영업
@@ -270,16 +294,17 @@ class WebParityTest(unittest.TestCase):
             "const S=require(process.argv[1]);const fs=require('fs');"
             "const t=fs.readFileSync(process.argv[2],'utf8');const D=JSON.parse(t.slice(t.indexOf('=')+1).replace(/;\\s*$/,''));"
             "console.log(JSON.stringify(D.restaurants.filter(r=>r.kakao_id).map(r=>[r.kakao_id,S.score(r,"
-            "{payer:'teacher',people:6,day:'토',start:'19:00',duration:120,budget:0},D.payers,D.weights).score])))"
+            "{people:6,day:'토',start:'19:00',duration:120,budget:0},D.weights).score,S.meatPriority(r)])))"
         )
         out = subprocess.run(["node", "-e", script, str(root / "docs" / "score.js"), str(root / "docs" / "data.js")],
                              capture_output=True, text=True, check=True).stdout
-        js = dict(json.loads(out))
+        js = {k: (sc, mp) for k, sc, mp in json.loads(out)}
         recs = json.loads((root / "data" / "processed" / "restaurants.json").read_text(encoding="utf-8"))
         for r in recs:
             if r.get("kakao_id"):
-                py = assess.score(r, "teacher", 6, "토", "19:00", 120)["score"]
-                self.assertAlmostEqual(py, js[r["kakao_id"]], delta=0.11, msg=r["name"])
+                py = assess.score(r, 6, "토", "19:00", 120)["score"]
+                self.assertAlmostEqual(py, js[r["kakao_id"]][0], delta=0.11, msg=r["name"])
+                self.assertEqual(assess.meat_priority(r), js[r["kakao_id"]][1], msg=r["name"])
 
 
 class LicenseMatchTest(unittest.TestCase):
@@ -521,16 +546,16 @@ class WalkTimesTest(unittest.TestCase):
         rec = next(r for r in recs if r["kakao_id"] == kid)
         self.assertEqual((rec["walk_min"], rec["walk_source"]), (25, "kakao"))
         self.assertTrue(all(r["walk_source"] == "estimate" for r in recs if r.get("lat") is not None and r["kakao_id"] != kid))
-        py = assess.score(rec, "club", 6, "금", "18:00", 120)
+        py = assess.score(rec, 6, "금", "18:00", 120)
         if py["eligible"]:
             self.assertIn("카카오 도보 길찾기, 1,900m", " ".join(py["reasons"]))
         if not shutil.which("node"):
             return
         payload = build.page_payload(recs)
         with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
-            json.dump({"rec": rec, "payers": payload["payers"], "weights": payload["weights"]}, f, ensure_ascii=False)
+            json.dump({"rec": rec, "weights": payload["weights"]}, f, ensure_ascii=False)
         script = ("const S=require(process.argv[1]);const d=JSON.parse(require('fs').readFileSync(process.argv[2],'utf8'));"
-                  "console.log(JSON.stringify(S.score(d.rec,{payer:'club',people:6,day:'금',start:'18:00',duration:120,budget:0},d.payers,d.weights)))")
+                  "console.log(JSON.stringify(S.score(d.rec,{people:6,day:'금',start:'18:00',duration:120,budget:0},d.weights)))")
         js = json.loads(subprocess.run(["node", "-e", script, str(build.DOCS / "score.js"), f.name],
                                        capture_output=True, text=True, check=True).stdout)
         self.assertAlmostEqual(js["score"], py["score"], delta=0.11)

@@ -17,29 +17,16 @@ WALK_DETOUR = 1.35
 WALK_M_PER_MIN = 70
 
 
-@dataclass
-class PayerMode:
-    key: str
-    label: str
-    budget_per_person: int  # 1인 예산(원)
-    exclude_alcohol_heavy: bool  # 술 손님이 많은 업소를 감점할지
-    note: str
+# 1인 예상 지출액 기본값(원). 웹페이지·명령줄에서 바꿀 수 있어요.
+DEFAULT_BUDGET_PER_PERSON = 15000
 
+# 회식은 주로 고깃집에서 하므로, '고깃집 먼저 보기'를 켜면 조건에 맞는 고깃집을 맨 위에 둡니다.
+# 카카오맵 업종명에 아래 말이 들어가거나 가이드 분류가 '고깃집'이면 고깃집으로 봐요.
+MEAT_CATEGORIES = ("육류", "고기", "갈비")
+MEAT_GUIDE_SECTIONS = ("고깃집",)
+# 고깃집 묶음에 올릴 영업 상태 ('확인 필요'인 곳은 점수 순서대로만 보여요)
+MEAT_PRIORITY_STATUS = ("active", "likely")
 
-PAYER_MODES = {
-    "students": PayerMode(
-        "students", "학생들이 각자 부담", 12000, False,
-        "학생이 각자 내는 경우예요. 1인 1만 2천 원 안팎을 기준으로 봐요.",
-    ),
-    "club": PayerMode(
-        "club", "동아리비로 결제", 15000, False,
-        "동아리 회비로 내는 경우예요. 한 장의 영수증으로 정산하기 쉬운 곳이 편해요.",
-    ),
-    "teacher": PayerMode(
-        "teacher", "선생님(학교 예산) 결제", 20000, True,
-        "선생님이나 학교 예산으로 내는 경우예요. 카드 결제와 영수증 발급을 미리 확인하고, 술 손님이 많은 곳은 피하도록 감점해요.",
-    ),
-}
 
 # 술 위주 업소로 보고 기본에서 빼는 카테고리 (카카오맵 업종명 기준)
 ALCOHOL_FOCUSED_CATEGORIES = ("호프", "요리주점", "술집", "이자카야", "포차", "주점", "바(BAR)", "와인바", "칵테일")

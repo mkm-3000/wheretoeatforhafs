@@ -164,12 +164,23 @@ def enrich(rec: dict, as_of: date, people: int = 6) -> dict:
     return out
 
 
-def score(rec: dict, payer: str, people: int, day: str, start: str, duration_min: int = 120,
+def is_meat(rec: dict) -> bool:
+    """고깃집인지: 카카오맵 업종이 육류·고기·갈비이거나 가이드 분류가 '고깃집'."""
+    cat = rec.get("category") or ""
+    section = (rec.get("guide") or {}).get("section") or ""
+    return any(k in cat for k in config.MEAT_CATEGORIES) or section in config.MEAT_GUIDE_SECTIONS
+
+
+def meat_priority(rec: dict) -> bool:
+    """'고깃집 먼저 보기'에서 맨 위 묶음에 올릴 고깃집인지 (영업 중이거나 영업 추정)."""
+    return bool(rec.get("meat", is_meat(rec))) and rec["status"]["code"] in config.MEAT_PRIORITY_STATUS
+
+
+def score(rec: dict, people: int, day: str, start: str, duration_min: int = 120,
           budget: int | None = None, weights: config.Weights | None = None) -> dict:
-    """회식 조건에 맞는 정도를 0~100점으로 계산하고 이유를 돌려줍니다."""
+    """회식 조건에 맞는 정도를 0~100점으로 계산하고 이유를 돌려줍니다. budget은 1인 예상 지출액(원)."""
     w = weights or config.Weights()
-    mode = config.PAYER_MODES[payer]
-    budget = budget or mode.budget_per_person
+    budget = budget or config.DEFAULT_BUDGET_PER_PERSON
     reasons, cautions = [], []
 
     st = rec["status"]["code"]
@@ -187,13 +198,13 @@ def score(rec: dict, payer: str, people: int, day: str, start: str, duration_min
         cautions.append("1인 비용을 어림할 수 없어요")
     elif est <= budget:
         bud = 1.0
-        reasons.append(f"1인 약 {est:,}원 · 예산 {budget:,}원 안")
+        reasons.append(f"1인 약 {est:,}원 · 예상 지출 {budget:,}원 안")
     elif est <= budget * 1.25:
         bud = 0.5
-        cautions.append(f"1인 약 {est:,}원 · 예산을 조금 넘어요")
+        cautions.append(f"1인 약 {est:,}원 · 예상 지출을 조금 넘어요")
     else:
         bud = 0.1
-        cautions.append(f"1인 약 {est:,}원 · 예산 {budget:,}원을 넘어요")
+        cautions.append(f"1인 약 {est:,}원 · 예상 지출 {budget:,}원을 넘어요")
 
     sched = hours.parse(rec.get("hours"))
     ok = sched.open_during(day, hours.to_minutes(start), duration_min)
@@ -230,6 +241,4 @@ def score(rec: dict, payer: str, people: int, day: str, start: str, duration_min
         cautions.append("같은 건물에 유흥주점이 있어요 (다른 업소)")
     if rec["alcohol"]["level"] == "common":
         cautions.append(rec["alcohol"]["label"])
-        if mode.exclude_alcohol_heavy:
-            total *= 0.85
     return {"score": round(total, 1), "eligible": True, "reasons": reasons, "cautions": cautions}

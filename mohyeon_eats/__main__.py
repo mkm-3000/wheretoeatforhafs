@@ -1,7 +1,7 @@
 """명령줄에서 쓰는 방법
 
     python -m mohyeon_eats build
-    python -m mohyeon_eats recommend --payer students --people 6 --day 금 --time 18:00
+    python -m mohyeon_eats recommend --people 6 --day 금 --time 18:00
     python -m mohyeon_eats fetch-licenses --kind 유흥주점영업 --endpoint https://apis.data.go.kr/1741000/...
     KAKAO_REST_API_KEY=... python -m mohyeon_eats walk-times
     python -m mohyeon_eats refresh --localdata data/localdata/유흥주점영업.json data/localdata/단란주점영업.csv
@@ -24,13 +24,13 @@ def main(argv=None) -> None:
     sub.add_parser("build", help="원자료로 데이터베이스와 웹페이지 데이터를 만듭니다")
 
     rc = sub.add_parser("recommend", help="동아리 회식 조건으로 추천합니다")
-    rc.add_argument("--payer", choices=list(config.PAYER_MODES), default="students",
-                    help="students=학생 각자, club=동아리비, teacher=선생님(학교 예산)")
     rc.add_argument("--people", type=int, default=6)
     rc.add_argument("--day", default="금", help="요일 한 글자 (월~일)")
     rc.add_argument("--time", default="18:00", help="시작 시각 HH:MM")
     rc.add_argument("--hours", type=float, default=2, help="머무를 시간")
-    rc.add_argument("--budget", type=int, help="1인 예산(원). 비우면 결제자 기본값")
+    rc.add_argument("--budget", type=int, default=config.DEFAULT_BUDGET_PER_PERSON,
+                    help=f"1인 예상 지출액(원). 기본 {config.DEFAULT_BUDGET_PER_PERSON:,}원")
+    rc.add_argument("--no-meat-first", action="store_true", help="고깃집을 맨 위에 두지 않고 점수 순서로만 봅니다")
     rc.add_argument("--max-walk", type=int, help="학교에서 걸어서 최대 몇 분")
     rc.add_argument("--top", type=int, default=10)
     rc.add_argument("--json", action="store_true")
@@ -63,21 +63,23 @@ def main(argv=None) -> None:
         print(f"{len(recs)}곳을 정리했어요 → {build.OUT}")
     elif a.cmd == "recommend":
         recs = build.main()
-        ranked = recommend.rank(recs, a.payer, a.people, a.day, a.time, int(a.hours * 60), a.budget, a.max_walk)[: a.top]
+        ranked = recommend.rank(recs, a.people, a.day, a.time, int(a.hours * 60), a.budget, a.max_walk,
+                                meat_first=not a.no_meat_first)[: a.top]
         if a.json:
             print(json.dumps(ranked, ensure_ascii=False, indent=1))
             return
-        mode = config.PAYER_MODES[a.payer]
-        print(f"[{mode.label}] {a.people}명 · {a.day}요일 {a.time}부터 {a.hours:g}시간 · 1인 예산 {(a.budget or mode.budget_per_person):,}원\n")
+        first = "" if a.no_meat_first else " · 고깃집 먼저"
+        print(f"{a.people}명 · {a.day}요일 {a.time}부터 {a.hours:g}시간 · 1인 예상 지출 {a.budget:,}원{first}\n")
         for i, r in enumerate(ranked, 1):
             est = f"{r['est']:,}원" if r["est"] else "가격 미상"
-            print(f"{i:2d}. {r['name']} ({r['category']}) {r['score']:.0f}점 · 도보 약 {r['walk_min']}분 · 1인 약 {est}")
+            tag = " [고깃집]" if r["meat"] else ""
+            print(f"{i:2d}. {r['name']} ({r['category']}){tag} {r['score']:.0f}점 · 도보 약 {r['walk_min']}분 · 1인 약 {est}")
             print(f"    좋은 점: {' / '.join(r['reasons'])}")
             if r["cautions"]:
                 print(f"    주의: {' / '.join(r['cautions'])}")
             print(f"    전화 {r['tel'] or '정보 없음'} · {r['kakao_url']}")
         print("\n확인할 것")
-        for c in recommend.checklist(a.payer, a.people):
+        for c in recommend.checklist(a.people):
             print(f" - {c}")
     elif a.cmd == "fetch-licenses":
         from .sources import data_go_kr

@@ -51,8 +51,18 @@
 
   function fmtWon(n) { return n.toLocaleString("ko-KR"); }
 
-  function score(rec, opt, payers, weights) {
-    var mode = payers[opt.payer], budget = opt.budget || mode.budget, w = weights;
+  // 고깃집: 카카오맵 업종이 육류·고기·갈비이거나 가이드 분류가 '고깃집' (mohyeon_eats/assess.py 의 is_meat 와 같음)
+  function isMeat(rec) {
+    if (rec.meat !== undefined) return !!rec.meat;
+    var cat = rec.category || "", sec = (rec.guide && rec.guide.section) || "";
+    return /육류|고기|갈비/.test(cat) || sec === "고깃집";
+  }
+  // '고깃집 먼저 보기'에서 맨 위 묶음에 올릴지: 고깃집이면서 영업 중이거나 영업 추정
+  function meatPriority(rec) { return isMeat(rec) && (rec.status.code === "active" || rec.status.code === "likely"); }
+
+  // opt.budget: 1인 예상 지출액(원)
+  function score(rec, opt, weights) {
+    var budget = opt.budget || 15000, w = weights;
     var reasons = [], cautions = [], st = rec.status.code;
     if (["missing", "street", "closed", "paused"].indexOf(st) >= 0) return { score: 0, eligible: false, reasons: [], cautions: [rec.status.label] };
     if (rec.alcohol.level === "focused") return { score: 0, eligible: false, reasons: [], cautions: [rec.alcohol.label] };
@@ -60,9 +70,9 @@
     reasons.push(rec.capacity.label.replace(/^\d+명/, opt.people + "명"));
     var est = rec.estimate.per_person, bud;
     if (est == null) { bud = 0.4; cautions.push("1인 비용을 어림할 수 없어요"); }
-    else if (est <= budget) { bud = 1; reasons.push("1인 약 " + fmtWon(est) + "원 · 예산 " + fmtWon(budget) + "원 안"); }
-    else if (est <= budget * 1.25) { bud = 0.5; cautions.push("1인 약 " + fmtWon(est) + "원 · 예산을 조금 넘어요"); }
-    else { bud = 0.1; cautions.push("1인 약 " + fmtWon(est) + "원 · 예산 " + fmtWon(budget) + "원을 넘어요"); }
+    else if (est <= budget) { bud = 1; reasons.push("1인 약 " + fmtWon(est) + "원 · 예상 지출 " + fmtWon(budget) + "원 안"); }
+    else if (est <= budget * 1.25) { bud = 0.5; cautions.push("1인 약 " + fmtWon(est) + "원 · 예상 지출을 조금 넘어요"); }
+    else { bud = 0.1; cautions.push("1인 약 " + fmtWon(est) + "원 · 예상 지출 " + fmtWon(budget) + "원을 넘어요"); }
     var ok = openDuring(parseHours(rec.hours), opt.day, mins(opt.start), opt.duration), hrs;
     if (ok === null) { hrs = 0.4; cautions.push(opt.day + "요일 영업시간 정보가 없어요"); }
     else if (ok) { hrs = 1; reasons.push(opt.day + "요일 " + opt.start + "부터 " + Math.floor(opt.duration / 60) + "시간 영업"); }
@@ -80,11 +90,11 @@
     var total = cap * w.capacity + bud * w.budget + hrs * w.hours + dist * w.distance + rep * w.reputation + stat * w.status;
     total = total / (w.capacity + w.budget + w.hours + w.distance + w.reputation + w.status) * 100;
     if (rec.same_building_adult && rec.same_building_adult.length) cautions.push("같은 건물에 유흥주점이 있어요 (다른 업소)");
-    if (rec.alcohol.level === "common") { cautions.push(rec.alcohol.label); if (mode.exclude_alcohol_heavy) total *= 0.85; }
+    if (rec.alcohol.level === "common") cautions.push(rec.alcohol.label);
     return { score: Math.round(total * 10) / 10, eligible: true, reasons: reasons, cautions: cautions };
   }
 
-  var api = { parseHours: parseHours, openDuring: openDuring, score: score, mins: mins };
+  var api = { parseHours: parseHours, openDuring: openDuring, score: score, mins: mins, isMeat: isMeat, meatPriority: meatPriority };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.MohyeonScore = api;
 })(this);

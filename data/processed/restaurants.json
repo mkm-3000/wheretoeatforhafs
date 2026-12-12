@@ -92,7 +92,8 @@
      "dist_m": 538
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "1071176094",
@@ -185,7 +186,8 @@
      "dist_m": 543
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "102959137",
@@ -300,7 +302,8 @@
      "dist_m": 560
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "1695382520",
@@ -408,7 +411,8 @@
      "dist_m": 590
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "938812683",
@@ -507,7 +511,8 @@
      "dist_m": 648
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "1272117891",
@@ -598,7 +603,8 @@
      "dist_m": 648
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "2079689863",
@@ -682,7 +688,8 @@
      "dist_m": 648
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "15395115",
@@ -770,7 +777,8 @@
      "dist_m": 660
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "621243441",
@@ -852,7 +860,8 @@
      "dist_m": 666
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "18108567",
@@ -965,7 +974,8 @@
      "dist_m": 666
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "1484815076",
@@ -1051,7 +1061,8 @@
      "dist_m": 638
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "521315598",
@@ -1141,7 +1152,8 @@
      "dist_m": 677
     }
    ]
-  }
+  },
+  "meat": true
  },
  {
   "kakao_id": "9481653",
@@ -1233,7 +1245,8 @@
      "dist_m": 677
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "314529108",
@@ -1328,7 +1341,8 @@
      "dist_m": 663
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "27524193",
@@ -1425,7 +1439,8 @@
      "dist_m": 662
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "280711596",
@@ -1543,7 +1558,8 @@
      "dist_m": 686
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "1145405679",
@@ -1633,7 +1649,8 @@
      "dist_m": 689
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "266475046",
@@ -1727,7 +1744,8 @@
      "dist_m": 673
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "841214258",
@@ -1845,7 +1863,8 @@
      "dist_m": 695
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "810808309",
@@ -1927,7 +1946,8 @@
      "dist_m": 689
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "109299133",
@@ -2009,7 +2029,8 @@
      "dist_m": 689
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "2105618159",
@@ -2130,7 +2151,8 @@
      "dist_m": 704
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "21274954",
@@ -2225,7 +2247,8 @@
      "dist_m": 704
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "795195212",
@@ -2317,7 +2340,8 @@
      "dist_m": 707
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "944970560",
@@ -2429,7 +2453,8 @@
      "dist_m": 708
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "1085450321",
@@ -2513,7 +2538,8 @@
      "dist_m": 722
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "745740604",
@@ -2605,7 +2631,8 @@
      "dist_m": 743
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "414581987",
@@ -2689,7 +2716,8 @@
      "dist_m": 740
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "968193146",
@@ -2800,7 +2828,8 @@
      "dist_m": 740
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "475295602",
@@ -2916,7 +2945,8 @@
      "dist_m": 751
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "1247759772",
@@ -3029,7 +3059,8 @@
      "dist_m": 755
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "1285676138",
@@ -3135,7 +3166,8 @@
      "dist_m": 755
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "1166203852",
@@ -3228,7 +3260,8 @@
      "dist_m": 755
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "97665736",
@@ -3316,7 +3349,8 @@
      "dist_m": 756
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "927011013",
@@ -3409,7 +3443,8 @@
      "dist_m": 773
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "17465219",
@@ -3521,7 +3556,8 @@
      "dist_m": 732
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "1518575461",
@@ -3640,7 +3676,8 @@
      "dist_m": 728
     }
    ]
-  }
+  },
+  "meat": true
  },
  {
   "kakao_id": "12088529",
@@ -3733,7 +3770,8 @@
      "dist_m": 728
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "491622311",
@@ -3820,7 +3858,8 @@
      "dist_m": 785
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "674463905",
@@ -3910,7 +3949,8 @@
   "rating_combined": 4.3,
   "rating_count_combined": 3,
   "closed_days": "일",
-  "weekday_close": "23:00"
+  "weekday_close": "23:00",
+  "meat": false
  },
  {
   "kakao_id": "647795724",
@@ -4003,7 +4043,8 @@
      "dist_m": 795
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "1677387588",
@@ -4090,7 +4131,8 @@
      "dist_m": 789
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "1245898045",
@@ -4210,7 +4252,8 @@
      "dist_m": 812
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "248506532",
@@ -4310,7 +4353,8 @@
      "dist_m": 812
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "134700958",
@@ -4377,7 +4421,8 @@
   "rating_combined": null,
   "rating_count_combined": 0,
   "closed_days": "",
-  "weekday_close": "11:50"
+  "weekday_close": "11:50",
+  "meat": false
  },
  {
   "kakao_id": "1952523446",
@@ -4493,7 +4538,8 @@
      "dist_m": 822
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "389741177",
@@ -4588,7 +4634,8 @@
      "dist_m": 822
     }
    ]
-  }
+  },
+  "meat": true
  },
  {
   "kakao_id": "674424260",
@@ -4655,7 +4702,8 @@
   "rating_combined": 5,
   "rating_count_combined": 2,
   "closed_days": "일",
-  "weekday_close": "21:30"
+  "weekday_close": "21:30",
+  "meat": true
  },
  {
   "kakao_id": "194667477",
@@ -4769,7 +4817,8 @@
      "dist_m": 837
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "2128693370",
@@ -4864,7 +4913,8 @@
      "dist_m": 839
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "597168241",
@@ -4958,7 +5008,8 @@
      "dist_m": 837
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "190933309",
@@ -5077,7 +5128,8 @@
      "dist_m": 837
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "1812563143",
@@ -5167,7 +5219,8 @@
      "dist_m": 839
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "814055467",
@@ -5252,7 +5305,8 @@
      "dist_m": 839
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "1064448282",
@@ -5341,7 +5395,8 @@
      "dist_m": 837
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "52359577",
@@ -5436,7 +5491,8 @@
      "dist_m": 853
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "955455327",
@@ -5552,7 +5608,8 @@
      "dist_m": 862
     }
    ]
-  }
+  },
+  "meat": true
  },
  {
   "kakao_id": "76043449",
@@ -5644,7 +5701,8 @@
      "dist_m": 871
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "25133662",
@@ -5736,7 +5794,8 @@
      "dist_m": 871
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "611223485",
@@ -5833,7 +5892,8 @@
      "dist_m": 921
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "1597675461",
@@ -5925,7 +5985,8 @@
      "dist_m": 921
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "9497718",
@@ -6019,7 +6080,8 @@
      "dist_m": 938
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "1802381888",
@@ -6104,7 +6166,8 @@
      "dist_m": 1040
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "953201626",
@@ -6192,7 +6255,8 @@
      "dist_m": 1040
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "223510238",
@@ -6282,7 +6346,8 @@
      "dist_m": 1129
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "342894989",
@@ -6403,7 +6468,8 @@
      "dist_m": 1129
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "14102480",
@@ -6523,7 +6589,8 @@
      "dist_m": 1127
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "1988877449",
@@ -6612,7 +6679,8 @@
      "dist_m": 1260
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "260728463",
@@ -6728,7 +6796,8 @@
      "dist_m": 1266
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": "9775541",
@@ -6848,7 +6917,8 @@
      "dist_m": 1421
     }
    ]
-  }
+  },
+  "meat": true
  },
  {
   "kakao_id": "27503992",
@@ -6934,7 +7004,8 @@
      "dist_m": 1721
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": null,
@@ -6976,7 +7047,8 @@
    "date": "2026-12-11",
    "source": "제보",
    "note": "저장소 관리자(mkm-3000)가 폐업을 직접 확인해 알려 줌"
-  }
+  },
+  "meat": true
  },
  {
   "kakao_id": null,
@@ -7028,7 +7100,8 @@
      "dist_m": 837
     }
    ]
-  }
+  },
+  "meat": true
  },
  {
   "kakao_id": null,
@@ -7062,7 +7135,8 @@
    "per_person": null,
    "method": "정보 없음",
    "band": "가격 정보 부족"
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": null,
@@ -7096,7 +7170,8 @@
    "per_person": null,
    "method": "정보 없음",
    "band": "가격 정보 부족"
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": null,
@@ -7130,7 +7205,8 @@
    "per_person": null,
    "method": "정보 없음",
    "band": "가격 정보 부족"
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": null,
@@ -7182,7 +7258,8 @@
      "dist_m": 630
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": null,
@@ -7234,7 +7311,8 @@
      "dist_m": 921
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": null,
@@ -7286,7 +7364,8 @@
      "dist_m": 666
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": null,
@@ -7338,7 +7417,8 @@
      "dist_m": 871
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": null,
@@ -7390,7 +7470,8 @@
      "dist_m": 692
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": null,
@@ -7424,7 +7505,8 @@
    "per_person": null,
    "method": "정보 없음",
    "band": "가격 정보 부족"
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": null,
@@ -7477,7 +7559,8 @@
      "dist_m": 666
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": null,
@@ -7529,7 +7612,8 @@
      "dist_m": 822
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": null,
@@ -7581,7 +7665,8 @@
      "dist_m": 755
     }
    ]
-  }
+  },
+  "meat": true
  },
  {
   "kakao_id": null,
@@ -7633,7 +7718,8 @@
      "dist_m": 839
     }
    ]
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": null,
@@ -7667,7 +7753,8 @@
    "per_person": null,
    "method": "정보 없음",
    "band": "가격 정보 부족"
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": null,
@@ -7700,7 +7787,8 @@
    "per_person": null,
    "method": "정보 없음",
    "band": "가격 정보 부족"
-  }
+  },
+  "meat": false
  },
  {
   "kakao_id": null,
@@ -7761,7 +7849,8 @@
    "date": "2026-12-12",
    "source": "제보",
    "note": "저장소 관리자(mkm-3000)가 영업 중임을 직접 확인해 알려 줌 (카카오맵에는 아직 없음)"
-  }
+  },
+  "meat": true
  },
  {
   "kakao_id": null,
@@ -7794,6 +7883,7 @@
    "per_person": null,
    "method": "정보 없음",
    "band": "가격 정보 부족"
-  }
+  },
+  "meat": false
  }
 ]

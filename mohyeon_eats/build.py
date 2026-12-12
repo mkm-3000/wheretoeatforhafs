@@ -204,8 +204,7 @@ def page_payload(records: list[dict], report: dict | None = None) -> dict:
         "license_kinds": sorted({k for f in report.get("license_files") or [] for k in ("유흥주점", "단란주점", "일반음식점", "휴게음식점") if k in f}),
         "generated": config.DATA_AS_OF.isoformat(),
         "school": {"name": config.SCHOOL_NAME, "lat": config.SCHOOL_LAT, "lon": config.SCHOOL_LON},
-        "payers": {k: {"label": m.label, "budget": m.budget_per_person, "exclude_alcohol_heavy": m.exclude_alcohol_heavy, "note": m.note}
-                   for k, m in config.PAYER_MODES.items()},
+        "default_budget": config.DEFAULT_BUDGET_PER_PERSON,
         "weights": config.Weights().__dict__,
         "restaurants": records,
     }
@@ -259,6 +258,8 @@ def main() -> list[dict]:
         report = json.loads(refresh_path.read_text(encoding="utf-8"))
         apply_report(records, report)
     apply_manual(records, ROOT / "data" / "manual_status.csv")
+    for r in records:
+        r["meat"] = assess.is_meat(r)
     community_mod.write_issue_templates(records)
     (OUT / "restaurants.json").write_text(json.dumps(records, ensure_ascii=False, indent=1), encoding="utf-8")
     write_csv(records, OUT / "restaurants.csv")

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>모현 회식 맛집 찾기</title>
-<meta name="claude:search" content="용인한국외국어대학교부설고등학교 근처 모현읍 식당을 동아리 회식 조건으로 고르는 도구입니다. 누가 결제하는지, 인원, 요일과 시간, 1인 예산, 걸어서 갈 거리를 고르면 영업 여부와 단체석, 술집 여부를 따져 추천 순위와 학교 기준 거리 지도를 보여 줍니다. 맛집 지도, 회식 장소 추천기, 동네 식당 가이드와 비슷합니다.">
+<meta name="claude:search" content="용인한국외국어대학교부설고등학교 근처 모현읍 식당을 동아리 회식 조건으로 고르는 도구입니다. 인원, 요일과 시간, 1인 예상 지출액, 걸어서 갈 거리를 고르면 영업 여부와 단체석, 술집 여부를 따져 추천 순위(고깃집 먼저)와 학교 기준 거리 지도를 보여 줍니다. 맛집 지도, 회식 장소 추천기, 동네 식당 가이드와 비슷합니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap">
 <style>
@@ -37,7 +37,7 @@ button,select,input{font:inherit;font-size:16px;color:var(--ink)}
 </style>
 <header class="band top"><div class="wrap">
 <h1>모현 회식 맛집 찾기</h1>
-<p>용인한국외국어대학교부설고등학교 주변 식당을 동아리 회식 조건으로 골라 드려요. 누가 결제하는지, 몇 명인지, 언제 가는지 정하면 영업 여부와 자리, 가격, 거리를 따져 순위를 매겨요.</p>
+<p>용인한국외국어대학교부설고등학교 주변 식당을 동아리 회식 조건으로 골라 드려요. 몇 명인지, 언제 가는지, 1인에 얼마쯤 쓸지 정하면 영업 여부와 자리, 가격, 거리를 따져 순위를 매겨요. 회식은 주로 고깃집에서 하니 조건에 맞는 고깃집을 먼저 보여 드려요.</p>
 <div class="meta" id="meta"></div>
 </div></header>
 
@@ -46,17 +46,12 @@ button,select,input{font:inherit;font-size:16px;color:var(--ink)}
 @media(max-width:860px){.plan{grid-template-columns:minmax(0,1fr)}}
 .ctl{display:grid;gap:16px}
 .ctl label{display:grid;gap:6px;font-weight:600;font-size:15px}
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1.5px solid var(--ink);border-radius:10px;overflow:hidden}
-.seg button{min-height:48px;border:0;background:transparent;cursor:pointer;padding:6px 8px;font-size:15px;line-height:1.25}
-.seg button+button{border-left:1.5px solid var(--ink)}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
 .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 @media(max-width:420px){.row3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 select,input[type=number],input[type=time],input[type=month]{min-height:46px;border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg);width:100%}
 .chk{display:flex!important;align-items:center;gap:10px;font-weight:400!important;font-size:15px!important;min-height:44px}
 .chk input{width:20px;height:20px;accent-color:var(--red)}
-.payer-note{font-size:14px;color:var(--mute);margin:0}
 .mapbox{border:1.5px solid var(--line);border-radius:14px;padding:10px;background:var(--card)}
 .fig{position:relative;min-height:380px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-top:8px}
@@ -64,9 +59,6 @@ select,input[type=number],input[type=time],input[type=month]{min-height:46px;bor
 </style>
 <section class="band"><div class="wrap plan">
 <form class="ctl" id="ctl" onsubmit="return false">
-<div><div style="font-weight:600;font-size:15px;margin-bottom:6px">누가 결제하나요?</div>
-<div class="seg" role="group" aria-label="결제자" id="payer"></div>
-<p class="payer-note" id="payerNote"></p></div>
 <div class="row3">
 <label>인원<input type="number" id="people" min="2" max="30" value="6" inputmode="numeric"></label>
 <label>요일<select id="day"></select></label>
@@ -74,9 +66,10 @@ select,input[type=number],input[type=time],input[type=month]{min-height:46px;bor
 </div>
 <div class="row">
 <label>머무를 시간<select id="dur"><option value="60">1시간</option><option value="90">1시간 30분</option><option value="120" selected>2시간</option><option value="150">2시간 30분</option></select></label>
-<label>1인 예산(원)<input type="number" id="budget" min="3000" step="1000" inputmode="numeric"></label>
+<label>1인 예상 지출(원)<input type="number" id="budget" min="3000" step="1000" inputmode="numeric"></label>
 </div>
 <label>학교에서 걸어서 최대<select id="walk"><option value="15">15분</option><option value="20" selected>20분</option><option value="30">30분</option><option value="99">상관없음</option></select></label>
+<label class="chk"><input type="checkbox" id="meatFirst" checked> 고깃집 먼저 보기</label>
 <label class="chk"><input type="checkbox" id="needSeat"> 단체석 근거가 있는 곳만 보기</label>
 </form>
 <div class="mapbox"><div class="fig" id="map" role="img" aria-label="학교 기준 식당 위치 지도"><svg></svg></div>
@@ -204,22 +197,23 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const won = n => n == null ? "가격 미상" : n.toLocaleString("ko-KR") + "원";
 const DAYS = "월화수목금토일";
-const state = {payer: "students"};
+const state = {};
 try { Object.assign(state, JSON.parse(localStorage.getItem("mohyeon-opt") || "{}")); } catch (e) {}
 
 $("meta").textContent = `기준: ${D.school.name} · 데이터 확인일 ${D.generated} · ${D.restaurants.length}곳`;
 $("asof").textContent = D.generated;
-$("payer").innerHTML = Object.entries(D.payers).map(([k, p]) => `<button type="button" data-k="${k}">${esc(p.label)}</button>`).join("");
 $("day").innerHTML = DAYS.split("").map(d => `<option>${d}</option>`).join("");
 const today = new Date(); $("day").value = state.day || DAYS[(today.getDay() + 6) % 7];
 for (const k of ["people", "start", "dur", "walk"]) if (state[k] != null) $(k).value = state[k];
 $("needSeat").checked = !!state.needSeat;
+$("meatFirst").checked = state.meatFirst !== false;
+$("budget").placeholder = D.default_budget.toLocaleString("ko-KR") + " (기본)";
 if (state.budget) $("budget").value = state.budget;
 
 function opts() {
-  const p = D.payers[state.payer];
-  return {payer: state.payer, people: Math.max(2, +$("people").value || 6), day: $("day").value, start: $("start").value || "18:00",
-          duration: +$("dur").value, budget: +$("budget").value || p.budget, walk: +$("walk").value, needSeat: $("needSeat").checked};
+  return {people: Math.max(2, +$("people").value || 6), day: $("day").value, start: $("start").value || "18:00",
+          duration: +$("dur").value, budget: +$("budget").value || D.default_budget, walk: +$("walk").value,
+          needSeat: $("needSeat").checked, meatFirst: $("meatFirst").checked};
 }
 
 function badge(level, label, map) { return `<span class="bd ${map[level] || "n"}">${esc(label)}</span>`; }
@@ -228,15 +222,12 @@ const ST = {active: "g", likely: "w", check: "r"}, CAP = {confirmed: "g", likely
 let ranked = [], scoredAll = [];
 function run() {
   const o = opts();
-  try { localStorage.setItem("mohyeon-opt", JSON.stringify({payer: state.payer, people: o.people, day: o.day, start: o.start, dur: o.duration, walk: o.walk, needSeat: o.needSeat, budget: $("budget").value})); } catch (e) {}
-  document.querySelectorAll("#payer button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === state.payer));
-  $("payerNote").textContent = D.payers[state.payer].note;
-  $("budget").placeholder = D.payers[state.payer].budget.toLocaleString("ko-KR") + " (기본)";
-  scoredAll = D.restaurants.filter(r => r.kakao_id).map(r => ({r, s: S.score(r, o, D.payers, D.weights)}));
+  try { localStorage.setItem("mohyeon-opt", JSON.stringify({meatFirst: o.meatFirst, people: o.people, day: o.day, start: o.start, dur: o.duration, walk: o.walk, needSeat: o.needSeat, budget: $("budget").value})); } catch (e) {}
+  scoredAll = D.restaurants.filter(r => r.kakao_id).map(r => ({r, s: S.score(r, o, D.weights)}));
   ranked = scoredAll.filter(x => x.s.eligible && (x.r.walk_min || 99) <= o.walk && (!o.needSeat || x.r.capacity.level === "confirmed"))
-                    .sort((a, b) => b.s.score - a.s.score || a.r.walk_min - b.r.walk_min);
+                    .sort((a, b) => (o.meatFirst ? S.meatPriority(b.r) - S.meatPriority(a.r) : 0) || b.s.score - a.s.score || a.r.walk_min - b.r.walk_min);
   const excluded = scoredAll.length - ranked.length;
-  $("sum").innerHTML = `<span><b>${ranked.length}</b> 곳이 조건에 맞아요</span><span class="note">${esc(D.payers[state.payer].label)} · ${o.people}명 · ${o.day}요일 ${esc(o.start)}부터 ${o.duration / 60}시간 · 1인 ${won(o.budget)} · 술집과 그 시간에 문 닫는 곳 등 ${excluded}곳 제외</span>`;
+  $("sum").innerHTML = `<span><b>${ranked.length}</b> 곳이 조건에 맞아요</span><span class="note">${o.meatFirst ? "고깃집 먼저 · " : ""}${o.people}명 · ${o.day}요일 ${esc(o.start)}부터 ${o.duration / 60}시간 · 1인 예상 지출 ${won(o.budget)} · 술집과 그 시간에 문 닫는 곳 등 ${excluded}곳 제외</span>`;
   $("list").innerHTML = ranked.length ? ranked.slice(0, 15).map((x, i) => card(x, i + 1)).join("") :
     `<div class="empty">조건에 맞는 곳이 없어요. 시간을 앞당기거나 걷는 거리를 늘려 보세요.</div>`;
   draw();
@@ -253,7 +244,7 @@ function card({r, s}, n) {
 <div><h3>${esc(r.name)}<span class="cat">${esc(r.category)}</span></h3></div>
 <div class="sc"><b>${Math.round(s.score)}</b><span>점 / 100</span></div>
 <div class="facts"><span>1인 약 <strong>${won(r.estimate.per_person)}</strong></span><span>도보 ${r.walk_source === "kakao" ? "" : "약 "}${r.walk_min}분</span><span>${close}${off}</span><span>${rating}</span></div>
-<div class="badges">${badge(r.status.code, r.status.label, ST)}${badge(r.capacity.level, r.capacity.label.replace(/^\d+명/, opts().people + "명"), CAP)}${r.alcohol.level !== "low" ? badge(r.alcohol.level, r.alcohol.label, AL) : ""}${r.good_price_shop ? '<span class="bd g">착한가격업소</span>' : ""}</div>
+<div class="badges">${S.isMeat(r) ? '<span class="bd g">고깃집</span>' : ""}${badge(r.status.code, r.status.label, ST)}${badge(r.capacity.level, r.capacity.label.replace(/^\d+명/, opts().people + "명"), CAP)}${r.alcohol.level !== "low" ? badge(r.alcohol.level, r.alcohol.label, AL) : ""}${r.good_price_shop ? '<span class="bd g">착한가격업소</span>' : ""}</div>
 ${r.community ? `<p class="cm">승인된 후기 <b>${r.community.count}건</b>${r.community.rating_avg ? ` · ★ ${r.community.rating_avg}` : ""}${r.community.cost_median ? ` · 실제 1인 약 ${won(r.community.cost_median)}` : ""}</p>` : ""}
 <ul class="why">${s.reasons.slice(1).map(x => `<li>${esc(x)}</li>`).join("")}${s.cautions.filter(x => x !== r.status.label && x !== r.alcohol.label).map(x => `<li class="c">${esc(x)}</li>`).join("")}</ul>
 ${g}
@@ -383,8 +374,7 @@ $("rvForm").addEventListener("submit", async e => {
 });
 if (location.hash === "#review") setTimeout(() => $("review").scrollIntoView(), 300);
 
-$("payer").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { state.payer = b.dataset.k; $("budget").value = ""; run(); } });
-for (const id of ["people", "day", "start", "dur", "budget", "walk", "needSeat"]) $(id).addEventListener("input", run);
+for (const id of ["people", "day", "start", "dur", "budget", "walk", "needSeat", "meatFirst"]) $(id).addEventListener("input", run);
 run();
 }
 </script>
