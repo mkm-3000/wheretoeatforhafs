@@ -50,7 +50,7 @@ def meat_serving_price(item: "MenuItem") -> float | None:
             return item.price / (grams / 200)
     if re.search(r"1인분|\(1인\)", item.name):
         return float(item.price)
-    if 8000 <= item.price <= 25000 and not re.search(r"정식|국|찌개|냉면|밥|전골|탕", item.name):
+    if 8000 <= item.price <= 25000 and not re.search(r"정식|국|찌개|냉면|밥|전골|탕|점심|런치|불백|덮밥|라면|면", item.name):
         return float(item.price)
     return None
 
