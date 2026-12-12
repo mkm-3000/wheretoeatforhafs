@@ -59,6 +59,26 @@ class Schedule:
                 return False
         return True
 
+    def room(self, day: str, start: int) -> dict | None:
+        """start(분)에 들어갈 수 있으면 언제까지 있을 수 있는지: {"until": 분, "why": "close"|"break", "last_order": 분|None}.
+        시작 시각에 문을 닫았거나 쉬는 시간·주문 마감 뒤면 {"until": None}, 정보가 없으면 None."""
+        ok = self.open_during(day, start, 0)
+        if ok is None:
+            return None
+        if not ok:
+            return {"until": None}
+        h = self.for_day(day)
+        until, why = h.close, "close"
+        for b0, _ in self.breaks:
+            if start < b0 < until:
+                until, why = b0, "break"
+        lo = None
+        if self.last_order is not None:
+            lo = self.last_order if self.last_order >= h.open else self.last_order + 1440
+            if lo < start or lo > until:
+                lo = None
+        return {"until": until, "why": why, "last_order": lo}
+
     def weekday_close(self) -> int | None:
         """평일(월~금) 중 가장 이른 마감 시각(분). 자정을 넘기면 1440 이상."""
         closes = [self.for_day(d).close for d in "월화수목금" if self.for_day(d).close is not None]

@@ -16,6 +16,7 @@ import sys
 from pathlib import Path
 
 from . import build, config, recommend, refresh
+from . import hours as hours_mod
 
 
 def main(argv=None) -> None:
@@ -29,7 +30,7 @@ def main(argv=None) -> None:
     rc.add_argument("--people", type=int)
     rc.add_argument("--day", default="금", help="요일 한 글자 (월~일)")
     rc.add_argument("--time", default="18:00", help="시작 시각 HH:MM")
-    rc.add_argument("--hours", type=float, help="머무를 시간 (기본: 회식 2, 밥약 1.5)")
+    rc.add_argument("--hours", type=float, help="마감 여유를 따질 시간 (기본: 회식 2, 밥약 1)")
     rc.add_argument("--budget", type=int, help="1인 예상 지출액(원). 기본: 회식 15,000원, 밥약 12,000원")
     rc.add_argument("--first", default="meat",
                     help="먼저 볼 회식 종류 (쉼표로 여럿: meat=고깃집, chicken=치킨, tteok=떡볶이). 기본 meat")
@@ -67,7 +68,7 @@ def main(argv=None) -> None:
     elif a.cmd == "recommend":
         bab = a.mode == "bab"
         a.people = a.people or (config.BAB_PEOPLE if bab else 6)
-        a.hours = a.hours or (config.BAB_DURATION_MIN / 60 if bab else 2)
+        a.hours = a.hours or (config.BAB_DURATION_MIN if bab else config.GROUP_DURATION_MIN) / 60
         a.budget = a.budget or (config.BAB_BUDGET_PER_PERSON if bab else config.DEFAULT_BUDGET_PER_PERSON)
         if bab and a.first == "meat":
             a.first = ",".join(config.BAB_FIRST_TYPES)  # 밥약은 양식을 먼저 봐요
@@ -75,7 +76,8 @@ def main(argv=None) -> None:
         ranked = recommend.rank(recs, a.people, a.day, a.time, int(a.hours * 60), a.budget, a.max_walk,
                                 first_types=() if a.no_meat_first else tuple(t for t in a.first.split(",") if t),
                                 mode=a.mode)[: a.top]
-        cafes = recommend.rank(recs, a.people, a.day, a.time, 60, a.budget, a.max_walk, first_types=(), mode=a.mode, cafes=True)[:5]
+        end = hours_mod.fmt(hours_mod.to_minutes(a.time) + int(a.hours * 60))
+        cafes = recommend.rank(recs, a.people, a.day, end, 60, a.budget, a.max_walk, first_types=(), mode=a.mode, cafes=True)[:5]
         if a.json:
             print(json.dumps(ranked, ensure_ascii=False, indent=1))
             return

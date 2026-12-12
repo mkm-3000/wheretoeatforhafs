@@ -22,8 +22,10 @@ DEFAULT_BUDGET_PER_PERSON = 15000
 
 # 밥약·동팅(선후배 1:1 식사) 모드: 2명, 1시간 30분, 1인 1만 2천 원 안팎.
 # 2명이라 매장 크기는 거의 보지 않고, 대화가 중요하니 저녁에 술 손님이 많은 곳은 조금 감점해요.
+GROUP_DURATION_MIN = 120  # 동아리 회식은 길어야 2시간으로 보고 마감 여유를 따져요
 BAB_PEOPLE = 2
-BAB_DURATION_MIN = 90
+BAB_DURATION_MIN = 60     # 밥약·동팅은 30분~1시간이라 1시간 기준으로 따져요
+BAB_MIN_ROOM = 30         # 밥약은 마감까지 30분도 안 남으면 사실상 어려워요
 BAB_BUDGET_PER_PERSON = 20000   # 보통 선배가 사 주므로 양식집 가격대(2만 원 안팎)까지 넉넉히 봐요
 BAB_MEAT_PENALTY = 0.85        # 밥약은 고깃집을 잘 가지 않아요
 BAB_CAPACITY_WEIGHT = 3

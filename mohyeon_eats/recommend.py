@@ -6,7 +6,7 @@ from . import assess, config
 
 
 def rank(records: list[dict], people: int = 6, day: str = "금", start: str = "18:00",
-         duration_min: int = 120, budget: int | None = None, max_walk: int | None = None,
+         duration_min: int | None = None, budget: int | None = None, max_walk: int | None = None,
          include_alcohol_focused: bool = False, meat_first: bool = True,
          first_types: tuple[str, ...] | None = None, mode: str = "group", cafes: bool = False) -> list[dict]:
     """budget은 1인 예상 지출액(원). first_types(기본: 고깃집)에 든 종류 중 영업 중·영업 추정인 곳을 맨 위에 둡니다.

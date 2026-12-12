@@ -163,6 +163,22 @@ class AssessTest(unittest.TestCase):
         self.assertLess(assess.score(meat, 2, "금", "18:00", 90, 20000, mode="bab")["score"],
                         assess.score(meat, 2, "금", "18:00", 90, 20000)["score"])
 
+    def test_closing_room(self):
+        r = _rec(hours="월화수목금토일 11:00-21:00; BT 15:00-17:00; LO 20:30")
+        ok = assess.score(r, 6, "금", "18:00")
+        self.assertIn("21:00 마감까지 3시간 여유", ok["reasons"])
+        tight = assess.score(r, 6, "금", "19:30")
+        self.assertTrue(tight["eligible"] and any("1시간 30분 안에 끝내야" in c for c in tight["cautions"]))
+        self.assertLess(tight["score"], ok["score"])
+        self.assertTrue(any("주문 마감이 20:30" in c for c in tight["cautions"]))
+        lunch = assess.score(r, 6, "금", "14:00")
+        self.assertTrue(any("15:00 쉬는 시간 시작" in c for c in lunch["cautions"]))
+        self.assertFalse(assess.score(r, 6, "금", "16:00")["eligible"])  # 쉬는 시간
+        self.assertFalse(assess.score(r, 6, "금", "20:45")["eligible"])  # 주문 마감 뒤
+        late = assess.score(_rec(hours="월화수목금토일 11:00-21:00"), 2, "금", "20:40", mode="bab")
+        self.assertTrue(any("다른 곳을 추천" in c for c in late["cautions"]))
+        self.assertTrue(any("1시간 30분 여유" in x for x in assess.score(r, 2, "금", "19:30", mode="bab")["reasons"]))
+
     def test_lunch_price(self):
         r = _rec(category="육류,고기", menu="냉동삼겹살=11000;점심메뉴-숯불돼지불백=9000")
         self.assertEqual(assess.estimate_for(r, 2, "12:00"), 10000)

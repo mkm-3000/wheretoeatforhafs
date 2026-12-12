@@ -105,10 +105,10 @@ select,input[type=number],input[type=time],input[type=month]{min-height:46px;bor
 <button type="button" data-t="12:00">점심 12시</button><button type="button" data-t="16:30">방과후 4시 반</button><button type="button" data-t="18:00">저녁 6시</button>
 </div>
 <div class="row">
-<label>머무를 시간<select id="dur"><option value="60">1시간</option><option value="90">1시간 30분</option><option value="120" selected>2시간</option><option value="150">2시간 30분</option></select></label>
 <label>1인 예상 지출(원)<input type="number" id="budget" min="3000" step="1000" inputmode="numeric"></label>
-</div>
 <label>학교에서 걸어서 최대<select id="walk"><option value="15">15분</option><option value="20" selected>20분</option><option value="30">30분</option><option value="99">상관없음</option></select></label>
+</div>
+<p class="note" id="durNote" style="margin:-6px 0 0"></p>
 <fieldset class="types" id="types"><legend id="typesLegend">먼저 볼 종류</legend><div class="chips" id="chips"></div></fieldset>
 <label class="chk"><input type="checkbox" id="needSeat"> 좁다는 후기가 있는 곳은 빼기</label>
 </form>
@@ -235,9 +235,9 @@ select,input[type=number],input[type=time],input[type=month]{min-height:46px;bor
 </div></section>
 
 
-<script src="data.js?v=20261212j"></script>
-<script src="score.js?v=20261212j"></script>
-<script src="config.js?v=20261212j"></script>
+<script src="data.js?v=20261212k"></script>
+<script src="score.js?v=20261212k"></script>
+<script src="config.js?v=20261212k"></script>
 <script>
 {
 const D = window.MOHYEON_DATA, S = window.MohyeonScore;
@@ -251,14 +251,14 @@ try { Object.assign(state, JSON.parse(localStorage.getItem("mohyeon-opt") || "{}
 $("meta").textContent = `데이터 확인일 ${D.generated} · ${D.restaurants.length}곳 · 학교에서 걷는 거리 기준`;
 $("day").innerHTML = DAYS.split("").map(d => `<option>${d}</option>`).join("");
 const today = new Date(); $("day").value = state.day || DAYS[(today.getDay() + 6) % 7];
-for (const k of ["people", "start", "dur", "walk"]) if (state[k] != null) $(k).value = state[k];
+for (const k of ["people", "start", "walk"]) if (state[k] != null) $(k).value = state[k];
 $("needSeat").checked = !!state.needSeat;
 let typeBoxes = [];
 const MODES = {
   group: {people: 6, dur: 120, budget: D.default_budget, types: D.group_types, first: ["meat"], legend: "먼저 볼 회식 종류",
           title: "추천 순위", cafeTitle: "2차로 가기 좋은 카페",
           note: "여럿이 가는 동아리 회식이에요. 나누어 앉아도 되니 매장이 너무 좁지만 않으면 돼요."},
-  bab: {people: 2, dur: 90, budget: D.bab_budget, types: D.bab_types, first: ["western"], legend: "먼저 볼 곳",
+  bab: {people: 2, dur: 60, budget: D.bab_budget, types: D.bab_types, first: ["western"], legend: "먼저 볼 곳",
         title: "밥약 장소 추천", cafeTitle: "밥 먹고 갈 카페",
         note: "선후배가 둘이서 먹는 밥약·동팅이에요. 보통 선배가 사니 1인 2만 원 안팎의 양식집까지 넉넉히 보고, 고깃집과 술 손님 많은 곳은 낮춰요. 아래에 밥 먹고 갈 카페도 골라 드려요."},
 };
@@ -274,11 +274,14 @@ function setMode(m, reset) {
   document.querySelectorAll("#mode button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === m));
   $("modeNote").textContent = MODES[m].note;
   if (reset) {
-    $("people").value = MODES[m].people; $("dur").value = MODES[m].dur; $("budget").value = "";
+    $("people").value = MODES[m].people; $("budget").value = "";
   }
   // 고른 종류는 모드마다 따로 기억해요 (예전 버전의 'types'는 쓰지 않음)
   const saved = state["types_" + m];
   renderChips(m, Array.isArray(saved) ? saved.filter(t => MODES[m].types.includes(t)) : MODES[m].first);
+  $("durNote").textContent = m === "bab"
+    ? "밥약은 보통 30분~1시간이에요. 시작 시각만 고르면, 1시간 기준으로 가게 마감까지 여유가 있는지 카드에 알려 드려요."
+    : "회식은 길어야 2시간이에요. 시작 시각만 고르면, 2시간 기준으로 가게 마감까지 여유가 있는지 카드에 알려 드려요.";
   $("resTitle").textContent = MODES[m].title; $("cafeTitle").textContent = MODES[m].cafeTitle;
   $("budget").placeholder = MODES[m].budget.toLocaleString("ko-KR") + " (기본)";
 }
@@ -287,7 +290,7 @@ if (state.budget) $("budget").value = state.budget;
 
 function opts() {
   return {people: Math.max(2, +$("people").value || 6), day: $("day").value, start: $("start").value || "18:00",
-          duration: +$("dur").value, budget: +$("budget").value || MODES[state.mode].budget, walk: +$("walk").value, mode: state.mode,
+          duration: MODES[state.mode].dur, budget: +$("budget").value || MODES[state.mode].budget, walk: +$("walk").value, mode: state.mode,
           needSeat: $("needSeat").checked, types: typeBoxes.filter(b => b.checked).map(b => b.value)};
 }
 
@@ -298,13 +301,13 @@ let ranked = [], scoredAll = [];
 function run() {
   const o = opts();
   state["types_" + o.mode] = o.types;
-  try { localStorage.setItem("mohyeon-opt", JSON.stringify({...state, mode: o.mode, ["types_" + o.mode]: o.types, people: o.people, day: o.day, start: o.start, dur: o.duration, walk: o.walk, needSeat: o.needSeat, budget: $("budget").value})); } catch (e) {}
+  try { localStorage.setItem("mohyeon-opt", JSON.stringify({...state, mode: o.mode, ["types_" + o.mode]: o.types, people: o.people, day: o.day, start: o.start, walk: o.walk, needSeat: o.needSeat, budget: $("budget").value})); } catch (e) {}
   scoredAll = D.restaurants.filter(r => r.map_id && r.food_type !== "cafe").map(r => ({r, s: S.score(r, o, D.weights)}));
   cafesOpen = cafeCandidates(o); cafeSet = new Set(cafesOpen.map(x => x.r.map_id));
   ranked = scoredAll.filter(x => x.s.eligible && (x.r.walk_min || 99) <= o.walk && (!o.needSeat || !["caution", "unlikely"].includes(x.r.capacity.level)))
                     .sort((a, b) => (S.typePriority(b.r, o.types) - S.typePriority(a.r, o.types)) || b.s.score - a.s.score || a.r.walk_min - b.r.walk_min);
   const excluded = scoredAll.length - ranked.length;
-  $("sum").innerHTML = `<span><b>${ranked.length}</b> 곳이 조건에 맞아요</span><span class="note">${o.mode === "bab" ? "밥약·동팅 · " : ""}${o.types.length ? o.types.map(t => D.food_types[t]).join("·") + " 먼저 · " : ""}${o.people}명 · ${o.day}요일 ${esc(o.start)}부터 ${durText(o.duration)} · 1인 예상 지출 ${won(o.budget)} · 술집과 그 시간에 문 닫는 곳 등 ${excluded}곳 제외</span>`;
+  $("sum").innerHTML = `<span><b>${ranked.length}</b> 곳이 조건에 맞아요</span><span class="note">${o.mode === "bab" ? "밥약·동팅 · " : ""}${o.types.length ? o.types.map(t => D.food_types[t]).join("·") + " 먼저 · " : ""}${o.people}명 · ${o.day}요일 ${esc(o.start)} 시작(최대 ${durText(o.duration)} 기준) · 1인 예상 지출 ${won(o.budget)} · 술집과 그 시각에 문 닫은 곳 등 ${excluded}곳 제외</span>`;
   $("list").innerHTML = ranked.length ? ranked.slice(0, 15).map((x, i) => card(x, i + 1)).join("") :
     `<div class="empty">조건에 맞는 곳이 없어요. 시간을 앞당기거나 걷는 거리를 늘려 보세요.</div>`;
   document.querySelectorAll("#presets button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === o.start));
@@ -551,7 +554,7 @@ $("rvForm").addEventListener("submit", async e => {
 });
 if (location.hash === "#review") setTimeout(() => $("review").scrollIntoView(), 300);
 
-for (const id of ["people", "day", "start", "dur", "budget", "walk", "needSeat"]) $(id).addEventListener("input", run);
+for (const id of ["people", "day", "start", "budget", "walk", "needSeat"]) $(id).addEventListener("input", run);
 $("presets").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { $("start").value = b.dataset.t; run(); } });
 $("list").addEventListener("click", async e => {
   const p = e.target.closest(".pickcafe");

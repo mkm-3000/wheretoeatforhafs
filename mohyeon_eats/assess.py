@@ -306,6 +306,12 @@ def meat_priority(rec: dict) -> bool:
     return type_priority(rec, ("meat",))
 
 
+def _dur(m: int) -> str:
+    """분을 '1시간 30분' 꼴로."""
+    h, mm = divmod(int(m), 60)
+    return (f"{h}시간" if h else "") + (" " if h and mm else "") + (f"{mm}분" if mm or not h else "")
+
+
 def estimate_for(rec: dict, people: int, start: str | None = None) -> int | None:
     """인원·시간에 맞는 1인 비용: 15시 전에 시작하면 점심 메뉴 값, 2~3명이면 큰 메뉴를 뺀 값, 아니면 기본값."""
     by = rec.get("estimate_by") or {}
@@ -315,12 +321,14 @@ def estimate_for(rec: dict, people: int, start: str | None = None) -> int | None
     return alt["per_person"] if alt else rec["estimate"]["per_person"]
 
 
-def score(rec: dict, people: int, day: str, start: str, duration_min: int = 120,
+def score(rec: dict, people: int, day: str, start: str, duration_min: int | None = None,
           budget: int | None = None, weights: config.Weights | None = None, mode: str = "group") -> dict:
     """회식 조건에 맞는 정도를 0~100점으로 계산하고 이유를 돌려줍니다. budget은 1인 예상 지출액(원).
     mode="bab"(밥약·동팅)이면 매장 크기는 거의 보지 않고, 술 손님이 많은 곳은 조금 감점해요."""
     import dataclasses
     w = weights or config.Weights()
+    if duration_min is None:
+        duration_min = config.BAB_DURATION_MIN if mode == "bab" else config.GROUP_DURATION_MIN
     if mode == "bab":
         w = dataclasses.replace(w, capacity=config.BAB_CAPACITY_WEIGHT)
     budget = budget or config.DEFAULT_BUDGET_PER_PERSON
@@ -349,17 +357,30 @@ def score(rec: dict, people: int, day: str, start: str, duration_min: int = 120,
         bud = 0.1
         cautions.append(f"1인 약 {est:,}원 · 예상 지출 {budget:,}원을 넘어요")
 
+    # 시작 시각에 들어갈 수 있는지만 걸러 내고, 마감까지 여유는 점수와 안내 문구로 알려 줘요
     sched = hours.parse(rec.get("hours"))
-    ok = sched.open_during(day, hours.to_minutes(start), duration_min)
-    if ok is None:
+    t0 = hours.to_minutes(start)
+    room = sched.room(day, t0)
+    if room is None:
         hrs = 0.4
         cautions.append(f"{day}요일 영업시간 정보가 없어요")
-    elif ok:
-        hrs = 1.0
-        dur = f"{duration_min // 60}시간" + (f" {duration_min % 60}분" if duration_min % 60 else "")
-        reasons.append(f"{day}요일 {start}부터 {dur} 영업")
+    elif room["until"] is None:
+        return {"score": 0, "eligible": False, "reasons": [], "cautions": [f"{day}요일 {start}에 문을 닫았거나 쉬는 시간·주문 마감 뒤예요"]}
     else:
-        return {"score": 0, "eligible": False, "reasons": [], "cautions": [f"{day}요일 {start}~ 시간대에 영업하지 않거나 쉬는 시간이에요"]}
+        left = room["until"] - t0
+        end_txt = hours.fmt(room["until"]) + (" 쉬는 시간 시작" if room["why"] == "break" else " 마감")
+        if left >= duration_min:
+            hrs = 1.0
+            reasons.append(f"{end_txt}까지 {_dur(left)} 여유")
+        elif mode == "bab" and left < config.BAB_MIN_ROOM:
+            hrs = 0.0
+            cautions.append(f"⚠ {end_txt}까지 {_dur(left)}뿐이에요. 다른 곳을 추천해요")
+        else:
+            hrs = 0.5 if left >= duration_min / 2 else 0.2
+            cautions.append(f"⚠ {end_txt}이라 {_dur(left)} 안에 끝내야 해요")
+        lo = room.get("last_order")
+        if lo is not None and lo - t0 <= 60:
+            cautions.append(f"주문 마감이 {hours.fmt(lo)}이에요. 도착하면 바로 주문하세요")
 
     walk = rec.get("walk_min") or 99
     dist = 1.0 if walk <= 10 else 0.8 if walk <= 15 else 0.5 if walk <= 20 else 0.2
