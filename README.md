@@ -54,7 +54,7 @@ python -m unittest discover -s tests -t .
 
 ```bash
 export KAKAO_REST_API_KEY=...        # 카카오 디벨로퍼스 REST API 키
-export NAVER_CLIENT_ID=...           # 네이버 개발자센터 검색 API
+export NAVER_CLIENT_ID=...           # 네이버 클라우드 NAVER API HUB (블로그 검색)
 export NAVER_CLIENT_SECRET=...
 python -m mohyeon_eats refresh --localdata data/localdata/유흥주점영업.json data/localdata/단란주점영업.json
 ```
@@ -126,7 +126,7 @@ KAKAO_REST_API_KEY=... python -m mohyeon_eats walk-times --force  # 모두 다�
 |---|---|---|
 | `DATA_GO_KR_SERVICE_KEY` | 권장 | 공공데이터포털 인증키(Decoding). 영업·폐업, 유흥·단란주점 확인 |
 | `KAKAO_REST_API_KEY` | 선택 | 새로 생긴 음식점 찾기, 지도에서 내려간 가게 확인 |
-| `NAVER_CLIENT_ID`, `NAVER_CLIENT_SECRET` | 선택 | 가게별 최근 블로그 후기 날짜 확인 |
+| `NAVER_CLIENT_ID`, `NAVER_CLIENT_SECRET` | 선택 | NAVER API HUB(네이버 클라우드 플랫폼)의 Client ID·Secret. 가게별 최근 블로그 후기 날짜와 별점 근거 |
 
 키가 없는 부분은 건너뛰고 앞서 확인한 결과를 그대로 유지해요. 카카오맵에서 가져온 영업시간·메뉴 가격은 자동으로 다시 모으지 않으니, 크게 바뀐 가게는 사람이 확인해 주세요.
 

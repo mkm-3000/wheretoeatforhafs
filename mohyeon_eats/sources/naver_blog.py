@@ -1,8 +1,9 @@
-"""네이버 검색 API(블로그, 공식)로 가게의 최근 방문 후기 흐름을 확인합니다.
+"""네이버 블로그 검색 API(공식, NAVER API HUB)로 가게의 최근 방문 후기 흐름을 확인합니다.
 
 후기 본문은 저장하지 않고 날짜, 글 수, '폐업·휴업' 같은 말이 몇 번 나왔는지만 셉니다.
-API 문서: https://developers.naver.com/docs/serviceapi/search/blog/blog.md
-환경 변수 NAVER_CLIENT_ID, NAVER_CLIENT_SECRET 를 씁니다.
+검색 API는 네이버 개발자센터에서 네이버 클라우드 플랫폼의 NAVER API HUB로 옮겨졌어요.
+API 문서: https://api.ncloud-docs.com/docs/naver-api-hub-search-blog
+환경 변수 NAVER_CLIENT_ID, NAVER_CLIENT_SECRET 에 NAVER API HUB 의 Client ID·Client Secret 을 넣어요.
 """
 
 from __future__ import annotations
@@ -13,7 +14,7 @@ from typing import Callable
 
 from .http import get_json
 
-URL = "https://openapi.naver.com/v1/search/blog.json"
+URL = "https://naverapihub.apigw.ntruss.com/search/v1/blog"
 CLOSED = re.compile(r"폐업|휴업|문을? 닫|영업 종료|없어졌")
 GROUP = re.compile(r"단체|회식|모임|동아리|여럿이")
 # 별점을 어림하려고 글 제목·요약에 나온 좋은 말과 아쉬운 말을 셉니다 (본문은 저장하지 않아요).
@@ -26,7 +27,7 @@ TAG = re.compile(r"<[^>]+>")
 def search(client_id: str, secret: str, query: str, display: int = 100,
            fetch: Callable[..., dict] = get_json) -> list[dict]:
     data = fetch(URL, {"query": query, "display": display, "sort": "date"},
-                 {"X-Naver-Client-Id": client_id, "X-Naver-Client-Secret": secret})
+                 {"X-NCP-APIGW-API-KEY-ID": client_id, "X-NCP-APIGW-API-KEY": secret})
     return data.get("items", [])
 
 

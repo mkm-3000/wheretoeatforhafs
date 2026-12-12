@@ -3,7 +3,7 @@
 #   DATA_GO_KR_SERVICE_KEY  공공데이터포털 인증키(Decoding). 인허가 자료(영업·폐업, 유흥·단란주점) 확인
 #   KAKAO_REST_API_KEY      (선택) 카카오 REST API 키. 새 가게 찾기, 지도에서 내려간 가게 확인,
 #                           학교에서 걷는 시간(카카오맵 도보 경로 조회, 새 가게·좌표 바뀐 가게만)
-#   NAVER_CLIENT_ID / NAVER_CLIENT_SECRET  (선택) 네이버 블로그 검색 API. 최근 후기 날짜 확인
+#   NAVER_CLIENT_ID / NAVER_CLIENT_SECRET  (선택) NAVER API HUB 블로그 검색 키. 최근 후기 날짜·별점 근거
 # 비밀 값이 없는 부분은 건너뛰고, 앞서 확인한 결과를 그대로 유지합니다.
 name: monthly-check
 
