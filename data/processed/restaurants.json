@@ -71,9 +71,22 @@
   },
   "rating_combined": null,
   "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 2개 · 아쉬운 말 0개 (→ ★4.0, 협찬 글 제외)"
+  ],
   "closed_days": "일",
   "weekday_close": "20:30",
+  "naver_blog": {
+   "posts_found": 3,
+   "posts_last_12m": 3,
+   "latest_post": "2026-11-09",
+   "latest_link": "https://blog.naver.com/ss970827/224469824407",
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 2,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -111,7 +124,7 @@
    "주차": 1
   },
   "last_review": "2026-08-11",
-  "last_blog": null,
+  "last_blog": "2026-04-09",
   "blog_summary": {},
   "mentions": {
    "alcohol": 1,
@@ -164,9 +177,22 @@
   },
   "rating_combined": null,
   "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 2개 · 아쉬운 말 0개 (→ ★4.0, 협찬 글 제외)"
+  ],
   "closed_days": "일",
   "weekday_close": "24:00",
+  "naver_blog": {
+   "posts_found": 3,
+   "posts_last_12m": 1,
+   "latest_post": "2026-04-09",
+   "latest_link": "https://blog.naver.com/hansol0628/224246730063",
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 2,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -204,7 +230,7 @@
    "가성비": 3
   },
   "last_review": "2026-06-04",
-  "last_blog": "2026-05-28",
+  "last_blog": "2026-12-11",
   "blog_summary": {
    "분위기": [
     "편안한 분위기"
@@ -253,7 +279,7 @@
    "code": "active",
    "label": "영업 중으로 보임",
    "evidence": [
-    "가장 최근 후기·블로그 글: 2026-06-04 (약 6개월 전)",
+    "가장 최근 후기·블로그 글: 2026-12-11 (약 0개월 전)",
     "카카오맵에 영업시간이 등록돼 있어요.",
     "공식 인허가 자료: 인허가상 영업 중 (일치한 상호: 낙지도가)"
    ]
@@ -279,9 +305,22 @@
   },
   "rating_combined": null,
   "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 2개 · 아쉬운 말 0개 (→ ★4.0, 협찬 글 제외)"
+  ],
   "closed_days": "일",
   "weekday_close": "21:00",
+  "naver_blog": {
+   "posts_found": 4,
+   "posts_last_12m": 4,
+   "latest_post": "2026-12-11",
+   "latest_link": "https://blog.naver.com/ggorrrk/224512754056",
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 2,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -316,7 +355,7 @@
    "가성비": 1
   },
   "last_review": "2026-08-11",
-  "last_blog": "2025-12-19",
+  "last_blog": "2026-11-22",
   "blog_summary": {
    "분위기": [
     "카페 같은",
@@ -361,7 +400,7 @@
    "code": "active",
    "label": "영업 중으로 보임",
    "evidence": [
-    "가장 최근 후기·블로그 글: 2026-08-11 (약 4개월 전)",
+    "가장 최근 후기·블로그 글: 2026-11-22 (약 1개월 전)",
     "카카오맵에 영업시간이 등록돼 있어요.",
     "공식 인허가 자료: 인허가상 영업 중 (일치한 상호: 예떡분식까페)"
    ]
@@ -387,9 +426,22 @@
   },
   "rating_combined": null,
   "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 5개 · 아쉬운 말 0개 (→ ★4.4, 협찬 글 제외)"
+  ],
   "closed_days": "화일",
   "weekday_close": "19:30",
+  "naver_blog": {
+   "posts_found": 7,
+   "posts_last_12m": 4,
+   "latest_post": "2026-11-22",
+   "latest_link": "https://blog.naver.com/bangbanggokgok42/224486883937",
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 5,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -429,7 +481,7 @@
    "주차": 1
   },
   "last_review": "2026-11-27",
-  "last_blog": "2024-12-13",
+  "last_blog": "2026-10-18",
   "blog_summary": {},
   "mentions": {
    "kind": 2
@@ -484,11 +536,24 @@
    "method": "무게 단위 판매라 1인 비용을 어림하지 않음",
    "band": "가격 정보 부족"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.3,
+  "rating_count_combined": 10.0,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 21개 · 아쉬운 말 2개 (→ ★4.5, 협찬 글 제외)"
+  ],
   "closed_days": "",
   "weekday_close": "21:00",
+  "naver_blog": {
+   "posts_found": 39,
+   "posts_last_12m": 4,
+   "latest_post": "2026-10-18",
+   "latest_link": "https://blog.naver.com/wxovx/224445101153",
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 21,
+   "negative_posts": 2,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -522,7 +587,7 @@
    "가성비": 1
   },
   "last_review": "2023-12-01",
-  "last_blog": "2026-11-17",
+  "last_blog": "2026-12-11",
   "blog_summary": {},
   "mentions": {},
   "delivery_suspect": false,
@@ -551,7 +616,7 @@
    "code": "active",
    "label": "영업 중으로 보임",
    "evidence": [
-    "가장 최근 후기·블로그 글: 2026-11-17 (약 1개월 전)",
+    "가장 최근 후기·블로그 글: 2026-12-11 (약 0개월 전)",
     "카카오맵에 영업시간이 등록돼 있어요.",
     "공식 인허가 자료: 인허가상 영업 중 (일치한 상호: 미쳐버린파닭)"
    ]
@@ -577,9 +642,22 @@
   },
   "rating_combined": null,
   "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 3개 · 아쉬운 말 0개 (→ ★4.2, 협찬 글 제외)"
+  ],
   "closed_days": "",
   "weekday_close": "24:00",
+  "naver_blog": {
+   "posts_found": 10,
+   "posts_last_12m": 10,
+   "latest_post": "2026-12-11",
+   "latest_link": "https://blog.naver.com/kkom_note/224512393130",
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 3,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -611,7 +689,7 @@
   "menu": null,
   "review_keywords": {},
   "last_review": null,
-  "last_blog": "2025-09-04",
+  "last_blog": "2026-12-12",
   "blog_summary": {},
   "mentions": {},
   "delivery_suspect": false,
@@ -632,10 +710,10 @@
   "walk_route_m": 795,
   "walk_source": "kakao",
   "status": {
-   "code": "likely",
-   "label": "영업 추정 · 최근 활동 적음",
+   "code": "active",
+   "label": "영업 중으로 보임",
    "evidence": [
-    "가장 최근 후기·블로그 글: 2025-09-04 (약 15개월 전)",
+    "가장 최근 후기·블로그 글: 2026-12-12 (약 0개월 전)",
     "카카오맵에 영업시간이 등록돼 있어요.",
     "공식 인허가 자료: 인허가상 영업 중 (일치한 상호: 역전우동0410용인외대점)"
    ]
@@ -659,11 +737,24 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.3,
+  "rating_count_combined": 10.0,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 28개 · 아쉬운 말 2개 (→ ★4.6, 협찬 글 제외)"
+  ],
   "closed_days": "금",
   "weekday_close": "21:30",
+  "naver_blog": {
+   "posts_found": 78,
+   "posts_last_12m": 78,
+   "latest_post": "2026-12-12",
+   "latest_link": "https://blog.naver.com/sbiznews00/224505545358",
+   "closed_mentions": 0,
+   "group_mentions": 1,
+   "positive_posts": 28,
+   "negative_posts": 2,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -698,7 +789,7 @@
    "주차": 1
   },
   "last_review": "2026-08-17",
-  "last_blog": null,
+  "last_blog": "2024-06-19",
   "blog_summary": {},
   "mentions": {},
   "delivery_suspect": false,
@@ -749,9 +840,22 @@
   },
   "rating_combined": null,
   "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 2개 · 아쉬운 말 0개 (→ ★4.0, 협찬 글 제외)"
+  ],
   "closed_days": "",
   "weekday_close": null,
+  "naver_blog": {
+   "posts_found": 3,
+   "posts_last_12m": 0,
+   "latest_post": "2024-06-19",
+   "latest_link": "https://blog.naver.com/oosnoooy/223484268115",
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 2,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -783,7 +887,7 @@
   "menu": "우동=9000;어묵우동=10000;어묵탕=22000;어묵=10000",
   "review_keywords": {},
   "last_review": null,
-  "last_blog": "2026-10-30",
+  "last_blog": "2026-12-01",
   "blog_summary": {},
   "mentions": {},
   "delivery_suspect": false,
@@ -805,7 +909,7 @@
    "code": "active",
    "label": "영업 중으로 보임",
    "evidence": [
-    "가장 최근 후기·블로그 글: 2026-10-30 (약 2개월 전)",
+    "가장 최근 후기·블로그 글: 2026-12-01 (약 0개월 전)",
     "카카오맵에 영업시간이 등록돼 있어요.",
     "공식 인허가 자료: 인허가상 영업 중 (일치한 상호: 깡우동 모현외대지점)"
    ]
@@ -829,11 +933,24 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.4,
+  "rating_count_combined": 10.0,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 22개 · 아쉬운 말 1개 (→ ★4.7, 협찬 글 제외)"
+  ],
   "closed_days": "",
   "weekday_close": "다음 날 03:00",
+  "naver_blog": {
+   "posts_found": 37,
+   "posts_last_12m": 15,
+   "latest_post": "2026-12-01",
+   "latest_link": "https://blog.naver.com/mj_0924/224499873737",
+   "closed_mentions": 0,
+   "group_mentions": 2,
+   "positive_posts": 22,
+   "negative_posts": 1,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -873,7 +990,7 @@
    "분위기": 2
   },
   "last_review": "2023-12-20",
-  "last_blog": "2025-11-16",
+  "last_blog": "2026-12-04",
   "blog_summary": {
    "분위기": [
     "넓고 밝은 공간감"
@@ -914,10 +1031,10 @@
   "walk_route_m": 857,
   "walk_source": "kakao",
   "status": {
-   "code": "likely",
-   "label": "영업 추정 · 최근 활동 적음",
+   "code": "active",
+   "label": "영업 중으로 보임",
    "evidence": [
-    "가장 최근 후기·블로그 글: 2025-11-16 (약 13개월 전)",
+    "가장 최근 후기·블로그 글: 2026-12-04 (약 0개월 전)",
     "카카오맵에 영업시간이 등록돼 있어요.",
     "공식 인허가 자료: 인허가상 영업 중 (일치한 상호: 샤브향)"
    ]
@@ -942,11 +1059,24 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.1,
+  "rating_count_combined": 7.0,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 12개 · 아쉬운 말 2개 (→ ★4.2, 협찬 글 제외)"
+  ],
   "closed_days": "",
   "weekday_close": "22:00",
+  "naver_blog": {
+   "posts_found": 28,
+   "posts_last_12m": 22,
+   "latest_post": "2026-12-04",
+   "latest_link": "https://blog.naver.com/handsvery_04/224504066986",
+   "closed_mentions": 0,
+   "group_mentions": 2,
+   "positive_posts": 12,
+   "negative_posts": 2,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -1030,9 +1160,22 @@
   },
   "rating_combined": null,
   "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 3개 · 아쉬운 말 0개 (→ ★4.2, 협찬 글 제외)"
+  ],
   "closed_days": "",
   "weekday_close": "21:00",
+  "naver_blog": {
+   "posts_found": 3,
+   "posts_last_12m": 3,
+   "latest_post": "2026-11-28",
+   "latest_link": "https://blog.naver.com/ondo_10/224495616558",
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 3,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -1064,7 +1207,7 @@
   "menu": "갈매기살 (200g)=12000;삼겹살 (200g)=9500;벌집껍데기 (200g)=12000;갈항이 (200g)=12000",
   "review_keywords": {},
   "last_review": "2021-10-31",
-  "last_blog": "2024-10-13",
+  "last_blog": "2026-10-30",
   "blog_summary": {},
   "mentions": {
    "kind": 1
@@ -1091,10 +1234,10 @@
   "walk_route_m": 834,
   "walk_source": "kakao",
   "status": {
-   "code": "check",
-   "label": "영업 여부 확인 필요",
+   "code": "likely",
+   "label": "영업 추정 · 최근 활동 적음",
    "evidence": [
-    "가장 최근 후기·블로그 글: 2024-10-13 (약 26개월 전)",
+    "가장 최근 후기·블로그 글: 2026-10-30 (약 2개월 전)",
     "카카오맵에 영업시간이 등록돼 있지 않아요.",
     "공식 인허가 자료: 인허가상 영업 중 (일치한 상호: 외대갈매기(본점))"
    ]
@@ -1118,11 +1261,24 @@
    "method": "가장 싼 고기 1인분 × 1.3 + 식사·음료 2천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.3,
+  "rating_count_combined": 5.5,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 11개 · 아쉬운 말 0개 (→ ★4.7, 협찬 글 제외)"
+  ],
   "closed_days": "",
   "weekday_close": null,
+  "naver_blog": {
+   "posts_found": 17,
+   "posts_last_12m": 2,
+   "latest_post": "2026-10-30",
+   "latest_link": "https://blog.naver.com/morningbbang__/224459306054",
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 11,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -1162,7 +1318,8 @@
   "last_blog": "2026-11-25",
   "blog_summary": {},
   "mentions": {
-   "kind": 1
+   "kind": 1,
+   "closed": 1
   },
   "delivery_suspect": false,
   "kakao_url": "https://place.map.kakao.com/9481653",
@@ -1183,11 +1340,12 @@
   "walk_route_m": 836,
   "walk_source": "kakao",
   "status": {
-   "code": "likely",
-   "label": "영업 추정 · 최근 활동 적음",
+   "code": "check",
+   "label": "영업 여부 확인 필요",
    "evidence": [
     "가장 최근 후기·블로그 글: 2026-11-25 (약 1개월 전)",
     "카카오맵에 영업시간이 등록돼 있지 않아요.",
+    "보이는 후기·블로그 글에 '폐업·휴업·문 닫음' 같은 말이 있어요.",
     "공식 인허가 자료: 인허가상 영업 중 (일치한 상호: 치킨마루)"
    ]
   },
@@ -1212,9 +1370,22 @@
   },
   "rating_combined": null,
   "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 3개 · 아쉬운 말 0개 (→ ★4.2, 협찬 글 제외)"
+  ],
   "closed_days": "",
   "weekday_close": null,
+  "naver_blog": {
+   "posts_found": 7,
+   "posts_last_12m": 1,
+   "latest_post": "2025-12-14",
+   "latest_link": "https://blog.naver.com/10yeon20/224109682849",
+   "closed_mentions": 1,
+   "group_mentions": 2,
+   "positive_posts": 3,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -1251,7 +1422,7 @@
    "분위기": 1
   },
   "last_review": "2026-05-13",
-  "last_blog": "2024-04-22",
+  "last_blog": "2026-09-28",
   "blog_summary": {},
   "mentions": {
    "kind": 2
@@ -1281,7 +1452,7 @@
    "code": "active",
    "label": "영업 중으로 보임",
    "evidence": [
-    "가장 최근 후기·블로그 글: 2026-05-13 (약 7개월 전)",
+    "가장 최근 후기·블로그 글: 2026-09-28 (약 3개월 전)",
     "카카오맵에 영업시간이 등록돼 있어요.",
     "공식 인허가 자료: 인허가상 영업 중 (일치한 상호: 이태리식당)"
    ]
@@ -1305,11 +1476,24 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.2,
+  "rating_count_combined": 5.0,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 10개 · 아쉬운 말 0개 (→ ★4.7, 협찬 글 제외)"
+  ],
   "closed_days": "",
   "weekday_close": "21:00",
+  "naver_blog": {
+   "posts_found": 16,
+   "posts_last_12m": 1,
+   "latest_post": "2026-09-28",
+   "latest_link": "https://blog.naver.com/chzoon312/224425200666",
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 10,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -1402,11 +1586,24 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 5천~2만 원"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.3,
+  "rating_count_combined": 6.5,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 13개 · 아쉬운 말 0개 (→ ★4.7, 협찬 글 제외)"
+  ],
   "closed_days": "일",
   "weekday_close": "20:30",
+  "naver_blog": {
+   "posts_found": 27,
+   "posts_last_12m": 2,
+   "latest_post": "2026-06-07",
+   "latest_link": "https://blog.naver.com/inbok23/224308532041",
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 13,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -1448,7 +1645,7 @@
    "주차": 1
   },
   "last_review": "2026-09-10",
-  "last_blog": "2026-08-04",
+  "last_blog": "2026-12-06",
   "blog_summary": {
    "분위기": [
     "깔끔한 분위기",
@@ -1495,7 +1692,7 @@
    "code": "active",
    "label": "영업 중으로 보임",
    "evidence": [
-    "가장 최근 후기·블로그 글: 2026-09-10 (약 3개월 전)",
+    "가장 최근 후기·블로그 글: 2026-12-06 (약 0개월 전)",
     "카카오맵에 영업시간이 등록돼 있어요.",
     "공식 인허가 자료: 인허가상 영업 중 (일치한 상호: 족발예찬 용인모현점)"
    ]
@@ -1520,11 +1717,24 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.5,
+  "rating_count_combined": 10.0,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 40개 · 아쉬운 말 1개 (→ ★4.8, 협찬 글 제외)"
+  ],
   "closed_days": "",
   "weekday_close": "23:00",
+  "naver_blog": {
+   "posts_found": 46,
+   "posts_last_12m": 18,
+   "latest_post": "2026-12-06",
+   "latest_link": "https://blog.naver.com/tpwlsdltu/224505925849",
+   "closed_mentions": 0,
+   "group_mentions": 2,
+   "positive_posts": 40,
+   "negative_posts": 1,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -1558,7 +1768,7 @@
    "주차": 1
   },
   "last_review": null,
-  "last_blog": "2026-03-09",
+  "last_blog": "2026-11-11",
   "blog_summary": {},
   "mentions": {},
   "delivery_suspect": false,
@@ -1586,7 +1796,7 @@
    "code": "likely",
    "label": "영업 추정 · 최근 활동 적음",
    "evidence": [
-    "가장 최근 후기·블로그 글: 2026-03-09 (약 9개월 전)",
+    "가장 최근 후기·블로그 글: 2026-11-11 (약 1개월 전)",
     "카카오맵에 영업시간이 등록돼 있지 않아요.",
     "공식 인허가 자료: 인허가상 영업 중 (일치한 상호: 고인돌횟집)"
    ]
@@ -1610,11 +1820,24 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.2,
+  "rating_count_combined": 4.0,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 8개 · 아쉬운 말 0개 (→ ★4.6, 협찬 글 제외)"
+  ],
   "closed_days": "",
   "weekday_close": null,
+  "naver_blog": {
+   "posts_found": 17,
+   "posts_last_12m": 3,
+   "latest_post": "2026-11-11",
+   "latest_link": "https://blog.naver.com/purebliss--/224472384128",
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 8,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -1652,7 +1875,7 @@
    "주차": 1
   },
   "last_review": "2026-08-11",
-  "last_blog": "2026-11-15",
+  "last_blog": "2026-12-12",
   "blog_summary": {},
   "mentions": {
    "alcohol": 1,
@@ -1680,7 +1903,7 @@
    "code": "active",
    "label": "영업 중으로 보임",
    "evidence": [
-    "가장 최근 후기·블로그 글: 2026-11-15 (약 1개월 전)",
+    "가장 최근 후기·블로그 글: 2026-12-12 (약 0개월 전)",
     "카카오맵에 영업시간이 등록돼 있어요.",
     "공식 인허가 자료: 인허가상 영업 중 (일치한 상호: 기영이숯불두마리치킨 용인모현점)"
    ]
@@ -1704,11 +1927,24 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.4,
+  "rating_count_combined": 10.0,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 36개 · 아쉬운 말 2개 (→ ★4.7, 협찬 글 제외)"
+  ],
   "closed_days": "",
   "weekday_close": "24:00",
+  "naver_blog": {
+   "posts_found": 76,
+   "posts_last_12m": 76,
+   "latest_post": "2026-12-12",
+   "latest_link": "https://blog.naver.com/hello_jin_99/224513097210",
+   "closed_mentions": 0,
+   "group_mentions": 1,
+   "positive_posts": 36,
+   "negative_posts": 2,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -1745,7 +1981,7 @@
    "분위기": 2
   },
   "last_review": "2023-05-19",
-  "last_blog": "2026-09-03",
+  "last_blog": "2026-11-21",
   "blog_summary": {
    "분위기": [
     "편안한",
@@ -1795,7 +2031,7 @@
    "code": "active",
    "label": "영업 중으로 보임",
    "evidence": [
-    "가장 최근 후기·블로그 글: 2026-09-03 (약 3개월 전)",
+    "가장 최근 후기·블로그 글: 2026-11-21 (약 1개월 전)",
     "카카오맵에 영업시간이 등록돼 있어요.",
     "공식 인허가 자료: 인허가상 영업 중 (일치한 상호: 진성곱창)"
    ]
@@ -1822,11 +2058,24 @@
    "method": "가장 싼 고기 1인분 × 1.3 + 식사·음료 2천 원으로 계산",
    "band": "2만 원 초과"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.5,
+  "rating_count_combined": 10.0,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 30개 · 아쉬운 말 0개 (→ ★4.9, 협찬 글 제외)"
+  ],
   "closed_days": "일",
   "weekday_close": "22:00",
+  "naver_blog": {
+   "posts_found": 42,
+   "posts_last_12m": 8,
+   "latest_post": "2026-11-21",
+   "latest_link": "https://blog.naver.com/ithopehi/224486400079",
+   "closed_mentions": 0,
+   "group_mentions": 1,
+   "positive_posts": 30,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -1858,7 +2107,7 @@
   "menu": "고추장레드크런치=24000;고추장레드크런치 반반=24000;대파 간장 치킨=24000;대파 간장 치킨 반반=25000",
   "review_keywords": {},
   "last_review": "2026-07-02",
-  "last_blog": "2026-11-15",
+  "last_blog": "2026-11-23",
   "blog_summary": {},
   "mentions": {},
   "delivery_suspect": false,
@@ -1880,7 +2129,7 @@
    "code": "active",
    "label": "영업 중으로 보임",
    "evidence": [
-    "가장 최근 후기·블로그 글: 2026-11-15 (약 1개월 전)",
+    "가장 최근 후기·블로그 글: 2026-11-23 (약 1개월 전)",
     "카카오맵에 영업시간이 등록돼 있어요.",
     "공식 인허가 자료: 인허가상 영업 중 (일치한 상호: 노랑통닭(용인모현점))"
    ]
@@ -1904,11 +2153,24 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.1,
+  "rating_count_combined": 3.5,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 7개 · 아쉬운 말 0개 (→ ★4.6, 협찬 글 제외)"
+  ],
   "closed_days": "",
   "weekday_close": "24:00",
+  "naver_blog": {
+   "posts_found": 24,
+   "posts_last_12m": 16,
+   "latest_post": "2026-11-23",
+   "latest_link": "https://blog.naver.com/em_eee/224488402943",
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 7,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -1991,6 +2253,17 @@
   "rating_sources": [],
   "closed_days": "",
   "weekday_close": "24:00",
+  "naver_blog": {
+   "posts_found": 0,
+   "posts_last_12m": 0,
+   "latest_post": null,
+   "latest_link": null,
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 0,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -2029,7 +2302,7 @@
    "분위기": 1
   },
   "last_review": "2025-03-22",
-  "last_blog": "2026-06-10",
+  "last_blog": "2026-12-12",
   "blog_summary": {
    "분위기": [
     "깔끔한"
@@ -2081,7 +2354,7 @@
    "code": "active",
    "label": "영업 중으로 보임",
    "evidence": [
-    "가장 최근 후기·블로그 글: 2026-06-10 (약 6개월 전)",
+    "가장 최근 후기·블로그 글: 2026-12-12 (약 0개월 전)",
     "카카오맵에 영업시간이 등록돼 있어요.",
     "공식 인허가 자료: 인허가상 영업 중 (일치한 상호: 왕십리야채곱창)"
    ]
@@ -2107,11 +2380,24 @@
    "method": "가장 싼 고기 1인분 × 1.3 + 식사·음료 2천 원으로 계산",
    "band": "1만 5천~2만 원"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.5,
+  "rating_count_combined": 10.0,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 41개 · 아쉬운 말 1개 (→ ★4.8, 협찬 글 제외)"
+  ],
   "closed_days": "토",
   "weekday_close": "23:00",
+  "naver_blog": {
+   "posts_found": 45,
+   "posts_last_12m": 45,
+   "latest_post": "2026-12-12",
+   "latest_link": "https://blog.naver.com/93_112/224513698750",
+   "closed_mentions": 0,
+   "group_mentions": 7,
+   "positive_posts": 41,
+   "negative_posts": 1,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -2202,11 +2488,24 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.4,
+  "rating_count_combined": 10.0,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 27개 · 아쉬운 말 1개 (→ ★4.7, 협찬 글 제외)"
+  ],
   "closed_days": "일",
   "weekday_close": "23:00",
+  "naver_blog": {
+   "posts_found": 53,
+   "posts_last_12m": 5,
+   "latest_post": "2026-07-05",
+   "latest_link": "https://blog.naver.com/yjhan1196/224337355843",
+   "closed_mentions": 0,
+   "group_mentions": 2,
+   "positive_posts": 27,
+   "negative_posts": 1,
+   "ad_posts": 1
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -2243,7 +2542,7 @@
    "분위기": 1
   },
   "last_review": "2026-11-24",
-  "last_blog": "2025-12-20",
+  "last_blog": "2026-12-10",
   "blog_summary": {},
   "mentions": {
    "kind": 3
@@ -2270,7 +2569,7 @@
    "code": "active",
    "label": "영업 중으로 보임",
    "evidence": [
-    "가장 최근 후기·블로그 글: 2026-11-24 (약 1개월 전)",
+    "가장 최근 후기·블로그 글: 2026-12-10 (약 0개월 전)",
     "카카오맵에 영업시간이 등록돼 있어요.",
     "공식 인허가 자료: 인허가상 영업 중 (일치한 상호: 맘스터치 용인모현점)"
    ]
@@ -2296,9 +2595,22 @@
   },
   "rating_combined": null,
   "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 3개 · 아쉬운 말 0개 (→ ★4.2, 협찬 글 제외)"
+  ],
   "closed_days": "",
   "weekday_close": "22:00",
+  "naver_blog": {
+   "posts_found": 9,
+   "posts_last_12m": 9,
+   "latest_post": "2026-12-10",
+   "latest_link": "https://blog.naver.com/simjunbo12/224511441836",
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 3,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -2406,11 +2718,24 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.4,
+  "rating_count_combined": 10.0,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 19개 · 아쉬운 말 1개 (→ ★4.6, 협찬 글 제외)"
+  ],
   "closed_days": "일",
   "weekday_close": "21:00",
+  "naver_blog": {
+   "posts_found": 22,
+   "posts_last_12m": 22,
+   "latest_post": "2026-12-11",
+   "latest_link": "https://blog.naver.com/legit23/224512243296",
+   "closed_mentions": 0,
+   "group_mentions": 2,
+   "positive_posts": 19,
+   "negative_posts": 1,
+   "ad_posts": 1
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -2495,6 +2820,17 @@
   "rating_sources": [],
   "closed_days": "",
   "weekday_close": "21:30",
+  "naver_blog": {
+   "posts_found": 0,
+   "posts_last_12m": 0,
+   "latest_post": null,
+   "latest_link": null,
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 0,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -2584,9 +2920,22 @@
   },
   "rating_combined": null,
   "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 2개 · 아쉬운 말 0개 (→ ★4.0, 협찬 글 제외)"
+  ],
   "closed_days": "월",
   "weekday_close": "21:00",
+  "naver_blog": {
+   "posts_found": 4,
+   "posts_last_12m": 4,
+   "latest_post": "2026-10-18",
+   "latest_link": "https://blog.naver.com/dhqhfka274/224445656002",
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 2,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -2666,11 +3015,24 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 3.9,
+  "rating_count_combined": 3.5,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 6개 · 아쉬운 말 1개 (→ ★4.1, 협찬 글 제외)"
+  ],
   "closed_days": "일",
   "weekday_close": "20:30",
+  "naver_blog": {
+   "posts_found": 14,
+   "posts_last_12m": 2,
+   "latest_post": "2026-11-23",
+   "latest_link": "https://nowgnoy.tistory.com/10498",
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 6,
+   "negative_posts": 1,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -2782,6 +3144,17 @@
   "rating_sources": [],
   "closed_days": "",
   "weekday_close": "23:00",
+  "naver_blog": {
+   "posts_found": 0,
+   "posts_last_12m": 0,
+   "latest_post": null,
+   "latest_link": null,
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 0,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -2893,11 +3266,24 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.4,
+  "rating_count_combined": 10.0,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 29개 · 아쉬운 말 1개 (→ ★4.8, 협찬 글 제외)"
+  ],
   "closed_days": "",
   "weekday_close": "21:00",
+  "naver_blog": {
+   "posts_found": 37,
+   "posts_last_12m": 32,
+   "latest_post": "2026-12-08",
+   "latest_link": "https://blog.naver.com/chloepark472/224508064293",
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 29,
+   "negative_posts": 1,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -2935,7 +3321,7 @@
    "주차": 2
   },
   "last_review": "2026-04-10",
-  "last_blog": "2026-07-20",
+  "last_blog": "2026-12-12",
   "blog_summary": {
    "분위기": [
     "넓은 공간감",
@@ -2982,7 +3368,7 @@
    "code": "active",
    "label": "영업 중으로 보임",
    "evidence": [
-    "가장 최근 후기·블로그 글: 2026-07-20 (약 5개월 전)",
+    "가장 최근 후기·블로그 글: 2026-12-12 (약 0개월 전)",
     "카카오맵에 영업시간이 등록돼 있어요.",
     "공식 인허가 자료: 인허가상 영업 중 (일치한 상호: 설빙 용인모현점)"
    ]
@@ -3006,11 +3392,24 @@
    "method": "간식·디저트 메뉴 가격 중앙값",
    "band": "1만 원 이하"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.5,
+  "rating_count_combined": 10.0,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 50개 · 아쉬운 말 0개 (→ ★4.9, 협찬 글 제외)"
+  ],
   "closed_days": "",
   "weekday_close": "22:00",
+  "naver_blog": {
+   "posts_found": 84,
+   "posts_last_12m": 84,
+   "latest_post": "2026-12-12",
+   "latest_link": "https://blog.naver.com/gkssk4827/224513528917",
+   "closed_mentions": 0,
+   "group_mentions": 6,
+   "positive_posts": 50,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -3042,7 +3441,7 @@
   "menu": null,
   "review_keywords": {},
   "last_review": "2026-07-27",
-  "last_blog": "2026-11-28",
+  "last_blog": "2026-12-12",
   "blog_summary": {
    "분위기": [
     "따뜻한 분위기",
@@ -3088,7 +3487,7 @@
    "code": "active",
    "label": "영업 중으로 보임",
    "evidence": [
-    "가장 최근 후기·블로그 글: 2026-11-28 (약 1개월 전)",
+    "가장 최근 후기·블로그 글: 2026-12-12 (약 0개월 전)",
     "카카오맵에 영업시간이 등록돼 있어요.",
     "공식 인허가 자료: 인허가상 영업 중 (일치한 상호: 옛날경성순대국 용인외대점)"
    ]
@@ -3112,11 +3511,24 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.5,
+  "rating_count_combined": 10.0,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 78개 · 아쉬운 말 2개 (→ ★4.9, 협찬 글 제외)"
+  ],
   "closed_days": "",
   "weekday_close": "22:00",
+  "naver_blog": {
+   "posts_found": 88,
+   "posts_last_12m": 88,
+   "latest_post": "2026-12-12",
+   "latest_link": "https://blog.naver.com/decalcom/224513473235",
+   "closed_mentions": 0,
+   "group_mentions": 3,
+   "positive_posts": 78,
+   "negative_posts": 2,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -3154,7 +3566,7 @@
    "주차": 2
   },
   "last_review": "2026-09-20",
-  "last_blog": "2026-11-17",
+  "last_blog": "2026-12-04",
   "blog_summary": {},
   "mentions": {
    "room": 1,
@@ -3181,7 +3593,7 @@
    "code": "active",
    "label": "영업 중으로 보임",
    "evidence": [
-    "가장 최근 후기·블로그 글: 2026-11-17 (약 1개월 전)",
+    "가장 최근 후기·블로그 글: 2026-12-04 (약 0개월 전)",
     "카카오맵에 영업시간이 등록돼 있어요.",
     "공식 인허가 자료: 인허가상 영업 중 (일치한 상호: 육본향)"
    ]
@@ -3207,9 +3619,22 @@
   },
   "rating_combined": null,
   "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 5개 · 아쉬운 말 0개 (→ ★4.4, 협찬 글 제외)"
+  ],
   "closed_days": "일",
   "weekday_close": "23:00",
+  "naver_blog": {
+   "posts_found": 7,
+   "posts_last_12m": 6,
+   "latest_post": "2026-12-04",
+   "latest_link": "https://blog.naver.com/kkh102938/224504240214",
+   "closed_mentions": 0,
+   "group_mentions": 1,
+   "positive_posts": 5,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -3243,7 +3668,7 @@
    "맛": 1
   },
   "last_review": "2026-04-24",
-  "last_blog": null,
+  "last_blog": "2026-12-12",
   "blog_summary": {},
   "mentions": {},
   "delivery_suspect": false,
@@ -3269,7 +3694,7 @@
    "code": "active",
    "label": "영업 중으로 보임",
    "evidence": [
-    "가장 최근 후기·블로그 글: 2026-04-24 (약 8개월 전)",
+    "가장 최근 후기·블로그 글: 2026-12-12 (약 0개월 전)",
     "카카오맵에 영업시간이 등록돼 있어요.",
     "공식 인허가 자료: 인허가상 영업 중 (일치한 상호: 불닭발동대문엽기떡볶이모현점)"
    ]
@@ -3293,11 +3718,24 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.4,
+  "rating_count_combined": 10.0,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 31개 · 아쉬운 말 1개 (→ ★4.8, 협찬 글 제외)"
+  ],
   "closed_days": "",
   "weekday_close": "21:15",
+  "naver_blog": {
+   "posts_found": 93,
+   "posts_last_12m": 93,
+   "latest_post": "2026-12-12",
+   "latest_link": "https://blog.naver.com/jmh1619/224512573727",
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 31,
+   "negative_posts": 1,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -3334,10 +3772,11 @@
    "분위기": 1
   },
   "last_review": "2025-12-31",
-  "last_blog": "2025-03-11",
+  "last_blog": "2026-04-02",
   "blog_summary": {},
   "mentions": {
-   "kind": 1
+   "kind": 1,
+   "closed": 1
   },
   "delivery_suspect": false,
   "kakao_url": "https://place.map.kakao.com/927011013",
@@ -3359,11 +3798,12 @@
   "walk_route_m": 1039,
   "walk_source": "kakao",
   "status": {
-   "code": "active",
-   "label": "영업 중으로 보임",
+   "code": "check",
+   "label": "영업 여부 확인 필요",
    "evidence": [
-    "가장 최근 후기·블로그 글: 2025-12-31 (약 12개월 전)",
+    "가장 최근 후기·블로그 글: 2026-04-02 (약 8개월 전)",
     "카카오맵에 영업시간이 등록돼 있어요.",
+    "보이는 후기·블로그 글에 '폐업·휴업·문 닫음' 같은 말이 있어요.",
     "공식 인허가 자료: 인허가상 영업 중 (일치한 상호: 피자보이)"
    ]
   },
@@ -3388,9 +3828,22 @@
   },
   "rating_combined": null,
   "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 5개 · 아쉬운 말 0개 (→ ★4.4, 협찬 글 제외)"
+  ],
   "closed_days": "",
   "weekday_close": "23:00",
+  "naver_blog": {
+   "posts_found": 16,
+   "posts_last_12m": 2,
+   "latest_post": "2026-04-02",
+   "latest_link": "https://blog.naver.com/rubyk6429/224237647966",
+   "closed_mentions": 1,
+   "group_mentions": 0,
+   "positive_posts": 5,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -3498,11 +3951,24 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.5,
+  "rating_count_combined": 10.0,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 42개 · 아쉬운 말 0개 (→ ★4.9, 협찬 글 제외)"
+  ],
   "closed_days": "일",
   "weekday_close": "19:30",
+  "naver_blog": {
+   "posts_found": 63,
+   "posts_last_12m": 18,
+   "latest_post": "2026-11-23",
+   "latest_link": "https://blog.naver.com/love77279/224487472882",
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 42,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -3544,7 +4010,7 @@
    "분위기": 2
   },
   "last_review": "2025-11-18",
-  "last_blog": "2026-09-25",
+  "last_blog": "2026-11-25",
   "blog_summary": {
    "분위기": [
     "청결한"
@@ -3568,7 +4034,8 @@
    "group": 6,
    "spacious": 2,
    "cramped": 1,
-   "kind": 1
+   "kind": 1,
+   "closed": 1
   },
   "delivery_suspect": false,
   "kakao_url": "https://place.map.kakao.com/1518575461",
@@ -3588,11 +4055,12 @@
   "walk_route_m": 1597,
   "walk_source": "kakao",
   "status": {
-   "code": "active",
-   "label": "영업 중으로 보임",
+   "code": "check",
+   "label": "영업 여부 확인 필요",
    "evidence": [
-    "가장 최근 후기·블로그 글: 2026-09-25 (약 3개월 전)",
+    "가장 최근 후기·블로그 글: 2026-11-25 (약 1개월 전)",
     "카카오맵에 영업시간이 등록돼 있어요.",
+    "보이는 후기·블로그 글에 '폐업·휴업·문 닫음' 같은 말이 있어요.",
     "공식 인허가 자료: 인허가상 영업 중 (일치한 상호: 삼부자생고기)"
    ]
   },
@@ -3617,11 +4085,24 @@
    "method": "가장 싼 고기 1인분 × 1.3 + 식사·음료 2천 원으로 계산",
    "band": "1만 5천~2만 원"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.5,
+  "rating_count_combined": 10.0,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 65개 · 아쉬운 말 1개 (→ ★4.9, 협찬 글 제외)"
+  ],
   "closed_days": "",
   "weekday_close": "22:00",
+  "naver_blog": {
+   "posts_found": 96,
+   "posts_last_12m": 13,
+   "latest_post": "2026-11-25",
+   "latest_link": "https://blog.naver.com/lsuman222/224491488764",
+   "closed_mentions": 1,
+   "group_mentions": 4,
+   "positive_posts": 65,
+   "negative_posts": 1,
+   "ad_posts": 22
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -3659,7 +4140,7 @@
    "분위기": 2
   },
   "last_review": "2024-09-24",
-  "last_blog": "2026-07-21",
+  "last_blog": "2026-11-25",
   "blog_summary": {},
   "mentions": {
    "alcohol": 1,
@@ -3686,7 +4167,7 @@
    "code": "active",
    "label": "영업 중으로 보임",
    "evidence": [
-    "가장 최근 후기·블로그 글: 2026-07-21 (약 5개월 전)",
+    "가장 최근 후기·블로그 글: 2026-11-25 (약 1개월 전)",
     "카카오맵에 영업시간이 등록돼 있어요.",
     "공식 인허가 자료: 인허가상 영업 중 (일치한 상호: 고향촌)"
    ]
@@ -3712,9 +4193,22 @@
   },
   "rating_combined": null,
   "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 3개 · 아쉬운 말 0개 (→ ★4.2, 협찬 글 제외)"
+  ],
   "closed_days": "",
   "weekday_close": "22:00",
+  "naver_blog": {
+   "posts_found": 5,
+   "posts_last_12m": 5,
+   "latest_post": "2026-11-25",
+   "latest_link": "https://blog.naver.com/lsuman222/224491488764",
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 3,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -3746,7 +4240,7 @@
   "menu": "뼈해장국=9000;순대국=9000;뚝배기불고기=9000;황태콩나물해장국=8000",
   "review_keywords": {},
   "last_review": null,
-  "last_blog": "2024-09-02",
+  "last_blog": "2026-12-07",
   "blog_summary": {},
   "mentions": {
    "group": 1,
@@ -3770,10 +4264,10 @@
   "walk_route_m": 1100,
   "walk_source": "kakao",
   "status": {
-   "code": "check",
-   "label": "영업 여부 확인 필요",
+   "code": "active",
+   "label": "영업 중으로 보임",
    "evidence": [
-    "가장 최근 후기·블로그 글: 2024-09-02 (약 27개월 전)",
+    "가장 최근 후기·블로그 글: 2026-12-07 (약 0개월 전)",
     "카카오맵에 영업시간이 등록돼 있어요.",
     "공식 인허가 자료: 인허가상 영업 중 (일치한 상호: 뼈해장국 순대국집)"
    ]
@@ -3797,11 +4291,24 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.5,
+  "rating_count_combined": 10.0,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 58개 · 아쉬운 말 1개 (→ ★4.9, 협찬 글 제외)"
+  ],
   "closed_days": "",
   "weekday_close": "22:00",
+  "naver_blog": {
+   "posts_found": 80,
+   "posts_last_12m": 80,
+   "latest_post": "2026-12-07",
+   "latest_link": "https://blog.naver.com/redbluetree/224507799256",
+   "closed_mentions": 0,
+   "group_mentions": 2,
+   "positive_posts": 58,
+   "negative_posts": 1,
+   "ad_posts": 1
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -3839,7 +4346,7 @@
    "분위기": 1
   },
   "last_review": "2024-11-18",
-  "last_blog": "2025-06-08",
+  "last_blog": "2026-12-12",
   "blog_summary": {
    "분위기": [
     "편안한 분위기",
@@ -3878,10 +4385,10 @@
   "walk_route_m": 1099,
   "walk_source": "kakao",
   "status": {
-   "code": "likely",
-   "label": "영업 추정 · 최근 활동 적음",
+   "code": "active",
+   "label": "영업 중으로 보임",
    "evidence": [
-    "가장 최근 후기·블로그 글: 2025-06-08 (약 18개월 전)",
+    "가장 최근 후기·블로그 글: 2026-12-12 (약 0개월 전)",
     "카카오맵에 영업시간이 등록돼 있어요."
    ]
   },
@@ -3905,11 +4412,24 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.5,
+  "rating_count_combined": 10.0,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 94개 · 아쉬운 말 1개 (→ ★4.9, 협찬 글 제외)"
+  ],
   "closed_days": "일",
   "weekday_close": "23:00",
+  "naver_blog": {
+   "posts_found": 95,
+   "posts_last_12m": 95,
+   "latest_post": "2026-12-12",
+   "latest_link": "https://blog.naver.com/hstire_/224513476126",
+   "closed_mentions": 0,
+   "group_mentions": 7,
+   "positive_posts": 94,
+   "negative_posts": 1,
+   "ad_posts": 0
+  },
   "meat": false
  },
  {
@@ -3928,7 +4448,7 @@
    "분위기": 1
   },
   "last_review": "2026-06-02",
-  "last_blog": "2026-05-19",
+  "last_blog": "2026-11-03",
   "blog_summary": {},
   "mentions": {
    "cramped": 1,
@@ -3956,7 +4476,7 @@
    "code": "active",
    "label": "영업 중으로 보임",
    "evidence": [
-    "가장 최근 후기·블로그 글: 2026-06-02 (약 6개월 전)",
+    "가장 최근 후기·블로그 글: 2026-11-03 (약 1개월 전)",
     "카카오맵에 영업시간이 등록돼 있어요.",
     "공식 인허가 자료: 인허가상 영업 중 (일치한 상호: 로뎀식당)"
    ]
@@ -3982,9 +4502,22 @@
   },
   "rating_combined": null,
   "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 1개 · 아쉬운 말 0개 (→ ★3.7, 협찬 글 제외)"
+  ],
   "closed_days": "일",
   "weekday_close": "21:00",
+  "naver_blog": {
+   "posts_found": 1,
+   "posts_last_12m": 1,
+   "latest_post": "2026-11-03",
+   "latest_link": "https://blog.naver.com/kdspmj12/224463796554",
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 1,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -4069,9 +4602,22 @@
   },
   "rating_combined": null,
   "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 4개 · 아쉬운 말 0개 (→ ★4.3, 협찬 글 제외)"
+  ],
   "closed_days": "",
   "weekday_close": "다음 날 03:00",
+  "naver_blog": {
+   "posts_found": 9,
+   "posts_last_12m": 8,
+   "latest_post": "2026-11-18",
+   "latest_link": "https://blog.naver.com/joah_09/224482274859",
+   "closed_mentions": 0,
+   "group_mentions": 1,
+   "positive_posts": 4,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -4130,7 +4676,8 @@
   },
   "mentions": {
    "alcohol": 1,
-   "kind": 6
+   "kind": 6,
+   "closed": 1
   },
   "delivery_suspect": false,
   "kakao_url": "https://place.map.kakao.com/1245898045",
@@ -4152,11 +4699,12 @@
   "walk_route_m": 1098,
   "walk_source": "kakao",
   "status": {
-   "code": "active",
-   "label": "영업 중으로 보임",
+   "code": "check",
+   "label": "영업 여부 확인 필요",
    "evidence": [
     "가장 최근 후기·블로그 글: 2026-12-04 (약 0개월 전)",
     "카카오맵에 영업시간이 등록돼 있어요.",
+    "보이는 후기·블로그 글에 '폐업·휴업·문 닫음' 같은 말이 있어요.",
     "공식 인허가 자료: 인허가상 영업 중 (일치한 상호: 리오(Rio Burrito))"
    ]
   },
@@ -4180,11 +4728,24 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.5,
+  "rating_count_combined": 10.0,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 55개 · 아쉬운 말 1개 (→ ★4.9, 협찬 글 제외)"
+  ],
   "closed_days": "토",
   "weekday_close": "19:30",
+  "naver_blog": {
+   "posts_found": 81,
+   "posts_last_12m": 16,
+   "latest_post": "2026-12-04",
+   "latest_link": "https://blog.naver.com/dpwl322/224504520774",
+   "closed_mentions": 1,
+   "group_mentions": 0,
+   "positive_posts": 55,
+   "negative_posts": 1,
+   "ad_posts": 0
+  },
   "same_building_adult": [
    {
     "name": "채플린유흥주점",
@@ -4280,11 +4841,24 @@
    "method": "1인 비용을 어림할 메뉴가 없음",
    "band": "가격 정보 부족"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.1,
+  "rating_count_combined": 3.0,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 6개 · 아쉬운 말 0개 (→ ★4.5, 협찬 글 제외)"
+  ],
   "closed_days": "일",
   "weekday_close": "20:00",
+  "naver_blog": {
+   "posts_found": 6,
+   "posts_last_12m": 6,
+   "latest_post": "2026-07-09",
+   "latest_link": "https://blog.naver.com/a1030am/224340519358",
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 6,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
   "same_building_adult": [
    {
     "name": "채플린유흥주점",
@@ -4323,7 +4897,7 @@
   "menu": "시원하냉=9000;비냉=9000;불타오르냉=9500;혼자먹냉=12000",
   "review_keywords": {},
   "last_review": null,
-  "last_blog": null,
+  "last_blog": "2026-12-12",
   "blog_summary": {},
   "mentions": {},
   "delivery_suspect": true,
@@ -4347,10 +4921,11 @@
   "walk_source": "kakao",
   "status": {
    "code": "check",
-   "label": "영업 여부 확인 필요",
+   "label": "지도에서 내려감 · 확인 필요",
    "evidence": [
-    "최근 후기·블로그 글을 찾지 못했어요.",
-    "카카오맵에 영업시간이 등록돼 있어요."
+    "가장 최근 후기·블로그 글: 2026-12-12 (약 0개월 전)",
+    "카카오맵에 영업시간이 등록돼 있어요.",
+    "다시 확인했을 때 카카오맵에서 찾을 수 없었어요."
    ]
   },
   "capacity": {
@@ -4372,11 +4947,24 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.5,
+  "rating_count_combined": 10.0,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 79개 · 아쉬운 말 1개 (→ ★4.9, 협찬 글 제외)"
+  ],
   "closed_days": "",
   "weekday_close": "11:50",
+  "naver_blog": {
+   "posts_found": 88,
+   "posts_last_12m": 88,
+   "latest_post": "2026-12-12",
+   "latest_link": "https://blog.naver.com/gkssk4827/224513528917",
+   "closed_mentions": 0,
+   "group_mentions": 13,
+   "positive_posts": 79,
+   "negative_posts": 1,
+   "ad_posts": 0
+  },
   "meat": false
  },
  {
@@ -4398,7 +4986,7 @@
    "주차": 3
   },
   "last_review": "2026-11-11",
-  "last_blog": "2026-05-07",
+  "last_blog": "2026-12-12",
   "blog_summary": {
    "분위기": [
     "레트로 느낌",
@@ -4446,7 +5034,7 @@
    "code": "active",
    "label": "영업 중으로 보임",
    "evidence": [
-    "가장 최근 후기·블로그 글: 2026-11-11 (약 1개월 전)",
+    "가장 최근 후기·블로그 글: 2026-12-12 (약 0개월 전)",
     "카카오맵에 영업시간이 등록돼 있어요.",
     "공식 인허가 자료: 인허가상 영업 중 (일치한 상호: 백채김치찌개용인외대점)"
    ]
@@ -4470,11 +5058,24 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.5,
+  "rating_count_combined": 10.0,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 43개 · 아쉬운 말 1개 (→ ★4.8, 협찬 글 제외)"
+  ],
   "closed_days": "",
   "weekday_close": "23:00",
+  "naver_blog": {
+   "posts_found": 57,
+   "posts_last_12m": 57,
+   "latest_post": "2026-12-12",
+   "latest_link": "https://blog.naver.com/drunken_ingchanae/224513622373",
+   "closed_mentions": 0,
+   "group_mentions": 2,
+   "positive_posts": 43,
+   "negative_posts": 1,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -4512,7 +5113,7 @@
    "주차": 1
   },
   "last_review": "2026-07-05",
-  "last_blog": "2025-08-20",
+  "last_blog": "2026-05-19",
   "blog_summary": {},
   "mentions": {
    "spacious": 1,
@@ -4565,11 +5166,24 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.1,
+  "rating_count_combined": 3.5,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 7개 · 아쉬운 말 0개 (→ ★4.6, 협찬 글 제외)"
+  ],
   "closed_days": "",
   "weekday_close": "24:00",
+  "naver_blog": {
+   "posts_found": 12,
+   "posts_last_12m": 2,
+   "latest_post": "2026-05-19",
+   "latest_link": "https://blog.naver.com/dpwls2891/224290217792",
+   "closed_mentions": 0,
+   "group_mentions": 2,
+   "positive_posts": 7,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -4601,7 +5215,7 @@
   "menu": null,
   "review_keywords": {},
   "last_review": "2023-05-03",
-  "last_blog": null,
+  "last_blog": "2026-12-11",
   "blog_summary": {},
   "mentions": {},
   "delivery_suspect": false,
@@ -4624,10 +5238,10 @@
   "walk_route_m": 1178,
   "walk_source": "kakao",
   "status": {
-   "code": "check",
-   "label": "영업 여부 확인 필요",
+   "code": "active",
+   "label": "영업 중으로 보임",
    "evidence": [
-    "가장 최근 후기·블로그 글: 2023-05-03 (약 43개월 전)",
+    "가장 최근 후기·블로그 글: 2026-12-11 (약 0개월 전)",
     "카카오맵에 영업시간이 등록돼 있어요."
    ]
   },
@@ -4652,9 +5266,22 @@
   },
   "rating_combined": null,
   "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 2개 · 아쉬운 말 0개 (→ ★4.0, 협찬 글 제외)"
+  ],
   "closed_days": "일",
   "weekday_close": "21:30",
+  "naver_blog": {
+   "posts_found": 2,
+   "posts_last_12m": 2,
+   "latest_post": "2026-12-11",
+   "latest_link": "https://blog.naver.com/dailyna_42/224512545084",
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 2,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
   "meat": true
  },
  {
@@ -4674,7 +5301,7 @@
    "주차": 2
   },
   "last_review": "2026-12-11",
-  "last_blog": "2026-08-30",
+  "last_blog": "2026-12-12",
   "blog_summary": {
    "분위기": [
     "깔끔한",
@@ -4722,7 +5349,7 @@
    "code": "active",
    "label": "영업 중으로 보임",
    "evidence": [
-    "가장 최근 후기·블로그 글: 2026-12-11 (약 0개월 전)",
+    "가장 최근 후기·블로그 글: 2026-12-12 (약 0개월 전)",
     "카카오맵에 영업시간이 등록돼 있어요.",
     "공식 인허가 자료: 인허가상 영업 중 (일치한 상호: 육회바른연어(모현점))"
    ]
@@ -4746,11 +5373,24 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.4,
+  "rating_count_combined": 10.0,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 25개 · 아쉬운 말 1개 (→ ★4.7, 협찬 글 제외)"
+  ],
   "closed_days": "",
   "weekday_close": "다음 날 01:00",
+  "naver_blog": {
+   "posts_found": 46,
+   "posts_last_12m": 46,
+   "latest_post": "2026-12-12",
+   "latest_link": "https://blog.naver.com/emilie47/224513715433",
+   "closed_mentions": 0,
+   "group_mentions": 1,
+   "positive_posts": 25,
+   "negative_posts": 1,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -4785,7 +5425,7 @@
    "친절": 1
   },
   "last_review": "2025-11-18",
-  "last_blog": "2026-11-15",
+  "last_blog": "2026-12-12",
   "blog_summary": {},
   "mentions": {
    "alcohol": 1,
@@ -4817,7 +5457,7 @@
    "code": "active",
    "label": "영업 중으로 보임",
    "evidence": [
-    "가장 최근 후기·블로그 글: 2026-11-15 (약 1개월 전)",
+    "가장 최근 후기·블로그 글: 2026-12-12 (약 0개월 전)",
     "카카오맵에 영업시간이 등록돼 있어요.",
     "공식 인허가 자료: 인허가상 영업 중 (일치한 상호: 교촌치킨용인모현점)"
    ]
@@ -4841,11 +5481,24 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.5,
+  "rating_count_combined": 9.5,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 19개 · 아쉬운 말 0개 (→ ★4.8, 협찬 글 제외)"
+  ],
   "closed_days": "",
   "weekday_close": "24:00",
+  "naver_blog": {
+   "posts_found": 39,
+   "posts_last_12m": 21,
+   "latest_post": "2026-12-12",
+   "latest_link": "https://blog.naver.com/asobi_mohyeonhyundai/224513688121",
+   "closed_mentions": 0,
+   "group_mentions": 2,
+   "positive_posts": 19,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -4882,7 +5535,7 @@
    "분위기": 1
   },
   "last_review": "2025-08-08",
-  "last_blog": "2025-12-14",
+  "last_blog": "2026-10-27",
   "blog_summary": {},
   "mentions": {
    "spacious": 1,
@@ -4911,7 +5564,7 @@
    "code": "active",
    "label": "영업 중으로 보임",
    "evidence": [
-    "가장 최근 후기·블로그 글: 2025-12-14 (약 12개월 전)",
+    "가장 최근 후기·블로그 글: 2026-10-27 (약 2개월 전)",
     "카카오맵에 영업시간이 등록돼 있어요.",
     "공식 인허가 자료: 인허가상 영업 중 (일치한 상호: 모현각)"
    ]
@@ -4935,11 +5588,24 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.3,
+  "rating_count_combined": 8.0,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 15개 · 아쉬운 말 1개 (→ ★4.6, 협찬 글 제외)"
+  ],
   "closed_days": "",
   "weekday_close": "20:00",
+  "naver_blog": {
+   "posts_found": 31,
+   "posts_last_12m": 7,
+   "latest_post": "2026-10-27",
+   "latest_link": "https://blog.naver.com/kjin9106/224453140783",
+   "closed_mentions": 0,
+   "group_mentions": 2,
+   "positive_posts": 15,
+   "negative_posts": 1,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -5054,11 +5720,24 @@
    "method": "가장 싼 고기 1인분 × 1.3 + 식사·음료 2천 원으로 계산",
    "band": "1만 5천~2만 원"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.4,
+  "rating_count_combined": 10.0,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 41개 · 아쉬운 말 3개 (→ ★4.7, 협찬 글 제외)"
+  ],
   "closed_days": "",
   "weekday_close": "다음 날 01:00",
+  "naver_blog": {
+   "posts_found": 58,
+   "posts_last_12m": 18,
+   "latest_post": "2026-10-23",
+   "latest_link": "https://blog.naver.com/sianhajin/224451563230",
+   "closed_mentions": 0,
+   "group_mentions": 3,
+   "positive_posts": 41,
+   "negative_posts": 3,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -5149,6 +5828,17 @@
   "rating_sources": [],
   "closed_days": "일",
   "weekday_close": "21:30",
+  "naver_blog": {
+   "posts_found": 0,
+   "posts_last_12m": 0,
+   "latest_post": null,
+   "latest_link": null,
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 0,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -5180,9 +5870,11 @@
   "menu": "맵닭(2~3인분)=19000;신전떡볶이=4500;치즈떡볶이=6500;로제떡볶이=6500",
   "review_keywords": {},
   "last_review": "2026-08-11",
-  "last_blog": null,
+  "last_blog": "2026-12-02",
   "blog_summary": {},
-  "mentions": {},
+  "mentions": {
+   "closed": 2
+  },
   "delivery_suspect": false,
   "kakao_url": "https://place.map.kakao.com/814055467",
   "source": "discovered",
@@ -5202,11 +5894,12 @@
   "walk_route_m": 1216,
   "walk_source": "kakao",
   "status": {
-   "code": "active",
-   "label": "영업 중으로 보임",
+   "code": "check",
+   "label": "영업 여부 확인 필요",
    "evidence": [
-    "가장 최근 후기·블로그 글: 2026-08-11 (약 4개월 전)",
+    "가장 최근 후기·블로그 글: 2026-12-02 (약 0개월 전)",
     "카카오맵에 영업시간이 등록돼 있어요.",
+    "보이는 후기·블로그 글에 '폐업·휴업·문 닫음' 같은 말이 있어요.",
     "공식 인허가 자료: 인허가상 영업 중 (일치한 상호: 신전떡볶이(용인모현점))"
    ]
   },
@@ -5229,11 +5922,24 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.5,
+  "rating_count_combined": 10.0,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 33개 · 아쉬운 말 0개 (→ ★4.9, 협찬 글 제외)"
+  ],
   "closed_days": "",
   "weekday_close": "21:00",
+  "naver_blog": {
+   "posts_found": 60,
+   "posts_last_12m": 7,
+   "latest_post": "2026-12-02",
+   "latest_link": "https://blog.naver.com/bonacamp_/224501469775",
+   "closed_mentions": 2,
+   "group_mentions": 1,
+   "positive_posts": 33,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -5265,7 +5971,7 @@
   "menu": null,
   "review_keywords": {},
   "last_review": null,
-  "last_blog": "2024-02-09",
+  "last_blog": "2026-12-12",
   "blog_summary": {},
   "mentions": {
    "group": 1,
@@ -5293,7 +5999,7 @@
    "code": "check",
    "label": "영업 여부 확인 필요",
    "evidence": [
-    "가장 최근 후기·블로그 글: 2024-02-09 (약 34개월 전)",
+    "가장 최근 후기·블로그 글: 2026-12-12 (약 0개월 전)",
     "카카오맵에 영업시간이 등록돼 있어요.",
     "보이는 후기·블로그 글에 '폐업·휴업·문 닫음' 같은 말이 있어요.",
     "공식 인허가 자료: 인허가상 영업 중 (일치한 상호: 역전할머니맥주 용인외대점)"
@@ -5318,11 +6024,24 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.5,
+  "rating_count_combined": 10.0,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 44개 · 아쉬운 말 0개 (→ ★4.9, 협찬 글 제외)"
+  ],
   "closed_days": "",
   "weekday_close": "다음 날 03:00",
+  "naver_blog": {
+   "posts_found": 80,
+   "posts_last_12m": 80,
+   "latest_post": "2026-12-12",
+   "latest_link": "https://blog.naver.com/bunkergym_/224513667572",
+   "closed_mentions": 0,
+   "group_mentions": 12,
+   "positive_posts": 44,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -5360,12 +6079,13 @@
    "친절": 1
   },
   "last_review": "2025-08-07",
-  "last_blog": "2026-10-06",
+  "last_blog": "2026-12-12",
   "blog_summary": {},
   "mentions": {
    "cramped": 1,
    "alcohol": 1,
-   "kind": 1
+   "kind": 1,
+   "closed": 1
   },
   "delivery_suspect": false,
   "kakao_url": "https://place.map.kakao.com/52359577",
@@ -5386,11 +6106,12 @@
   "walk_route_m": 1160,
   "walk_source": "kakao",
   "status": {
-   "code": "active",
-   "label": "영업 중으로 보임",
+   "code": "check",
+   "label": "영업 여부 확인 필요",
    "evidence": [
-    "가장 최근 후기·블로그 글: 2026-10-06 (약 2개월 전)",
+    "가장 최근 후기·블로그 글: 2026-12-12 (약 0개월 전)",
     "카카오맵에 영업시간이 등록돼 있어요.",
+    "보이는 후기·블로그 글에 '폐업·휴업·문 닫음' 같은 말이 있어요.",
     "공식 인허가 자료: 인허가상 영업 중 (일치한 상호: 우리할매떡볶이 용인모현점)"
    ]
   },
@@ -5413,11 +6134,24 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.4,
+  "rating_count_combined": 7.0,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 14개 · 아쉬운 말 0개 (→ ★4.8, 협찬 글 제외)"
+  ],
   "closed_days": "",
   "weekday_close": "21:00",
+  "naver_blog": {
+   "posts_found": 23,
+   "posts_last_12m": 23,
+   "latest_post": "2026-12-12",
+   "latest_link": "https://blog.naver.com/dailylife-yj/224513587565",
+   "closed_mentions": 1,
+   "group_mentions": 0,
+   "positive_posts": 14,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -5478,7 +6212,8 @@
   "mentions": {
    "group": 4,
    "alcohol": 2,
-   "kind": 1
+   "kind": 1,
+   "closed": 1
   },
   "delivery_suspect": false,
   "kakao_url": "https://place.map.kakao.com/955455327",
@@ -5502,11 +6237,12 @@
   "walk_route_m": 1187,
   "walk_source": "kakao",
   "status": {
-   "code": "active",
-   "label": "영업 중으로 보임",
+   "code": "check",
+   "label": "영업 여부 확인 필요",
    "evidence": [
     "가장 최근 후기·블로그 글: 2026-11-19 (약 1개월 전)",
     "카카오맵에 영업시간이 등록돼 있어요.",
+    "보이는 후기·블로그 글에 '폐업·휴업·문 닫음' 같은 말이 있어요.",
     "공식 인허가 자료: 인허가상 영업 중 (일치한 상호: 철뚝집)"
    ]
   },
@@ -5529,11 +6265,24 @@
    "method": "가장 싼 고기 1인분 × 1.3 + 식사·음료 2천 원으로 계산",
    "band": "1만 5천~2만 원"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.4,
+  "rating_count_combined": 10.0,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 27개 · 아쉬운 말 1개 (→ ★4.7, 협찬 글 제외)"
+  ],
   "closed_days": "토",
   "weekday_close": "22:00",
+  "naver_blog": {
+   "posts_found": 39,
+   "posts_last_12m": 4,
+   "latest_post": "2026-11-19",
+   "latest_link": "https://blog.naver.com/kimyejin15/224484058431",
+   "closed_mentions": 1,
+   "group_mentions": 1,
+   "positive_posts": 27,
+   "negative_posts": 1,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -5569,7 +6318,7 @@
    "맛": 1
   },
   "last_review": "2026-12-11",
-  "last_blog": "2026-09-11",
+  "last_blog": "2026-12-04",
   "blog_summary": {},
   "mentions": {
    "spacious": 1,
@@ -5623,9 +6372,22 @@
   },
   "rating_combined": null,
   "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 5개 · 아쉬운 말 0개 (→ ★4.4, 협찬 글 제외)"
+  ],
   "closed_days": "",
   "weekday_close": "19:30",
+  "naver_blog": {
+   "posts_found": 6,
+   "posts_last_12m": 6,
+   "latest_post": "2026-12-04",
+   "latest_link": "https://blog.naver.com/nibu3mik/224504268972",
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 5,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -5662,7 +6424,7 @@
    "분위기": 1
   },
   "last_review": "2026-07-19",
-  "last_blog": null,
+  "last_blog": "2026-09-27",
   "blog_summary": {},
   "mentions": {
    "kind": 1
@@ -5689,7 +6451,7 @@
    "code": "active",
    "label": "영업 중으로 보임",
    "evidence": [
-    "가장 최근 후기·블로그 글: 2026-07-19 (약 5개월 전)",
+    "가장 최근 후기·블로그 글: 2026-09-27 (약 3개월 전)",
     "카카오맵에 영업시간이 등록돼 있어요.",
     "공식 인허가 자료: 인허가상 영업 중 (일치한 상호: 날으는김밥)"
    ]
@@ -5715,9 +6477,22 @@
   },
   "rating_combined": null,
   "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 2개 · 아쉬운 말 1개 (→ ★3.4, 협찬 글 제외)"
+  ],
   "closed_days": "토",
   "weekday_close": "19:10",
+  "naver_blog": {
+   "posts_found": 6,
+   "posts_last_12m": 1,
+   "latest_post": "2026-09-27",
+   "latest_link": "https://blog.naver.com/rlatldms227/224423792730",
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 2,
+   "negative_posts": 1,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -5815,6 +6590,17 @@
   "rating_sources": [],
   "closed_days": "",
   "weekday_close": "21:00",
+  "naver_blog": {
+   "posts_found": 0,
+   "posts_last_12m": 0,
+   "latest_post": null,
+   "latest_link": null,
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 0,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -5902,11 +6688,24 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.2,
+  "rating_count_combined": 4.5,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 9개 · 아쉬운 말 0개 (→ ★4.6, 협찬 글 제외)"
+  ],
   "closed_days": "",
   "weekday_close": "23:30",
+  "naver_blog": {
+   "posts_found": 15,
+   "posts_last_12m": 4,
+   "latest_post": "2026-08-17",
+   "latest_link": "https://blog.naver.com/tlsthdud204/224381039600",
+   "closed_mentions": 0,
+   "group_mentions": 3,
+   "positive_posts": 9,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -5945,7 +6744,8 @@
   "last_blog": "2026-12-06",
   "blog_summary": {},
   "mentions": {
-   "kind": 3
+   "kind": 3,
+   "closed": 3
   },
   "delivery_suspect": false,
   "kakao_url": "https://place.map.kakao.com/9497718",
@@ -5969,11 +6769,12 @@
   "walk_route_m": 1351,
   "walk_source": "kakao",
   "status": {
-   "code": "active",
-   "label": "영업 중으로 보임",
+   "code": "check",
+   "label": "영업 여부 확인 필요",
    "evidence": [
     "가장 최근 후기·블로그 글: 2026-12-06 (약 0개월 전)",
     "카카오맵에 영업시간이 등록돼 있어요.",
+    "보이는 후기·블로그 글에 '폐업·휴업·문 닫음' 같은 말이 있어요.",
     "공식 인허가 자료: 인허가상 영업 중 (일치한 상호: 피자스쿨모현점)"
    ]
   },
@@ -5996,11 +6797,24 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.3,
+  "rating_count_combined": 10.0,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 26개 · 아쉬운 말 3개 (→ ★4.5, 협찬 글 제외)"
+  ],
   "closed_days": "일",
   "weekday_close": "22:30",
+  "naver_blog": {
+   "posts_found": 53,
+   "posts_last_12m": 18,
+   "latest_post": "2026-11-21",
+   "latest_link": "https://blog.naver.com/qufseeker/224486364341",
+   "closed_mentions": 3,
+   "group_mentions": 1,
+   "positive_posts": 26,
+   "negative_posts": 3,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -6032,7 +6846,7 @@
   "menu": "모둠보쌈=42000;의성마늘떡보쌈=45000;2인세트 커플원쌈=52000;불맛낙지원쌈=52000",
   "review_keywords": {},
   "last_review": null,
-  "last_blog": "2025-04-15",
+  "last_blog": "2026-12-12",
   "blog_summary": {},
   "mentions": {},
   "delivery_suspect": false,
@@ -6054,10 +6868,10 @@
   "walk_route_m": 1622,
   "walk_source": "kakao",
   "status": {
-   "code": "likely",
-   "label": "영업 추정 · 최근 활동 적음",
+   "code": "active",
+   "label": "영업 중으로 보임",
    "evidence": [
-    "가장 최근 후기·블로그 글: 2025-04-15 (약 20개월 전)",
+    "가장 최근 후기·블로그 글: 2026-12-12 (약 0개월 전)",
     "카카오맵에 영업시간이 등록돼 있어요.",
     "공식 인허가 자료: 인허가상 영업 중 (일치한 상호: 원할머니보쌈용인모현점)"
    ]
@@ -6081,11 +6895,24 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 3.9,
+  "rating_count_combined": 3.5,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 6개 · 아쉬운 말 1개 (→ ★4.1, 협찬 글 제외)"
+  ],
   "closed_days": "화",
   "weekday_close": "23:00",
+  "naver_blog": {
+   "posts_found": 10,
+   "posts_last_12m": 3,
+   "latest_post": "2026-12-12",
+   "latest_link": "https://blog.naver.com/h__crystal/224513097499",
+   "closed_mentions": 0,
+   "group_mentions": 1,
+   "positive_posts": 6,
+   "negative_posts": 1,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -6117,7 +6944,7 @@
   "menu": "마미쿡버거=5900;마미쿡치즈버거=6900;마미쿡베이컨치즈버거=7900;마미쿡더블치즈버거=8900",
   "review_keywords": {},
   "last_review": "2026-02-23",
-  "last_blog": null,
+  "last_blog": "2025-05-12",
   "blog_summary": {},
   "mentions": {},
   "delivery_suspect": false,
@@ -6169,11 +6996,24 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.2,
+  "rating_count_combined": 4.5,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 9개 · 아쉬운 말 0개 (→ ★4.6, 협찬 글 제외)"
+  ],
   "closed_days": "",
   "weekday_close": "21:00",
+  "naver_blog": {
+   "posts_found": 17,
+   "posts_last_12m": 0,
+   "latest_post": "2025-05-12",
+   "latest_link": "https://blog.naver.com/jinaya90/223863065397",
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 9,
+   "negative_posts": 0,
+   "ad_posts": 1
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -6261,9 +7101,22 @@
   },
   "rating_combined": null,
   "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 5개 · 아쉬운 말 0개 (→ ★4.4, 협찬 글 제외)"
+  ],
   "closed_days": "",
   "weekday_close": "20:00",
+  "naver_blog": {
+   "posts_found": 5,
+   "posts_last_12m": 5,
+   "latest_post": "2026-11-05",
+   "latest_link": "https://blog.naver.com/sseul_days/224464471877",
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 5,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -6306,7 +7159,7 @@
    "주차": 3
   },
   "last_review": "2026-11-28",
-  "last_blog": "2026-11-25",
+  "last_blog": "2026-12-11",
   "blog_summary": {
    "분위기": [
     "세련된",
@@ -6332,7 +7185,8 @@
   "mentions": {
    "group": 1,
    "spacious": 1,
-   "kind": 1
+   "kind": 1,
+   "closed": 1
   },
   "delivery_suspect": false,
   "kakao_url": "https://place.map.kakao.com/342894989",
@@ -6352,11 +7206,12 @@
   "walk_route_m": 2681,
   "walk_source": "kakao",
   "status": {
-   "code": "active",
-   "label": "영업 중으로 보임",
+   "code": "check",
+   "label": "영업 여부 확인 필요",
    "evidence": [
-    "가장 최근 후기·블로그 글: 2026-11-28 (약 1개월 전)",
+    "가장 최근 후기·블로그 글: 2026-12-11 (약 0개월 전)",
     "카카오맵에 영업시간이 등록돼 있어요.",
+    "보이는 후기·블로그 글에 '폐업·휴업·문 닫음' 같은 말이 있어요.",
     "공식 인허가 자료: 인허가상 영업 중 (일치한 상호: 짬백)"
    ]
   },
@@ -6380,11 +7235,24 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.6,
+  "rating_count_combined": 10.0,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 68개 · 아쉬운 말 0개 (→ ★4.9, 협찬 글 제외)"
+  ],
   "closed_days": "일",
   "weekday_close": "14:00",
+  "naver_blog": {
+   "posts_found": 69,
+   "posts_last_12m": 69,
+   "latest_post": "2026-12-11",
+   "latest_link": "https://blog.naver.com/vlclgmd11/224512413138",
+   "closed_mentions": 1,
+   "group_mentions": 3,
+   "positive_posts": 68,
+   "negative_posts": 0,
+   "ad_posts": 1
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -6451,7 +7319,8 @@
   "mentions": {
    "group": 2,
    "spacious": 1,
-   "kind": 1
+   "kind": 1,
+   "closed": 1
   },
   "delivery_suspect": false,
   "kakao_url": "https://place.map.kakao.com/14102480",
@@ -6471,11 +7340,12 @@
   "walk_route_m": 1717,
   "walk_source": "kakao",
   "status": {
-   "code": "active",
-   "label": "영업 중으로 보임",
+   "code": "check",
+   "label": "영업 여부 확인 필요",
    "evidence": [
     "가장 최근 후기·블로그 글: 2026-11-25 (약 1개월 전)",
     "카카오맵에 영업시간이 등록돼 있어요.",
+    "보이는 후기·블로그 글에 '폐업·휴업·문 닫음' 같은 말이 있어요.",
     "공식 인허가 자료: 인허가상 영업 중 (일치한 상호: 산채가)"
    ]
   },
@@ -6500,11 +7370,24 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.4,
+  "rating_count_combined": 10.0,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 58개 · 아쉬운 말 3개 (→ ★4.7, 협찬 글 제외)"
+  ],
   "closed_days": "월",
   "weekday_close": "22:00",
+  "naver_blog": {
+   "posts_found": 83,
+   "posts_last_12m": 29,
+   "latest_post": "2026-11-25",
+   "latest_link": "https://blog.naver.com/harryjuni_/224486110216",
+   "closed_mentions": 1,
+   "group_mentions": 3,
+   "positive_posts": 58,
+   "negative_posts": 3,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -6536,9 +7419,11 @@
   "menu": "버라이어티(10개입)=25600;글레이즈드팩(6개입)=12600;버라이어티(6개입)=14800;찰리 브라운 츄이링=3900",
   "review_keywords": {},
   "last_review": null,
-  "last_blog": null,
+  "last_blog": "2026-12-05",
   "blog_summary": {},
-  "mentions": {},
+  "mentions": {
+   "closed": 3
+  },
   "delivery_suspect": false,
   "kakao_url": "https://place.map.kakao.com/1988877449",
   "source": "guide",
@@ -6565,8 +7450,9 @@
    "code": "check",
    "label": "영업 여부 확인 필요",
    "evidence": [
-    "최근 후기·블로그 글을 찾지 못했어요.",
+    "가장 최근 후기·블로그 글: 2026-12-05 (약 0개월 전)",
     "카카오맵에 영업시간이 등록돼 있어요.",
+    "보이는 후기·블로그 글에 '폐업·휴업·문 닫음' 같은 말이 있어요.",
     "공식 인허가 자료: 인허가상 영업 중 (일치한 상호: 던킨도너츠한국외대글로벌캠퍼스점)"
    ]
   },
@@ -6589,11 +7475,24 @@
    "method": "간식·디저트 메뉴 가격 중앙값",
    "band": "1만 원 이하"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.2,
+  "rating_count_combined": 10.0,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 18개 · 아쉬운 말 2개 (→ ★4.5, 협찬 글 제외)"
+  ],
   "closed_days": "토일",
   "weekday_close": "14:00",
+  "naver_blog": {
+   "posts_found": 55,
+   "posts_last_12m": 25,
+   "latest_post": "2026-12-05",
+   "latest_link": "https://blog.naver.com/dalgonzip/224505088089",
+   "closed_mentions": 3,
+   "group_mentions": 1,
+   "positive_posts": 18,
+   "negative_posts": 2,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -6630,7 +7529,7 @@
    "가성비": 1
   },
   "last_review": "2025-12-20",
-  "last_blog": "2026-04-29",
+  "last_blog": "2026-12-07",
   "blog_summary": {
    "분위기": [
     "깨끗한 분위기",
@@ -6680,7 +7579,7 @@
    "code": "active",
    "label": "영업 중으로 보임",
    "evidence": [
-    "가장 최근 후기·블로그 글: 2026-04-29 (약 8개월 전)",
+    "가장 최근 후기·블로그 글: 2026-12-07 (약 0개월 전)",
     "카카오맵에 영업시간이 등록돼 있어요.",
     "공식 인허가 자료: 인허가상 영업 중 (일치한 상호: 용이네양꼬치)"
    ]
@@ -6705,11 +7604,24 @@
    "method": "가장 싼 고기 1인분 × 1.3 + 식사·음료 2천 원으로 계산",
    "band": "2만 원 초과"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.5,
+  "rating_count_combined": 10.0,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 27개 · 아쉬운 말 0개 (→ ★4.9, 협찬 글 제외)"
+  ],
   "closed_days": "일",
   "weekday_close": "24:00",
+  "naver_blog": {
+   "posts_found": 29,
+   "posts_last_12m": 9,
+   "latest_post": "2026-12-07",
+   "latest_link": "https://blog.naver.com/inspire1123/224507528870",
+   "closed_mentions": 0,
+   "group_mentions": 1,
+   "positive_posts": 27,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -6752,7 +7664,7 @@
    "분위기": 3
   },
   "last_review": "2026-07-28",
-  "last_blog": "2026-11-03",
+  "last_blog": "2026-11-06",
   "blog_summary": {
    "분위기": [
     "넓고 쾌적한 공간감"
@@ -6799,7 +7711,7 @@
    "code": "active",
    "label": "영업 중으로 보임",
    "evidence": [
-    "가장 최근 후기·블로그 글: 2026-11-03 (약 1개월 전)",
+    "가장 최근 후기·블로그 글: 2026-11-06 (약 1개월 전)",
     "카카오맵에 영업시간이 등록돼 있어요.",
     "공식 인허가 자료: 인허가상 영업 중 (일치한 상호: 무안막갈비)"
    ]
@@ -6825,11 +7737,24 @@
    "method": "가장 싼 고기 1인분 × 1.3 + 식사·음료 2천 원으로 계산",
    "band": "1만 5천~2만 원"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.5,
+  "rating_count_combined": 10.0,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 22개 · 아쉬운 말 0개 (→ ★4.8, 협찬 글 제외)"
+  ],
   "closed_days": "",
   "weekday_close": "21:30",
+  "naver_blog": {
+   "posts_found": 45,
+   "posts_last_12m": 5,
+   "latest_post": "2026-11-06",
+   "latest_link": "https://blog.naver.com/pkmst555/224467572244",
+   "closed_mentions": 0,
+   "group_mentions": 2,
+   "positive_posts": 22,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -6861,9 +7786,11 @@
   "menu": null,
   "review_keywords": {},
   "last_review": "2023-05-12",
-  "last_blog": null,
+  "last_blog": "2026-12-11",
   "blog_summary": {},
-  "mentions": {},
+  "mentions": {
+   "closed": 1
+  },
   "delivery_suspect": false,
   "kakao_url": "https://place.map.kakao.com/27503992",
   "source": "guide",
@@ -6887,8 +7814,9 @@
    "code": "check",
    "label": "영업 여부 확인 필요",
    "evidence": [
-    "가장 최근 후기·블로그 글: 2023-05-12 (약 43개월 전)",
+    "가장 최근 후기·블로그 글: 2026-12-11 (약 0개월 전)",
     "카카오맵에 영업시간이 등록돼 있어요.",
+    "보이는 후기·블로그 글에 '폐업·휴업·문 닫음' 같은 말이 있어요.",
     "공식 인허가 자료: 인허가상 영업 중 (일치한 상호: 맘스터치한국외대글로벌점)"
    ]
   },
@@ -6911,11 +7839,24 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": [],
+  "rating_combined": 4.5,
+  "rating_count_combined": 10.0,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 39개 · 아쉬운 말 1개 (→ ★4.8, 협찬 글 제외)"
+  ],
   "closed_days": "",
   "weekday_close": "19:00",
+  "naver_blog": {
+   "posts_found": 93,
+   "posts_last_12m": 93,
+   "latest_post": "2026-12-11",
+   "latest_link": "https://blog.naver.com/jgps3136/224511870400",
+   "closed_mentions": 1,
+   "group_mentions": 1,
+   "positive_posts": 39,
+   "negative_posts": 1,
+   "ad_posts": 0
+  },
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -6970,6 +7911,17 @@
    "method": "정보 없음",
    "band": "가격 정보 부족"
   },
+  "naver_blog": {
+   "posts_found": 0,
+   "posts_last_12m": 0,
+   "latest_post": null,
+   "latest_link": null,
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 0,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
   "manual_status": {
    "name": "고기어때",
    "status": "closed",
@@ -7015,6 +7967,17 @@
    "per_person": null,
    "method": "정보 없음",
    "band": "가격 정보 부족"
+  },
+  "naver_blog": {
+   "posts_found": 0,
+   "posts_last_12m": 0,
+   "latest_post": null,
+   "latest_link": null,
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 0,
+   "negative_posts": 0,
+   "ad_posts": 0
   },
   "license": {
    "state": "closed",
@@ -7071,10 +8034,24 @@
    "method": "정보 없음",
    "band": "가격 정보 부족"
   },
+  "naver_blog": {
+   "posts_found": 3,
+   "posts_last_12m": 3,
+   "latest_post": "2026-11-11",
+   "latest_link": "https://blog.naver.com/sman110102/224472935649",
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 3,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
+  "last_blog": "2026-11-11",
   "meat": false,
   "rating_combined": null,
   "rating_count_combined": 0,
-  "rating_sources": []
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 3개 · 아쉬운 말 0개 (→ ★4.2, 협찬 글 제외)"
+  ]
  },
  {
   "kakao_id": null,
@@ -7108,6 +8085,17 @@
    "per_person": null,
    "method": "정보 없음",
    "band": "가격 정보 부족"
+  },
+  "naver_blog": {
+   "posts_found": 0,
+   "posts_last_12m": 0,
+   "latest_post": null,
+   "latest_link": null,
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 0,
+   "negative_posts": 0,
+   "ad_posts": 0
   },
   "meat": false,
   "rating_combined": null,
@@ -7147,10 +8135,24 @@
    "method": "정보 없음",
    "band": "가격 정보 부족"
   },
+  "naver_blog": {
+   "posts_found": 3,
+   "posts_last_12m": 0,
+   "latest_post": "2022-10-26",
+   "latest_link": "https://blog.naver.com/m_s_a_n/222910876588",
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 3,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
+  "last_blog": "2022-10-26",
   "meat": false,
   "rating_combined": null,
   "rating_count_combined": 0,
-  "rating_sources": []
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 3개 · 아쉬운 말 0개 (→ ★4.2, 협찬 글 제외)"
+  ]
  },
  {
   "kakao_id": null,
@@ -7186,6 +8188,18 @@
    "method": "정보 없음",
    "band": "가격 정보 부족"
   },
+  "naver_blog": {
+   "posts_found": 14,
+   "posts_last_12m": 1,
+   "latest_post": "2026-04-14",
+   "latest_link": "https://blog.naver.com/silvergrandma/224251550831",
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 8,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
+  "last_blog": "2026-04-14",
   "license": {
    "state": "closed",
    "label": "인허가상 폐업 (2025-02-06)",
@@ -7204,9 +8218,11 @@
    ]
   },
   "meat": false,
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": []
+  "rating_combined": 4.2,
+  "rating_count_combined": 4.0,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 8개 · 아쉬운 말 0개 (→ ★4.6, 협찬 글 제외)"
+  ]
  },
  {
   "kakao_id": null,
@@ -7241,6 +8257,17 @@
    "per_person": null,
    "method": "정보 없음",
    "band": "가격 정보 부족"
+  },
+  "naver_blog": {
+   "posts_found": 0,
+   "posts_last_12m": 0,
+   "latest_post": null,
+   "latest_link": null,
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 0,
+   "negative_posts": 0,
+   "ad_posts": 0
   },
   "license": {
    "state": "closed",
@@ -7298,6 +8325,17 @@
    "method": "정보 없음",
    "band": "가격 정보 부족"
   },
+  "naver_blog": {
+   "posts_found": 0,
+   "posts_last_12m": 0,
+   "latest_post": null,
+   "latest_link": null,
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 0,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
   "license": {
    "state": "closed",
    "label": "인허가상 폐업 (2026-01-06)",
@@ -7353,6 +8391,17 @@
    "per_person": null,
    "method": "정보 없음",
    "band": "가격 정보 부족"
+  },
+  "naver_blog": {
+   "posts_found": 0,
+   "posts_last_12m": 0,
+   "latest_post": null,
+   "latest_link": null,
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 0,
+   "negative_posts": 0,
+   "ad_posts": 0
   },
   "license": {
    "state": "closed",
@@ -7410,6 +8459,18 @@
    "method": "정보 없음",
    "band": "가격 정보 부족"
   },
+  "naver_blog": {
+   "posts_found": 3,
+   "posts_last_12m": 1,
+   "latest_post": "2026-01-05",
+   "latest_link": "https://blog.naver.com/hbs2002i/224134428227",
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 1,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
+  "last_blog": "2026-01-05",
   "license": {
    "state": "closed",
    "label": "인허가상 폐업 (2025-01-03)",
@@ -7430,7 +8491,9 @@
   "meat": false,
   "rating_combined": null,
   "rating_count_combined": 0,
-  "rating_sources": []
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 1개 · 아쉬운 말 0개 (→ ★3.7, 협찬 글 제외)"
+  ]
  },
  {
   "kakao_id": null,
@@ -7465,10 +8528,27 @@
    "method": "정보 없음",
    "band": "가격 정보 부족"
   },
+  "naver_blog": {
+   "posts_found": 11,
+   "posts_last_12m": 0,
+   "latest_post": "2024-07-30",
+   "latest_link": "https://blog.naver.com/myidnice/223530201538",
+   "closed_mentions": 1,
+   "group_mentions": 0,
+   "positive_posts": 7,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
+  "last_blog": "2024-07-30",
+  "mentions": {
+   "closed": 1
+  },
   "meat": false,
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": []
+  "rating_combined": 4.1,
+  "rating_count_combined": 3.5,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 7개 · 아쉬운 말 0개 (→ ★4.6, 협찬 글 제외)"
+  ]
  },
  {
   "kakao_id": null,
@@ -7503,6 +8583,17 @@
    "per_person": null,
    "method": "정보 없음",
    "band": "가격 정보 부족"
+  },
+  "naver_blog": {
+   "posts_found": 0,
+   "posts_last_12m": 0,
+   "latest_post": null,
+   "latest_link": null,
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 0,
+   "negative_posts": 0,
+   "ad_posts": 0
   },
   "license": {
    "state": "open",
@@ -7561,6 +8652,18 @@
    "method": "정보 없음",
    "band": "가격 정보 부족"
   },
+  "naver_blog": {
+   "posts_found": 3,
+   "posts_last_12m": 0,
+   "latest_post": "2025-08-01",
+   "latest_link": "https://blog.naver.com/my_starlit/223954968918",
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 2,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
+  "last_blog": "2025-08-01",
   "license": {
    "state": "closed",
    "label": "인허가상 폐업 (2025-06-27)",
@@ -7581,7 +8684,9 @@
   "meat": false,
   "rating_combined": null,
   "rating_count_combined": 0,
-  "rating_sources": []
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 2개 · 아쉬운 말 0개 (→ ★4.0, 협찬 글 제외)"
+  ]
  },
  {
   "kakao_id": null,
@@ -7616,6 +8721,17 @@
    "per_person": null,
    "method": "정보 없음",
    "band": "가격 정보 부족"
+  },
+  "naver_blog": {
+   "posts_found": 0,
+   "posts_last_12m": 0,
+   "latest_post": null,
+   "latest_link": null,
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 0,
+   "negative_posts": 0,
+   "ad_posts": 0
   },
   "license": {
    "state": "closed",
@@ -7673,6 +8789,18 @@
    "method": "정보 없음",
    "band": "가격 정보 부족"
   },
+  "naver_blog": {
+   "posts_found": 1,
+   "posts_last_12m": 1,
+   "latest_post": "2026-11-15",
+   "latest_link": "https://blog.naver.com/vitamins0_0/224478283326",
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 1,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
+  "last_blog": "2026-11-15",
   "license": {
    "state": "closed",
    "label": "인허가상 폐업 (2025-07-02)",
@@ -7693,7 +8821,9 @@
   "meat": false,
   "rating_combined": null,
   "rating_count_combined": 0,
-  "rating_sources": []
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 1개 · 아쉬운 말 0개 (→ ★3.7, 협찬 글 제외)"
+  ]
  },
  {
   "kakao_id": null,
@@ -7728,10 +8858,24 @@
    "method": "정보 없음",
    "band": "가격 정보 부족"
   },
+  "naver_blog": {
+   "posts_found": 89,
+   "posts_last_12m": 89,
+   "latest_post": "2026-12-12",
+   "latest_link": "https://blog.naver.com/jolly0417/224513296704",
+   "closed_mentions": 0,
+   "group_mentions": 2,
+   "positive_posts": 44,
+   "negative_posts": 0,
+   "ad_posts": 1
+  },
+  "last_blog": "2026-12-12",
   "meat": false,
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": []
+  "rating_combined": 4.5,
+  "rating_count_combined": 10.0,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 44개 · 아쉬운 말 0개 (→ ★4.9, 협찬 글 제외)"
+  ]
  },
  {
   "kakao_id": null,
@@ -7765,10 +8909,24 @@
    "method": "정보 없음",
    "band": "가격 정보 부족"
   },
+  "naver_blog": {
+   "posts_found": 12,
+   "posts_last_12m": 2,
+   "latest_post": "2026-10-13",
+   "latest_link": "https://blog.naver.com/wisdomalwayshappy/224440441384",
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 5,
+   "negative_posts": 0,
+   "ad_posts": 0
+  },
+  "last_blog": "2026-10-13",
   "meat": false,
   "rating_combined": null,
   "rating_count_combined": 0,
-  "rating_sources": []
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 5개 · 아쉬운 말 0개 (→ ★4.4, 협찬 글 제외)"
+  ]
  },
  {
   "kakao_id": null,
@@ -7805,6 +8963,18 @@
    "method": "정보 없음",
    "band": "가격 정보 부족"
   },
+  "naver_blog": {
+   "posts_found": 37,
+   "posts_last_12m": 1,
+   "latest_post": "2026-10-23",
+   "latest_link": "https://blog.naver.com/omumnew/224451630818",
+   "closed_mentions": 0,
+   "group_mentions": 1,
+   "positive_posts": 30,
+   "negative_posts": 2,
+   "ad_posts": 0
+  },
+  "last_blog": "2026-10-23",
   "license": {
    "state": "open",
    "label": "인허가상 영업 중",
@@ -7831,9 +9001,11 @@
    "note": "저장소 관리자(mkm-3000)가 영업 중임을 직접 확인해 알려 줌 (카카오맵에는 아직 없음)"
   },
   "meat": true,
-  "rating_combined": null,
-  "rating_count_combined": 0,
-  "rating_sources": []
+  "rating_combined": 4.4,
+  "rating_count_combined": 10.0,
+  "rating_sources": [
+   "네이버 블로그 후기 좋은 말 30개 · 아쉬운 말 2개 (→ ★4.6, 협찬 글 제외)"
+  ]
  },
  {
   "kakao_id": null,
@@ -7866,6 +9038,17 @@
    "per_person": null,
    "method": "정보 없음",
    "band": "가격 정보 부족"
+  },
+  "naver_blog": {
+   "posts_found": 0,
+   "posts_last_12m": 0,
+   "latest_post": null,
+   "latest_link": null,
+   "closed_mentions": 0,
+   "group_mentions": 0,
+   "positive_posts": 0,
+   "negative_posts": 0,
+   "ad_posts": 0
   },
   "meat": false,
   "rating_combined": null,
