@@ -69,7 +69,8 @@
     else return { score: 0, eligible: false, reasons: [], cautions: [opt.day + "요일 " + opt.start + "~ 시간대에 영업하지 않거나 쉬는 시간이에요"] };
     var walk = rec.walk_min || 99;
     var dist = walk <= 10 ? 1 : walk <= 15 ? 0.8 : walk <= 20 ? 0.5 : 0.2;
-    reasons.push("학교에서 걸어서 약 " + walk + "분 (직선거리 " + fmtWon(rec.distance_m || 0) + "m 기준 추정)");
+    if (rec.walk_source === "kakao") reasons.push("학교에서 걸어서 " + walk + "분 (카카오 도보 길찾기, " + fmtWon(rec.walk_route_m || 0) + "m)");
+    else reasons.push("학교에서 걸어서 약 " + walk + "분 (직선거리 " + fmtWon(rec.distance_m || 0) + "m 기준 추정)");
     var r = rec.rating_combined !== undefined ? rec.rating_combined : rec.rating;
     var n = (rec.rating_count_combined !== undefined ? rec.rating_count_combined : rec.rating_count) || 0, rep;
     if (r == null) rep = 0.4;

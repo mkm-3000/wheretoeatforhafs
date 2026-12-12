@@ -252,7 +252,7 @@ function card({r, s}, n) {
 <div class="rank">${n}</div>
 <div><h3>${esc(r.name)}<span class="cat">${esc(r.category)}</span></h3></div>
 <div class="sc"><b>${Math.round(s.score)}</b><span>점 / 100</span></div>
-<div class="facts"><span>1인 약 <strong>${won(r.estimate.per_person)}</strong></span><span>도보 약 ${r.walk_min}분</span><span>${close}${off}</span><span>${rating}</span></div>
+<div class="facts"><span>1인 약 <strong>${won(r.estimate.per_person)}</strong></span><span>도보 ${r.walk_source === "kakao" ? "" : "약 "}${r.walk_min}분</span><span>${close}${off}</span><span>${rating}</span></div>
 <div class="badges">${badge(r.status.code, r.status.label, ST)}${badge(r.capacity.level, r.capacity.label.replace(/^\d+명/, opts().people + "명"), CAP)}${r.alcohol.level !== "low" ? badge(r.alcohol.level, r.alcohol.label, AL) : ""}${r.good_price_shop ? '<span class="bd g">착한가격업소</span>' : ""}</div>
 ${r.community ? `<p class="cm">승인된 후기 <b>${r.community.count}건</b>${r.community.rating_avg ? ` · ★ ${r.community.rating_avg}` : ""}${r.community.cost_median ? ` · 실제 1인 약 ${won(r.community.cost_median)}` : ""}</p>` : ""}
 <ul class="why">${s.reasons.slice(1).map(x => `<li>${esc(x)}</li>`).join("")}${s.cautions.filter(x => x !== r.status.label && x !== r.alcohol.label).map(x => `<li class="c">${esc(x)}</li>`).join("")}</ul>

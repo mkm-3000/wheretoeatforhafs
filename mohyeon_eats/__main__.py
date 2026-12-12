@@ -3,6 +3,7 @@
     python -m mohyeon_eats build
     python -m mohyeon_eats recommend --payer students --people 6 --day 금 --time 18:00
     python -m mohyeon_eats fetch-licenses --kind 유흥주점영업 --endpoint https://apis.data.go.kr/1741000/...
+    KAKAO_REST_API_KEY=... python -m mohyeon_eats walk-times
     python -m mohyeon_eats refresh --localdata data/localdata/유흥주점영업.json data/localdata/단란주점영업.csv
 """
 
@@ -52,6 +53,10 @@ def main(argv=None) -> None:
     fl.add_argument("--endpoint", help="호출 주소. 비우면 --kind 에 맞는 기본 주소를 씁니다")
     fl.add_argument("--area", default="모현읍")
 
+    wk = sub.add_parser("walk-times", help="카카오 도보 길찾기로 학교에서 각 가게까지 걷는 시간을 잽니다")
+    wk.add_argument("--force", action="store_true", help="이미 잰 가게도 모두 다시 잽니다")
+    wk.add_argument("--limit", type=int, help="이번에 잴 최대 가게 수")
+
     a = ap.parse_args(argv)
     if a.cmd == "build":
         recs = build.main()
@@ -100,6 +105,23 @@ def main(argv=None) -> None:
             Path(a.out).write_text(text, encoding="utf-8")
         print(text)
         print(f"::notice::changes={changed}") if os.environ.get("GITHUB_ACTIONS") else None
+    elif a.cmd == "walk-times":
+        from datetime import date
+        from . import walk
+        key = os.environ.get("KAKAO_REST_API_KEY")
+        if not key:
+            sys.exit("환경 변수 KAKAO_REST_API_KEY 에 카카오 REST API 키를 넣어 주세요.")
+        recs = build.main()
+        try:
+            rows, st = walk.update(recs, key, date.today().isoformat(), walk.load(), a.force, a.limit)
+        except PermissionError as e:
+            sys.exit(str(e))
+        walk.save(rows)
+        recs = build.main()
+        kakao = sum(1 for r in recs if r.get("walk_source") == "kakao")
+        print(f"이번에 {st['checked']}곳을 쟀어요 (성공 {st['ok']}). 카카오 도보 시간이 있는 가게: {kakao}곳")
+        if st["failed"]:
+            print("길을 찾지 못한 곳(직선거리 어림 유지): " + ", ".join(st["failed"]))
     elif a.cmd == "refresh":
         path = refresh.main(a.localdata, a.localdata_dir)
         print(f"다시 확인한 결과를 저장했어요 → {path}")

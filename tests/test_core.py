@@ -443,3 +443,95 @@ class WorkerTest(unittest.TestCase):
         row = community.review_row({"number": 1, "labels": ["후기", "익명"]}, f, None, "2026-12-11")
         self.assertEqual(f["kakao_id"], "1245898045")
         self.assertEqual((row["rating"], row["people"], row["cost"], row["seating"], row["vibe"]), (4, 7, 12000, "good", "drinking"))
+
+
+class WalkTimesTest(unittest.TestCase):
+    """카카오 도보 길찾기 결과를 읽고, 필요한 가게만 다시 재고, 점수에 반영하는지 확인합니다."""
+
+    OK = {"status": "OK", "route": {"properties": {"totalDistance": 812, "totalTime": 690}}}
+
+    def test_route_parses_ok_and_failure(self):
+        from mohyeon_eats.sources import kakao_walk
+        seen = {}
+
+        def fake(url, params, headers):
+            seen.update(params)
+            self.assertEqual(url, "https://dapi.kakao.com/v2/routing/walk")
+            self.assertEqual(headers["Authorization"], "KakaoAK KEY")
+            return self.OK
+
+        self.assertEqual(kakao_walk.route("KEY", 37.33, 127.25, 37.34, 127.26, fetch=fake), {"status": "OK", "sec": 690, "m": 812})
+        self.assertEqual(seen["start_x"], "127.2500000")  # x는 경도
+        self.assertEqual(seen["end_y"], "37.3400000")
+        miss = kakao_walk.route("KEY", 37.33, 127.25, 37.34, 127.26, fetch=lambda *a: {"status": "END_LINK_NOT_FOUND"})
+        self.assertEqual(miss, {"status": "END_LINK_NOT_FOUND"})
+
+    def test_update_only_checks_new_moved_or_failed(self):
+        from mohyeon_eats import walk
+        recs = [{"kakao_id": "1", "name": "가", "lat": 37.33, "lon": 127.25},
+                {"kakao_id": "2", "name": "나", "lat": 37.331, "lon": 127.251},
+                {"kakao_id": "3", "name": "다", "lat": 37.332, "lon": 127.252},
+                {"kakao_id": "4", "name": "라", "lat": 37.333, "lon": 127.253},
+                {"kakao_id": None, "name": "가이드만", "lat": None, "lon": None}]
+        rows = {"1": {"kakao_id": "1", "name": "가", "lat": "37.3300000", "lon": "127.2500000", "status": "OK", "walk_sec": "300", "walk_m": "400"},
+                "2": {"kakao_id": "2", "name": "나", "lat": "37.3200000", "lon": "127.2510000", "status": "OK", "walk_sec": "300", "walk_m": "400"},
+                "3": {"kakao_id": "3", "name": "다", "lat": "37.3320000", "lon": "127.2520000", "status": "ERROR", "walk_sec": "", "walk_m": ""}}
+        calls = []
+
+        def fake(url, params, headers):
+            calls.append(params["end_y"])
+            return self.OK
+
+        rows, st = walk.update(recs, "KEY", "2026-12-12", rows, fetch=fake)
+        self.assertEqual(st["checked"], 3)  # 2(좌표 바뀜), 3(지난번 오류), 4(새 가게)
+        self.assertNotIn("37.3300000", calls)
+        self.assertEqual(rows["4"]["walk_sec"], 690)
+
+    def test_rejected_key_stops(self):
+        from mohyeon_eats import walk
+        from mohyeon_eats.sources import http
+
+        def fake(url, params, headers):
+            raise http.ApiError("401 Unauthorized: https://dapi.kakao.com/v2/routing/walk")
+
+        with self.assertRaises(PermissionError):
+            walk.update([{"kakao_id": "1", "name": "가", "lat": 37.33, "lon": 127.25}], "BAD", "2026-12-12", fetch=fake)
+
+    def test_apply_and_score_reason(self):
+        from mohyeon_eats import walk
+        rec = {"kakao_id": "1", "lat": 37.33, "lon": 127.25, "walk_min": 5, "distance_m": 250}
+        walk.apply(rec, {"status": "OK", "lat": "37.3300000", "lon": "127.2500000", "walk_sec": "690", "walk_m": "812"})
+        self.assertEqual((rec["walk_min"], rec["walk_route_m"], rec["walk_source"]), (12, 812, "kakao"))
+        moved = {"kakao_id": "1", "lat": 37.40, "lon": 127.25, "walk_min": 5}
+        walk.apply(moved, {"status": "OK", "lat": "37.3300000", "lon": "127.2500000", "walk_sec": "690", "walk_m": "812"})
+        self.assertEqual((moved["walk_min"], moved["walk_source"]), (5, "estimate"))
+
+    def test_build_and_web_use_kakao_time(self):
+        import shutil
+        import subprocess
+        import tempfile
+        from mohyeon_eats import walk
+        details = build.load_details(build.RAW / "kakao_details_2026-12-11.jsonl")
+        geos = build.load_geo(build.RAW / "kakao_geo_2026-12-11.psv")
+        guide = build.load_guide(build.ROOT / "data" / "seed_guide.csv")
+        kid = next(k for k in details if k in geos)
+        g = geos[kid]
+        rows = {kid: {"kakao_id": kid, "status": "OK", "lat": g["lat"], "lon": g["lon"], "walk_sec": "1500", "walk_m": "1900"}}
+        recs = build.assemble(details, geos, guide, walks=rows)
+        rec = next(r for r in recs if r["kakao_id"] == kid)
+        self.assertEqual((rec["walk_min"], rec["walk_source"]), (25, "kakao"))
+        self.assertTrue(all(r["walk_source"] == "estimate" for r in recs if r.get("lat") is not None and r["kakao_id"] != kid))
+        py = assess.score(rec, "club", 6, "금", "18:00", 120)
+        if py["eligible"]:
+            self.assertIn("카카오 도보 길찾기, 1,900m", " ".join(py["reasons"]))
+        if not shutil.which("node"):
+            return
+        payload = build.page_payload(recs)
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
+            json.dump({"rec": rec, "payers": payload["payers"], "weights": payload["weights"]}, f, ensure_ascii=False)
+        script = ("const S=require(process.argv[1]);const d=JSON.parse(require('fs').readFileSync(process.argv[2],'utf8'));"
+                  "console.log(JSON.stringify(S.score(d.rec,{payer:'club',people:6,day:'금',start:'18:00',duration:120,budget:0},d.payers,d.weights)))")
+        js = json.loads(subprocess.run(["node", "-e", script, str(build.DOCS / "score.js"), f.name],
+                                       capture_output=True, text=True, check=True).stdout)
+        self.assertAlmostEqual(js["score"], py["score"], delta=0.11)
+        self.assertEqual(js["reasons"], py["reasons"])

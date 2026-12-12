@@ -41,6 +41,7 @@
   ],
   "distance_m": 534,
   "walk_min": 10,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -132,6 +133,7 @@
   ],
   "distance_m": 540,
   "walk_min": 10,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -245,6 +247,7 @@
   ],
   "distance_m": 551,
   "walk_min": 11,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -351,6 +354,7 @@
   ],
   "distance_m": 600,
   "walk_min": 12,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -448,6 +452,7 @@
   ],
   "distance_m": 636,
   "walk_min": 12,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -537,6 +542,7 @@
   ],
   "distance_m": 637,
   "walk_min": 12,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -619,6 +625,7 @@
   ],
   "distance_m": 638,
   "walk_min": 12,
+  "walk_source": "estimate",
   "status": {
    "code": "likely",
    "label": "영업 추정 · 최근 활동 적음",
@@ -705,6 +712,7 @@
   ],
   "distance_m": 651,
   "walk_min": 13,
+  "walk_source": "estimate",
   "status": {
    "code": "likely",
    "label": "영업 추정 · 최근 활동 적음",
@@ -785,6 +793,7 @@
   "pay_options": [],
   "distance_m": 655,
   "walk_min": 13,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -895,6 +904,7 @@
   ],
   "distance_m": 657,
   "walk_min": 13,
+  "walk_source": "estimate",
   "status": {
    "code": "likely",
    "label": "영업 추정 · 최근 활동 적음",
@@ -980,6 +990,7 @@
   ],
   "distance_m": 657,
   "walk_min": 13,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -1068,6 +1079,7 @@
   ],
   "distance_m": 659,
   "walk_min": 13,
+  "walk_source": "estimate",
   "status": {
    "code": "check",
    "label": "영업 여부 확인 필요",
@@ -1158,6 +1170,7 @@
   ],
   "distance_m": 663,
   "walk_min": 13,
+  "walk_source": "estimate",
   "status": {
    "code": "likely",
    "label": "영업 추정 · 최근 활동 적음",
@@ -1251,6 +1264,7 @@
   ],
   "distance_m": 664,
   "walk_min": 13,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -1346,6 +1360,7 @@
   ],
   "distance_m": 666,
   "walk_min": 13,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -1461,6 +1476,7 @@
   ],
   "distance_m": 677,
   "walk_min": 13,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -1550,6 +1566,7 @@
   ],
   "distance_m": 680,
   "walk_min": 13,
+  "walk_source": "estimate",
   "status": {
    "code": "likely",
    "label": "영업 추정 · 최근 활동 적음",
@@ -1642,6 +1659,7 @@
   ],
   "distance_m": 683,
   "walk_min": 13,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -1755,6 +1773,7 @@
   "pay_options": [],
   "distance_m": 685,
   "walk_min": 13,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -1838,6 +1857,7 @@
   "pay_options": [],
   "distance_m": 692,
   "walk_min": 13,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -1918,6 +1938,7 @@
   "pay_options": [],
   "distance_m": 692,
   "walk_min": 13,
+  "walk_source": "estimate",
   "status": {
    "code": "check",
    "label": "영업 여부 확인 필요",
@@ -2035,6 +2056,7 @@
   ],
   "distance_m": 693,
   "walk_min": 13,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -2130,6 +2152,7 @@
   ],
   "distance_m": 694,
   "walk_min": 13,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -2220,6 +2243,7 @@
   ],
   "distance_m": 699,
   "walk_min": 13,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -2329,6 +2353,7 @@
   "pay_options": [],
   "distance_m": 720,
   "walk_min": 14,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -2412,6 +2437,7 @@
   "pay_options": [],
   "distance_m": 722,
   "walk_min": 14,
+  "walk_source": "estimate",
   "status": {
    "code": "likely",
    "label": "영업 추정 · 최근 활동 적음",
@@ -2502,6 +2528,7 @@
   ],
   "distance_m": 739,
   "walk_min": 14,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -2584,6 +2611,7 @@
   ],
   "distance_m": 739,
   "walk_min": 14,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -2692,6 +2720,7 @@
   ],
   "distance_m": 740,
   "walk_min": 14,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -2807,6 +2836,7 @@
   ],
   "distance_m": 750,
   "walk_min": 14,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -2918,6 +2948,7 @@
   ],
   "distance_m": 752,
   "walk_min": 15,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -3022,6 +3053,7 @@
   ],
   "distance_m": 752,
   "walk_min": 15,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -3113,6 +3145,7 @@
   ],
   "distance_m": 752,
   "walk_min": 15,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -3199,6 +3232,7 @@
   "pay_options": [],
   "distance_m": 755,
   "walk_min": 15,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -3290,6 +3324,7 @@
   "pay_options": [],
   "distance_m": 768,
   "walk_min": 15,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -3400,6 +3435,7 @@
   ],
   "distance_m": 772,
   "walk_min": 15,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -3515,6 +3551,7 @@
   ],
   "distance_m": 776,
   "walk_min": 15,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -3608,6 +3645,7 @@
   ],
   "distance_m": 778,
   "walk_min": 15,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -3693,6 +3731,7 @@
   ],
   "distance_m": 787,
   "walk_min": 15,
+  "walk_source": "estimate",
   "status": {
    "code": "check",
    "label": "영업 여부 확인 필요",
@@ -3799,6 +3838,7 @@
   "pay_options": [],
   "distance_m": 788,
   "walk_min": 15,
+  "walk_source": "estimate",
   "status": {
    "code": "likely",
    "label": "영업 추정 · 최근 활동 적음",
@@ -3872,6 +3912,7 @@
   ],
   "distance_m": 796,
   "walk_min": 15,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -3957,6 +3998,7 @@
   ],
   "distance_m": 797,
   "walk_min": 15,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -4067,6 +4109,7 @@
   "pay_options": [],
   "distance_m": 822,
   "walk_min": 16,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -4165,6 +4208,7 @@
   ],
   "distance_m": 826,
   "walk_min": 16,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -4257,6 +4301,7 @@
   "pay_options": [],
   "distance_m": 831,
   "walk_min": 16,
+  "walk_source": "estimate",
   "status": {
    "code": "check",
    "label": "영업 여부 확인 필요",
@@ -4352,6 +4397,7 @@
   ],
   "distance_m": 834,
   "walk_min": 16,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -4445,6 +4491,7 @@
   ],
   "distance_m": 834,
   "walk_min": 16,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -4529,6 +4576,7 @@
   "pay_options": [],
   "distance_m": 837,
   "walk_min": 16,
+  "walk_source": "estimate",
   "status": {
    "code": "check",
    "label": "영업 여부 확인 필요",
@@ -4622,6 +4670,7 @@
   ],
   "distance_m": 838,
   "walk_min": 16,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -4715,6 +4764,7 @@
   ],
   "distance_m": 844,
   "walk_min": 16,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -4807,6 +4857,7 @@
   "pay_options": [],
   "distance_m": 844,
   "walk_min": 16,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -4922,6 +4973,7 @@
   ],
   "distance_m": 844,
   "walk_min": 16,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -5012,6 +5064,7 @@
   ],
   "distance_m": 845,
   "walk_min": 16,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -5095,6 +5148,7 @@
   ],
   "distance_m": 849,
   "walk_min": 16,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -5181,6 +5235,7 @@
   ],
   "distance_m": 857,
   "walk_min": 17,
+  "walk_source": "estimate",
   "status": {
    "code": "check",
    "label": "영업 여부 확인 필요",
@@ -5275,6 +5330,7 @@
   ],
   "distance_m": 870,
   "walk_min": 17,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -5389,6 +5445,7 @@
   ],
   "distance_m": 875,
   "walk_min": 17,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -5479,6 +5536,7 @@
   ],
   "distance_m": 887,
   "walk_min": 17,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -5569,6 +5627,7 @@
   ],
   "distance_m": 892,
   "walk_min": 17,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -5664,6 +5723,7 @@
   ],
   "distance_m": 931,
   "walk_min": 18,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -5754,6 +5814,7 @@
   ],
   "distance_m": 933,
   "walk_min": 18,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -5846,6 +5907,7 @@
   ],
   "distance_m": 963,
   "walk_min": 19,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -5929,6 +5991,7 @@
   ],
   "distance_m": 1116,
   "walk_min": 22,
+  "walk_source": "estimate",
   "status": {
    "code": "likely",
    "label": "영업 추정 · 최근 활동 적음",
@@ -6015,6 +6078,7 @@
   ],
   "distance_m": 1119,
   "walk_min": 22,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -6103,6 +6167,7 @@
   "pay_options": [],
   "distance_m": 1150,
   "walk_min": 22,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -6221,6 +6286,7 @@
   ],
   "distance_m": 1150,
   "walk_min": 22,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -6338,6 +6404,7 @@
   ],
   "distance_m": 1210,
   "walk_min": 23,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -6427,6 +6494,7 @@
   ],
   "distance_m": 1259,
   "walk_min": 24,
+  "walk_source": "estimate",
   "status": {
    "code": "check",
    "label": "영업 여부 확인 필요",
@@ -6540,6 +6608,7 @@
   ],
   "distance_m": 1302,
   "walk_min": 25,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -6657,6 +6726,7 @@
   ],
   "distance_m": 1417,
   "walk_min": 27,
+  "walk_source": "estimate",
   "status": {
    "code": "active",
    "label": "영업 중으로 보임",
@@ -6743,6 +6813,7 @@
   "pay_options": [],
   "distance_m": 1478,
   "walk_min": 29,
+  "walk_source": "estimate",
   "status": {
    "code": "check",
    "label": "영업 여부 확인 필요",

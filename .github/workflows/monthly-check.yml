@@ -1,7 +1,8 @@
 # 매달 한 번 가게 상태를 다시 확인하고, 바뀐 점이 있으면 데이터를 고쳐 올리고 이슈로 알려 줍니다.
 # 필요한 비밀 값(저장소 Settings → Secrets and variables → Actions → New repository secret):
 #   DATA_GO_KR_SERVICE_KEY  공공데이터포털 인증키(Decoding). 인허가 자료(영업·폐업, 유흥·단란주점) 확인
-#   KAKAO_REST_API_KEY      (선택) 카카오 로컬 API. 새 가게 찾기, 지도에서 내려간 가게 확인
+#   KAKAO_REST_API_KEY      (선택) 카카오 REST API 키. 새 가게 찾기, 지도에서 내려간 가게 확인,
+#                           학교에서 걷는 시간(카카오맵 도보 경로 조회, 새 가게·좌표 바뀐 가게만)
 #   NAVER_CLIENT_ID / NAVER_CLIENT_SECRET  (선택) 네이버 블로그 검색 API. 최근 후기 날짜 확인
 # 비밀 값이 없는 부분은 건너뛰고, 앞서 확인한 결과를 그대로 유지합니다.
 name: monthly-check
@@ -43,6 +44,11 @@ jobs:
           for kind in 유흥주점영업 단란주점영업 일반음식점 휴게음식점; do
             python -m mohyeon_eats fetch-licenses --kind "$kind" || echo "::warning::$kind 자료를 받지 못했어요. 활용 신청과 인증키를 확인해 주세요."
           done
+
+      - name: 걷는 시간 재기 (카카오 도보 길찾기)
+        if: env.KAKAO_REST_API_KEY != ''
+        continue-on-error: true
+        run: python -m mohyeon_eats walk-times || echo "::warning::걷는 시간을 재지 못했어요. 카카오맵 API 사용 설정과 키를 확인해 주세요."
 
       - name: 다시 확인하고 데이터 만들기
         run: python -m mohyeon_eats refresh --localdata-dir data/localdata

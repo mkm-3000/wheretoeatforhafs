@@ -8,6 +8,7 @@ import sqlite3
 from pathlib import Path
 
 from . import assess, config, geo
+from . import walk as walk_mod
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
@@ -87,7 +88,7 @@ def load_guide(path: Path) -> list[dict]:
 
 
 def assemble(details: dict, geos: dict, guide: list[dict], as_of=config.DATA_AS_OF,
-             community: dict | None = None) -> list[dict]:
+             community: dict | None = None, walks: dict | None = None) -> list[dict]:
     by_id = {g["kakao_id"]: g for g in guide if g["kakao_id"]}
     community = community or {}
     records = []
@@ -109,6 +110,7 @@ def assemble(details: dict, geos: dict, guide: list[dict], as_of=config.DATA_AS_
             })
             rec["distance_m"] = geo.from_school_m(lat, lon)
             rec["walk_min"] = geo.walk_minutes(rec["distance_m"])
+            walk_mod.apply(rec, (walks or {}).get(kid))
         if kid in community:
             rec["community"] = community[kid]
         records.append(assess.enrich(rec, as_of))
@@ -123,7 +125,7 @@ def assemble(details: dict, geos: dict, guide: list[dict], as_of=config.DATA_AS_
 
 
 FLAT_COLUMNS = [
-    "kakao_id", "name", "source", "category", "address", "tel", "lat", "lon", "distance_m", "walk_min",
+    "kakao_id", "name", "source", "category", "address", "tel", "lat", "lon", "distance_m", "walk_min", "walk_source", "walk_route_m",
     "status_code", "status_label", "capacity_level", "capacity_label", "alcohol_level", "alcohol_label",
     "est_per_person", "price_band", "weekday_close", "closed_days", "hours", "rating", "rating_count",
     "last_review", "last_blog", "community_reviews", "community_rating", "facilities", "parking", "pay_options", "good_price_shop", "guide_section",
@@ -136,6 +138,7 @@ def flatten(r: dict) -> dict:
         "kakao_id": r.get("kakao_id"), "name": r["name"], "source": r["source"],
         "category": r.get("category"), "address": r.get("address"), "tel": r.get("tel"),
         "lat": r.get("lat"), "lon": r.get("lon"), "distance_m": r.get("distance_m"), "walk_min": r.get("walk_min"),
+        "walk_source": r.get("walk_source"), "walk_route_m": r.get("walk_route_m"),
         "status_code": r["status"]["code"], "status_label": r["status"]["label"],
         "capacity_level": r["capacity"]["level"], "capacity_label": r["capacity"]["label"],
         "alcohol_level": r["alcohol"]["level"], "alcohol_label": r["alcohol"]["label"],
@@ -247,7 +250,8 @@ def main() -> list[dict]:
     geos = load_geo(RAW / "kakao_geo_2026-12-11.psv")
     guide = load_guide(ROOT / "data" / "seed_guide.csv")
     from . import community as community_mod
-    records = assemble(details, geos, guide, community=community_mod.summarize(community_mod.load_reviews()))
+    records = assemble(details, geos, guide, community=community_mod.summarize(community_mod.load_reviews()),
+                       walks=walk_mod.load())
     refresh_path = OUT / "refresh_report.json"
     report = None
     if refresh_path.exists():

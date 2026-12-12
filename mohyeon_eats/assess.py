@@ -208,7 +208,10 @@ def score(rec: dict, payer: str, people: int, day: str, start: str, duration_min
 
     walk = rec.get("walk_min") or 99
     dist = 1.0 if walk <= 10 else 0.8 if walk <= 15 else 0.5 if walk <= 20 else 0.2
-    reasons.append(f"학교에서 걸어서 약 {walk}분 (직선거리 {rec.get('distance_m', 0):,}m 기준 추정)")
+    if rec.get("walk_source") == "kakao":
+        reasons.append(f"학교에서 걸어서 {walk}분 (카카오 도보 길찾기, {rec.get('walk_route_m', 0):,}m)")
+    else:
+        reasons.append(f"학교에서 걸어서 약 {walk}분 (직선거리 {rec.get('distance_m', 0):,}m 기준 추정)")
 
     r, n = rec.get("rating_combined", rec.get("rating")), rec.get("rating_count_combined", rec.get("rating_count")) or 0
     if r is None:
