@@ -81,9 +81,11 @@
    "latest_link": "https://blog.naver.com/ss970827/224469824407",
    "closed_mentions": 0,
    "group_mentions": 0,
-   "positive_posts": 2,
+   "positive_posts": 1,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 1,
+   "polarity_posts": 1
   },
   "license": {
    "state": "open",
@@ -185,9 +187,11 @@
    "latest_link": "https://blog.naver.com/hansol0628/224246730063",
    "closed_mentions": 0,
    "group_mentions": 0,
-   "positive_posts": 2,
+   "positive_posts": 1,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 2,
+   "polarity_posts": 1
   },
   "license": {
    "state": "open",
@@ -311,9 +315,11 @@
    "latest_link": "https://blog.naver.com/ggorrrk/224512754056",
    "closed_mentions": 0,
    "group_mentions": 0,
-   "positive_posts": 2,
+   "positive_posts": 0,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 0,
+   "polarity_posts": 0
   },
   "license": {
    "state": "open",
@@ -421,7 +427,7 @@
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 5개 (칭찬 5 · 아쉬움 0) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 4개 (칭찬 4 · 아쉬움 0) → ★4.5 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "화일",
   "weekday_close": "19:30",
@@ -432,9 +438,11 @@
    "latest_link": "https://blog.naver.com/bangbanggokgok42/224486883937",
    "closed_mentions": 0,
    "group_mentions": 0,
-   "positive_posts": 5,
+   "positive_posts": 4,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 6,
+   "polarity_posts": 4
   },
   "license": {
    "state": "open",
@@ -530,10 +538,10 @@
    "method": "무게 단위 판매라 1인 비용을 어림하지 않음",
    "band": "가격 정보 부족"
   },
-  "rating_combined": 3.5,
-  "rating_count_combined": 10.0,
+  "rating_combined": 3.6,
+  "rating_count_combined": 6.0,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 23개 (칭찬 21 · 아쉬움 2) → ★3.4 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 12개 (칭찬 10 · 아쉬움 2) → ★3.5 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "21:00",
@@ -544,9 +552,11 @@
    "latest_link": "https://blog.naver.com/wxovx/224445101153",
    "closed_mentions": 0,
    "group_mentions": 0,
-   "positive_posts": 21,
+   "positive_posts": 10,
    "negative_posts": 2,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 11,
+   "polarity_posts": 12
   },
   "license": {
    "state": "open",
@@ -636,9 +646,7 @@
   },
   "rating_combined": null,
   "rating_count_combined": 0,
-  "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 3개 (칭찬 3 · 아쉬움 0) → ★4.1 (다른 가게와 비교한 상대값, 협찬 글 제외)"
-  ],
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "24:00",
   "naver_blog": {
@@ -648,9 +656,11 @@
    "latest_link": "https://blog.naver.com/kkom_note/224512393130",
    "closed_mentions": 0,
    "group_mentions": 0,
-   "positive_posts": 3,
-   "negative_posts": 0,
-   "ad_posts": 0
+   "positive_posts": 2,
+   "negative_posts": 1,
+   "ad_posts": 0,
+   "polarity_sum": 2,
+   "polarity_posts": 2
   },
   "license": {
    "state": "open",
@@ -731,10 +741,10 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
-  "rating_combined": 3.7,
-  "rating_count_combined": 10.0,
+  "rating_combined": 3.6,
+  "rating_count_combined": 5.0,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 30개 (칭찬 28 · 아쉬움 2) → ★3.6 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 10개 (칭찬 9 · 아쉬움 2) → ★3.5 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "금",
   "weekday_close": "21:30",
@@ -742,12 +752,14 @@
    "posts_found": 78,
    "posts_last_12m": 78,
    "latest_post": "2026-12-12",
-   "latest_link": "https://blog.naver.com/sbiznews00/224505545358",
+   "latest_link": "https://blog.naver.com/the_world_of_peace/224513722975",
    "closed_mentions": 0,
    "group_mentions": 1,
-   "positive_posts": 28,
+   "positive_posts": 9,
    "negative_posts": 2,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 9,
+   "polarity_posts": 10
   },
   "license": {
    "state": "open",
@@ -844,9 +856,11 @@
    "latest_link": "https://blog.naver.com/oosnoooy/223484268115",
    "closed_mentions": 0,
    "group_mentions": 0,
-   "positive_posts": 2,
+   "positive_posts": 1,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 1,
+   "polarity_posts": 1
   },
   "license": {
    "state": "open",
@@ -925,10 +939,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 3.9,
-  "rating_count_combined": 10.0,
+  "rating_combined": 4.3,
+  "rating_count_combined": 9.5,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 23개 (칭찬 22 · 아쉬움 1) → ★3.8 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 19개 (칭찬 19 · 아쉬움 1) → ★4.4 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "다음 날 03:00",
@@ -939,9 +953,11 @@
    "latest_link": "https://blog.naver.com/mj_0924/224499873737",
    "closed_mentions": 0,
    "group_mentions": 2,
-   "positive_posts": 22,
+   "positive_posts": 19,
    "negative_posts": 1,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 25,
+   "polarity_posts": 19
   },
   "license": {
    "state": "open",
@@ -1051,10 +1067,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 3.2,
-  "rating_count_combined": 7.0,
+  "rating_combined": null,
+  "rating_count_combined": 0,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 14개 (칭찬 12 · 아쉬움 2) → ★2.9 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 5개 (칭찬 3 · 아쉬움 2) → ★2.7 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "22:00",
@@ -1065,9 +1081,11 @@
    "latest_link": "https://blog.naver.com/handsvery_04/224504066986",
    "closed_mentions": 0,
    "group_mentions": 2,
-   "positive_posts": 12,
+   "positive_posts": 3,
    "negative_posts": 2,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 2,
+   "polarity_posts": 5
   },
   "license": {
    "state": "open",
@@ -1152,9 +1170,7 @@
   },
   "rating_combined": null,
   "rating_count_combined": 0,
-  "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 3개 (칭찬 3 · 아쉬움 0) → ★4.1 (다른 가게와 비교한 상대값, 협찬 글 제외)"
-  ],
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "21:00",
   "naver_blog": {
@@ -1164,9 +1180,11 @@
    "latest_link": "https://blog.naver.com/ondo_10/224495616558",
    "closed_mentions": 0,
    "group_mentions": 0,
-   "positive_posts": 3,
+   "positive_posts": 0,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 0,
+   "polarity_posts": 0
   },
   "license": {
    "state": "open",
@@ -1253,10 +1271,10 @@
    "method": "가장 싼 고기 1인분 × 1.3 + 식사·음료 2천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 4.2,
-  "rating_count_combined": 5.5,
+  "rating_combined": 4.3,
+  "rating_count_combined": 4.0,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 11개 (칭찬 11 · 아쉬움 0) → ★4.3 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 8개 (칭찬 8 · 아쉬움 0) → ★4.4 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": null,
@@ -1267,9 +1285,11 @@
    "latest_link": "https://blog.naver.com/morningbbang__/224459306054",
    "closed_mentions": 0,
    "group_mentions": 0,
-   "positive_posts": 11,
+   "positive_posts": 8,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 11,
+   "polarity_posts": 8
   },
   "license": {
    "state": "open",
@@ -1363,7 +1383,7 @@
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 3개 (칭찬 3 · 아쉬움 0) → ★4.1 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 3개 (칭찬 3 · 아쉬움 0) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": null,
@@ -1376,7 +1396,9 @@
    "group_mentions": 2,
    "positive_posts": 3,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 4,
+   "polarity_posts": 3
   },
   "license": {
    "state": "open",
@@ -1468,10 +1490,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 4.2,
-  "rating_count_combined": 5.0,
+  "rating_combined": null,
+  "rating_count_combined": 0,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 10개 (칭찬 10 · 아쉬움 0) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 4개 (칭찬 4 · 아쉬움 0) → ★4.1 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "21:00",
@@ -1482,9 +1504,11 @@
    "latest_link": "https://blog.naver.com/chzoon312/224425200666",
    "closed_mentions": 0,
    "group_mentions": 0,
-   "positive_posts": 10,
+   "positive_posts": 4,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 5,
+   "polarity_posts": 4
   },
   "license": {
    "state": "open",
@@ -1578,10 +1602,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 5천~2만 원"
   },
-  "rating_combined": 4.2,
-  "rating_count_combined": 6.5,
+  "rating_combined": 3.9,
+  "rating_count_combined": 5.5,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 13개 (칭찬 13 · 아쉬움 0) → ★4.3 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 11개 (칭찬 10 · 아쉬움 1) → ★3.9 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "일",
   "weekday_close": "20:30",
@@ -1592,9 +1616,11 @@
    "latest_link": "https://blog.naver.com/inbok23/224308532041",
    "closed_mentions": 0,
    "group_mentions": 0,
-   "positive_posts": 13,
-   "negative_posts": 0,
-   "ad_posts": 0
+   "positive_posts": 10,
+   "negative_posts": 1,
+   "ad_posts": 0,
+   "polarity_sum": 12,
+   "polarity_posts": 11
   },
   "license": {
    "state": "open",
@@ -1709,10 +1735,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 4.0,
-  "rating_count_combined": 10.0,
+  "rating_combined": 3.7,
+  "rating_count_combined": 7.5,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 41개 (칭찬 40 · 아쉬움 1) → ★4.0 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 15개 (칭찬 14 · 아쉬움 1) → ★3.6 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "23:00",
@@ -1723,9 +1749,11 @@
    "latest_link": "https://blog.naver.com/tpwlsdltu/224505925849",
    "closed_mentions": 0,
    "group_mentions": 2,
-   "positive_posts": 40,
+   "positive_posts": 14,
    "negative_posts": 1,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 15,
+   "polarity_posts": 15
   },
   "license": {
    "state": "open",
@@ -1812,10 +1840,10 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
-  "rating_combined": 4.2,
-  "rating_count_combined": 4.0,
+  "rating_combined": null,
+  "rating_count_combined": 0,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 8개 (칭찬 8 · 아쉬움 0) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 5개 (칭찬 5 · 아쉬움 0) → ★3.7 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": null,
@@ -1826,9 +1854,11 @@
    "latest_link": "https://blog.naver.com/purebliss--/224472384128",
    "closed_mentions": 0,
    "group_mentions": 0,
-   "positive_posts": 8,
+   "positive_posts": 5,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 5,
+   "polarity_posts": 5
   },
   "license": {
    "state": "open",
@@ -1919,10 +1949,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 3.8,
+  "rating_combined": 3.4,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 38개 (칭찬 36 · 아쉬움 2) → ★3.7 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 22개 (칭찬 19 · 아쉬움 3) → ★3.3 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "24:00",
@@ -1933,9 +1963,11 @@
    "latest_link": "https://blog.naver.com/hello_jin_99/224513097210",
    "closed_mentions": 0,
    "group_mentions": 1,
-   "positive_posts": 36,
-   "negative_posts": 2,
-   "ad_posts": 0
+   "positive_posts": 19,
+   "negative_posts": 3,
+   "ad_posts": 0,
+   "polarity_sum": 19,
+   "polarity_posts": 22
   },
   "license": {
    "state": "open",
@@ -2050,10 +2082,10 @@
    "method": "가장 싼 고기 1인분 × 1.3 + 식사·음료 2천 원으로 계산",
    "band": "2만 원 초과"
   },
-  "rating_combined": 4.3,
-  "rating_count_combined": 10.0,
+  "rating_combined": 4.6,
+  "rating_count_combined": 9.5,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 30개 (칭찬 30 · 아쉬움 0) → ★4.3 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 19개 (칭찬 19 · 아쉬움 0) → ★4.7 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "일",
   "weekday_close": "22:00",
@@ -2064,9 +2096,11 @@
    "latest_link": "https://blog.naver.com/ithopehi/224486400079",
    "closed_mentions": 0,
    "group_mentions": 1,
-   "positive_posts": 30,
+   "positive_posts": 19,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 27,
+   "polarity_posts": 19
   },
   "license": {
    "state": "open",
@@ -2145,10 +2179,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 4.1,
-  "rating_count_combined": 3.5,
+  "rating_combined": null,
+  "rating_count_combined": 0,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 7개 (칭찬 7 · 아쉬움 0) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 4개 (칭찬 4 · 아쉬움 0) → ★4.1 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "24:00",
@@ -2159,9 +2193,11 @@
    "latest_link": "https://blog.naver.com/em_eee/224488402943",
    "closed_mentions": 0,
    "group_mentions": 0,
-   "positive_posts": 7,
+   "positive_posts": 4,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 5,
+   "polarity_posts": 4
   },
   "license": {
    "state": "open",
@@ -2254,7 +2290,9 @@
    "group_mentions": 0,
    "positive_posts": 0,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 0,
+   "polarity_posts": 0
   },
   "license": {
    "state": "open",
@@ -2372,10 +2410,10 @@
    "method": "가장 싼 고기 1인분 × 1.3 + 식사·음료 2천 원으로 계산",
    "band": "1만 5천~2만 원"
   },
-  "rating_combined": 4.0,
+  "rating_combined": 3.7,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 42개 (칭찬 41 · 아쉬움 1) → ★4.1 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 22개 (칭찬 22 · 아쉬움 1) → ★3.6 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "토",
   "weekday_close": "23:00",
@@ -2386,9 +2424,11 @@
    "latest_link": "https://blog.naver.com/93_112/224513698750",
    "closed_mentions": 0,
    "group_mentions": 7,
-   "positive_posts": 41,
+   "positive_posts": 22,
    "negative_posts": 1,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 22,
+   "polarity_posts": 22
   },
   "license": {
    "state": "open",
@@ -2480,10 +2520,10 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
-  "rating_combined": 3.9,
-  "rating_count_combined": 10.0,
+  "rating_combined": 4.1,
+  "rating_count_combined": 9.5,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 28개 (칭찬 27 · 아쉬움 1) → ★3.9 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 19개 (칭찬 19 · 아쉬움 1) → ★4.1 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "일",
   "weekday_close": "23:00",
@@ -2494,9 +2534,11 @@
    "latest_link": "https://blog.naver.com/yjhan1196/224337355843",
    "closed_mentions": 0,
    "group_mentions": 2,
-   "positive_posts": 27,
+   "positive_posts": 19,
    "negative_posts": 1,
-   "ad_posts": 1
+   "ad_posts": 1,
+   "polarity_sum": 23,
+   "polarity_posts": 19
   },
   "license": {
    "state": "open",
@@ -2587,9 +2629,7 @@
   },
   "rating_combined": null,
   "rating_count_combined": 0,
-  "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 3개 (칭찬 3 · 아쉬움 0) → ★4.1 (다른 가게와 비교한 상대값, 협찬 글 제외)"
-  ],
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "22:00",
   "naver_blog": {
@@ -2599,9 +2639,11 @@
    "latest_link": "https://blog.naver.com/simjunbo12/224511441836",
    "closed_mentions": 0,
    "group_mentions": 0,
-   "positive_posts": 3,
+   "positive_posts": 2,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 2,
+   "polarity_posts": 2
   },
   "license": {
    "state": "open",
@@ -2710,10 +2752,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 3.8,
+  "rating_combined": 3.7,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 20개 (칭찬 19 · 아쉬움 1) → ★3.8 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 20개 (칭찬 20 · 아쉬움 1) → ★3.6 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "일",
   "weekday_close": "21:00",
@@ -2724,9 +2766,11 @@
    "latest_link": "https://blog.naver.com/legit23/224512243296",
    "closed_mentions": 0,
    "group_mentions": 2,
-   "positive_posts": 19,
+   "positive_posts": 20,
    "negative_posts": 1,
-   "ad_posts": 1
+   "ad_posts": 1,
+   "polarity_sum": 20,
+   "polarity_posts": 20
   },
   "license": {
    "state": "open",
@@ -2821,7 +2865,9 @@
    "group_mentions": 0,
    "positive_posts": 0,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 0,
+   "polarity_posts": 0
   },
   "license": {
    "state": "open",
@@ -2922,9 +2968,11 @@
    "latest_link": "https://blog.naver.com/dhqhfka274/224445656002",
    "closed_mentions": 0,
    "group_mentions": 0,
-   "positive_posts": 2,
+   "positive_posts": 0,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 0,
+   "polarity_posts": 0
   },
   "license": {
    "state": "open",
@@ -3005,10 +3053,10 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
-  "rating_combined": 3.4,
-  "rating_count_combined": 3.5,
+  "rating_combined": null,
+  "rating_count_combined": 0,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 7개 (칭찬 6 · 아쉬움 1) → ★3.1 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 5개 (칭찬 4 · 아쉬움 1) → ★3.4 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "일",
   "weekday_close": "20:30",
@@ -3019,9 +3067,11 @@
    "latest_link": "https://nowgnoy.tistory.com/10498",
    "closed_mentions": 0,
    "group_mentions": 0,
-   "positive_posts": 6,
+   "positive_posts": 4,
    "negative_posts": 1,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 4,
+   "polarity_posts": 5
   },
   "license": {
    "state": "open",
@@ -3143,7 +3193,9 @@
    "group_mentions": 0,
    "positive_posts": 0,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 0,
+   "polarity_posts": 0
   },
   "license": {
    "state": "open",
@@ -3256,10 +3308,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 4.0,
-  "rating_count_combined": 10.0,
+  "rating_combined": 3.6,
+  "rating_count_combined": 5.5,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 30개 (칭찬 29 · 아쉬움 1) → ★3.9 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 11개 (칭찬 10 · 아쉬움 1) → ★3.5 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "21:00",
@@ -3270,9 +3322,11 @@
    "latest_link": "https://blog.naver.com/chloepark472/224508064293",
    "closed_mentions": 0,
    "group_mentions": 0,
-   "positive_posts": 29,
+   "positive_posts": 10,
    "negative_posts": 1,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 10,
+   "polarity_posts": 11
   },
   "license": {
    "state": "open",
@@ -3382,10 +3436,10 @@
    "method": "간식·디저트 메뉴 가격 중앙값",
    "band": "1만 원 이하"
   },
-  "rating_combined": 4.3,
+  "rating_combined": 4.0,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 50개 (칭찬 50 · 아쉬움 0) → ★4.3 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 30개 (칭찬 30 · 아쉬움 1) → ★4.0 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "22:00",
@@ -3396,9 +3450,11 @@
    "latest_link": "https://blog.naver.com/gkssk4827/224513528917",
    "closed_mentions": 0,
    "group_mentions": 6,
-   "positive_posts": 50,
-   "negative_posts": 0,
-   "ad_posts": 0
+   "positive_posts": 30,
+   "negative_posts": 1,
+   "ad_posts": 0,
+   "polarity_sum": 35,
+   "polarity_posts": 30
   },
   "license": {
    "state": "open",
@@ -3501,10 +3557,10 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
-  "rating_combined": 4.0,
+  "rating_combined": 3.7,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 80개 (칭찬 78 · 아쉬움 2) → ★4.0 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 33개 (칭찬 31 · 아쉬움 2) → ★3.6 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "22:00",
@@ -3515,9 +3571,11 @@
    "latest_link": "https://blog.naver.com/decalcom/224513473235",
    "closed_mentions": 0,
    "group_mentions": 3,
-   "positive_posts": 78,
+   "positive_posts": 31,
    "negative_posts": 2,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 33,
+   "polarity_posts": 33
   },
   "license": {
    "state": "open",
@@ -3610,7 +3668,7 @@
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 5개 (칭찬 5 · 아쉬움 0) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 3개 (칭찬 3 · 아쉬움 0) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "일",
   "weekday_close": "23:00",
@@ -3621,9 +3679,11 @@
    "latest_link": "https://blog.naver.com/kkh102938/224504240214",
    "closed_mentions": 0,
    "group_mentions": 1,
-   "positive_posts": 5,
+   "positive_posts": 3,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 4,
+   "polarity_posts": 3
   },
   "license": {
    "state": "open",
@@ -3708,10 +3768,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": 4.0,
-  "rating_count_combined": 10.0,
+  "rating_combined": 3.1,
+  "rating_count_combined": 8.0,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 32개 (칭찬 31 · 아쉬움 1) → ★4.0 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 16개 (칭찬 14 · 아쉬움 2) → ★2.9 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "21:15",
@@ -3722,9 +3782,11 @@
    "latest_link": "https://blog.naver.com/jmh1619/224512573727",
    "closed_mentions": 0,
    "group_mentions": 0,
-   "positive_posts": 31,
-   "negative_posts": 1,
-   "ad_posts": 0
+   "positive_posts": 14,
+   "negative_posts": 2,
+   "ad_posts": 0,
+   "polarity_sum": 11,
+   "polarity_posts": 16
   },
   "license": {
    "state": "open",
@@ -3819,7 +3881,7 @@
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 5개 (칭찬 5 · 아쉬움 0) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 3개 (칭찬 3 · 아쉬움 0) → ★4.7 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "23:00",
@@ -3830,9 +3892,11 @@
    "latest_link": "https://blog.naver.com/rubyk6429/224237647966",
    "closed_mentions": 1,
    "group_mentions": 0,
-   "positive_posts": 5,
+   "positive_posts": 3,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 5,
+   "polarity_posts": 3
   },
   "license": {
    "state": "open",
@@ -3941,10 +4005,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 4.3,
-  "rating_count_combined": 10.0,
+  "rating_combined": 4.5,
+  "rating_count_combined": 7.0,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 42개 (칭찬 42 · 아쉬움 0) → ★4.3 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 14개 (칭찬 14 · 아쉬움 0) → ★4.6 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "일",
   "weekday_close": "19:30",
@@ -3955,9 +4019,11 @@
    "latest_link": "https://blog.naver.com/love77279/224487472882",
    "closed_mentions": 0,
    "group_mentions": 0,
-   "positive_posts": 42,
+   "positive_posts": 14,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 20,
+   "polarity_posts": 14
   },
   "license": {
    "state": "open",
@@ -4075,10 +4141,10 @@
    "method": "가장 싼 고기 1인분 × 1.3 + 식사·음료 2천 원으로 계산",
    "band": "1만 5천~2만 원"
   },
-  "rating_combined": 4.1,
+  "rating_combined": 4.2,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 66개 (칭찬 65 · 아쉬움 1) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 25개 (칭찬 24 · 아쉬움 1) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "22:00",
@@ -4089,9 +4155,11 @@
    "latest_link": "https://blog.naver.com/lsuman222/224491488764",
    "closed_mentions": 1,
    "group_mentions": 4,
-   "positive_posts": 65,
+   "positive_posts": 24,
    "negative_posts": 1,
-   "ad_posts": 22
+   "ad_posts": 22,
+   "polarity_sum": 31,
+   "polarity_posts": 25
   },
   "license": {
    "state": "open",
@@ -4183,9 +4251,7 @@
   },
   "rating_combined": null,
   "rating_count_combined": 0,
-  "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 3개 (칭찬 3 · 아쉬움 0) → ★4.1 (다른 가게와 비교한 상대값, 협찬 글 제외)"
-  ],
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "22:00",
   "naver_blog": {
@@ -4195,9 +4261,11 @@
    "latest_link": "https://blog.naver.com/lsuman222/224491488764",
    "closed_mentions": 0,
    "group_mentions": 0,
-   "positive_posts": 3,
+   "positive_posts": 0,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 0,
+   "polarity_posts": 0
   },
   "license": {
    "state": "open",
@@ -4281,10 +4349,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": 4.1,
+  "rating_combined": 4.2,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 59개 (칭찬 58 · 아쉬움 1) → ★4.1 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 35개 (칭찬 34 · 아쉬움 3) → ★4.3 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "22:00",
@@ -4295,9 +4363,11 @@
    "latest_link": "https://blog.naver.com/redbluetree/224507799256",
    "closed_mentions": 0,
    "group_mentions": 2,
-   "positive_posts": 58,
-   "negative_posts": 1,
-   "ad_posts": 1
+   "positive_posts": 34,
+   "negative_posts": 3,
+   "ad_posts": 1,
+   "polarity_sum": 44,
+   "polarity_posts": 35
   },
   "license": {
    "state": "open",
@@ -4402,10 +4472,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 4.2,
+  "rating_combined": 3.9,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 95개 (칭찬 94 · 아쉬움 1) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 95개 (칭찬 94 · 아쉬움 1) → ★3.8 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "일",
   "weekday_close": "23:00",
@@ -4418,7 +4488,9 @@
    "group_mentions": 7,
    "positive_posts": 94,
    "negative_posts": 1,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 104,
+   "polarity_posts": 95
   },
   "meat": false
  },
@@ -4502,9 +4574,11 @@
    "latest_link": "https://blog.naver.com/kdspmj12/224463796554",
    "closed_mentions": 0,
    "group_mentions": 0,
-   "positive_posts": 1,
+   "positive_posts": 0,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 0,
+   "polarity_posts": 0
   },
   "license": {
    "state": "open",
@@ -4590,9 +4664,7 @@
   },
   "rating_combined": null,
   "rating_count_combined": 0,
-  "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 4개 (칭찬 4 · 아쉬움 0) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
-  ],
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "다음 날 03:00",
   "naver_blog": {
@@ -4602,9 +4674,11 @@
    "latest_link": "https://blog.naver.com/joah_09/224482274859",
    "closed_mentions": 0,
    "group_mentions": 1,
-   "positive_posts": 4,
+   "positive_posts": 2,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 3,
+   "polarity_posts": 2
   },
   "license": {
    "state": "open",
@@ -4716,10 +4790,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": 4.1,
+  "rating_combined": 4.6,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 56개 (칭찬 55 · 아쉬움 1) → ★4.1 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 31개 (칭찬 31 · 아쉬움 1) → ★4.7 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "토",
   "weekday_close": "19:30",
@@ -4730,9 +4804,11 @@
    "latest_link": "https://blog.naver.com/dpwl322/224504520774",
    "closed_mentions": 1,
    "group_mentions": 0,
-   "positive_posts": 55,
+   "positive_posts": 31,
    "negative_posts": 1,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 44,
+   "polarity_posts": 31
   },
   "same_building_adult": [
    {
@@ -4829,11 +4905,9 @@
    "method": "1인 비용을 어림할 메뉴가 없음",
    "band": "가격 정보 부족"
   },
-  "rating_combined": 4.1,
-  "rating_count_combined": 3.0,
-  "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 6개 (칭찬 6 · 아쉬움 0) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
-  ],
+  "rating_combined": null,
+  "rating_count_combined": 0,
+  "rating_sources": [],
   "closed_days": "일",
   "weekday_close": "20:00",
   "naver_blog": {
@@ -4843,9 +4917,11 @@
    "latest_link": "https://blog.naver.com/a1030am/224340519358",
    "closed_mentions": 0,
    "group_mentions": 0,
-   "positive_posts": 6,
+   "positive_posts": 2,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 2,
+   "polarity_posts": 2
   },
   "same_building_adult": [
    {
@@ -4938,7 +5014,7 @@
   "rating_combined": 4.2,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 80개 (칭찬 79 · 아쉬움 1) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 40개 (칭찬 38 · 아쉬움 2) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "11:50",
@@ -4949,9 +5025,11 @@
    "latest_link": "https://blog.naver.com/gkssk4827/224513528917",
    "closed_mentions": 0,
    "group_mentions": 13,
-   "positive_posts": 79,
-   "negative_posts": 1,
-   "ad_posts": 0
+   "positive_posts": 38,
+   "negative_posts": 2,
+   "ad_posts": 0,
+   "polarity_sum": 49,
+   "polarity_posts": 40
   },
   "meat": false
  },
@@ -5046,10 +5124,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 4.1,
+  "rating_combined": 4.2,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 44개 (칭찬 43 · 아쉬움 1) → ★4.1 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 25개 (칭찬 24 · 아쉬움 1) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "23:00",
@@ -5060,9 +5138,11 @@
    "latest_link": "https://blog.naver.com/drunken_ingchanae/224513622373",
    "closed_mentions": 0,
    "group_mentions": 2,
-   "positive_posts": 43,
+   "positive_posts": 24,
    "negative_posts": 1,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 31,
+   "polarity_posts": 25
   },
   "license": {
    "state": "open",
@@ -5154,10 +5234,10 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
-  "rating_combined": 4.1,
-  "rating_count_combined": 3.5,
+  "rating_combined": null,
+  "rating_count_combined": 0,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 7개 (칭찬 7 · 아쉬움 0) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 3개 (칭찬 3 · 아쉬움 0) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "24:00",
@@ -5168,9 +5248,11 @@
    "latest_link": "https://blog.naver.com/dpwls2891/224290217792",
    "closed_mentions": 0,
    "group_mentions": 2,
-   "positive_posts": 7,
+   "positive_posts": 3,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 4,
+   "polarity_posts": 3
   },
   "license": {
    "state": "open",
@@ -5264,9 +5346,11 @@
    "latest_link": "https://blog.naver.com/dailyna_42/224512545084",
    "closed_mentions": 0,
    "group_mentions": 0,
-   "positive_posts": 2,
+   "positive_posts": 1,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 1,
+   "polarity_posts": 1
   },
   "meat": true
  },
@@ -5359,10 +5443,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": 3.9,
-  "rating_count_combined": 10.0,
+  "rating_combined": 3.6,
+  "rating_count_combined": 6.5,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 26개 (칭찬 25 · 아쉬움 1) → ★3.9 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 13개 (칭찬 12 · 아쉬움 1) → ★3.5 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "다음 날 01:00",
@@ -5373,9 +5457,11 @@
    "latest_link": "https://blog.naver.com/emilie47/224513715433",
    "closed_mentions": 0,
    "group_mentions": 1,
-   "positive_posts": 25,
+   "positive_posts": 12,
    "negative_posts": 1,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 12,
+   "polarity_posts": 13
   },
   "license": {
    "state": "open",
@@ -5467,10 +5553,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": 4.2,
-  "rating_count_combined": 9.5,
+  "rating_combined": 3.9,
+  "rating_count_combined": 5.5,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 19개 (칭찬 19 · 아쉬움 0) → ★4.3 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 11개 (칭찬 11 · 아쉬움 0) → ★3.9 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "24:00",
@@ -5481,9 +5567,11 @@
    "latest_link": "https://blog.naver.com/asobi_mohyeonhyundai/224513688121",
    "closed_mentions": 0,
    "group_mentions": 2,
-   "positive_posts": 19,
+   "positive_posts": 11,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 12,
+   "polarity_posts": 11
   },
   "license": {
    "state": "open",
@@ -5574,10 +5662,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": 3.7,
-  "rating_count_combined": 8.0,
+  "rating_combined": 4.5,
+  "rating_count_combined": 4.0,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 16개 (칭찬 15 · 아쉬움 1) → ★3.7 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 8개 (칭찬 8 · 아쉬움 1) → ★4.7 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "20:00",
@@ -5588,9 +5676,11 @@
    "latest_link": "https://blog.naver.com/kjin9106/224453140783",
    "closed_mentions": 0,
    "group_mentions": 2,
-   "positive_posts": 15,
+   "positive_posts": 8,
    "negative_posts": 1,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 12,
+   "polarity_posts": 8
   },
   "license": {
    "state": "open",
@@ -5706,10 +5796,10 @@
    "method": "가장 싼 고기 1인분 × 1.3 + 식사·음료 2천 원으로 계산",
    "band": "1만 5천~2만 원"
   },
-  "rating_combined": 3.6,
+  "rating_combined": 4.0,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 44개 (칭찬 41 · 아쉬움 3) → ★3.6 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 24개 (칭찬 21 · 아쉬움 4) → ★4.0 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "다음 날 01:00",
@@ -5720,9 +5810,11 @@
    "latest_link": "https://blog.naver.com/sianhajin/224451563230",
    "closed_mentions": 0,
    "group_mentions": 3,
-   "positive_posts": 41,
-   "negative_posts": 3,
-   "ad_posts": 0
+   "positive_posts": 21,
+   "negative_posts": 4,
+   "ad_posts": 0,
+   "polarity_sum": 28,
+   "polarity_posts": 24
   },
   "license": {
    "state": "open",
@@ -5823,7 +5915,9 @@
    "group_mentions": 0,
    "positive_posts": 0,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 0,
+   "polarity_posts": 0
   },
   "license": {
    "state": "open",
@@ -5908,10 +6002,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": 4.3,
-  "rating_count_combined": 10.0,
+  "rating_combined": 4.2,
+  "rating_count_combined": 8.0,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 33개 (칭찬 33 · 아쉬움 0) → ★4.3 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 16개 (칭찬 16 · 아쉬움 0) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "21:00",
@@ -5922,9 +6016,11 @@
    "latest_link": "https://blog.naver.com/bonacamp_/224501469775",
    "closed_mentions": 2,
    "group_mentions": 1,
-   "positive_posts": 33,
+   "positive_posts": 16,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 20,
+   "polarity_posts": 16
   },
   "license": {
    "state": "open",
@@ -6010,10 +6106,10 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
-  "rating_combined": 4.3,
-  "rating_count_combined": 10.0,
+  "rating_combined": 4.4,
+  "rating_count_combined": 7.0,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 44개 (칭찬 44 · 아쉬움 0) → ★4.3 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 14개 (칭찬 14 · 아쉬움 0) → ★4.5 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "다음 날 03:00",
@@ -6024,9 +6120,11 @@
    "latest_link": "https://blog.naver.com/bunkergym_/224513667572",
    "closed_mentions": 0,
    "group_mentions": 12,
-   "positive_posts": 44,
+   "positive_posts": 14,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 19,
+   "polarity_posts": 14
   },
   "license": {
    "state": "open",
@@ -6120,10 +6218,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": 4.2,
-  "rating_count_combined": 7.0,
+  "rating_combined": null,
+  "rating_count_combined": 0,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 14개 (칭찬 14 · 아쉬움 0) → ★4.3 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 5개 (칭찬 5 · 아쉬움 0) → ★4.1 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "21:00",
@@ -6134,9 +6232,11 @@
    "latest_link": "https://blog.naver.com/dailylife-yj/224513587565",
    "closed_mentions": 1,
    "group_mentions": 0,
-   "positive_posts": 14,
+   "positive_posts": 5,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 6,
+   "polarity_posts": 5
   },
   "license": {
    "state": "open",
@@ -6251,10 +6351,10 @@
    "method": "가장 싼 고기 1인분 × 1.3 + 식사·음료 2천 원으로 계산",
    "band": "1만 5천~2만 원"
   },
-  "rating_combined": 3.9,
-  "rating_count_combined": 10.0,
+  "rating_combined": 3.8,
+  "rating_count_combined": 7.5,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 28개 (칭찬 27 · 아쉬움 1) → ★3.9 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 15개 (칭찬 14 · 아쉬움 1) → ★3.8 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "토",
   "weekday_close": "22:00",
@@ -6265,9 +6365,11 @@
    "latest_link": "https://blog.naver.com/kimyejin15/224484058431",
    "closed_mentions": 1,
    "group_mentions": 1,
-   "positive_posts": 27,
+   "positive_posts": 14,
    "negative_posts": 1,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 16,
+   "polarity_posts": 15
   },
   "license": {
    "state": "open",
@@ -6359,7 +6461,7 @@
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 5개 (칭찬 5 · 아쉬움 0) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 4개 (칭찬 4 · 아쉬움 0) → ★4.1 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "19:30",
@@ -6370,9 +6472,11 @@
    "latest_link": "https://blog.naver.com/nibu3mik/224504268972",
    "closed_mentions": 0,
    "group_mentions": 0,
-   "positive_posts": 5,
+   "positive_posts": 4,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 5,
+   "polarity_posts": 4
   },
   "license": {
    "state": "open",
@@ -6463,9 +6567,7 @@
   },
   "rating_combined": null,
   "rating_count_combined": 0,
-  "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 3개 (칭찬 2 · 아쉬움 1) → ★2.5 (다른 가게와 비교한 상대값, 협찬 글 제외)"
-  ],
+  "rating_sources": [],
   "closed_days": "토",
   "weekday_close": "19:10",
   "naver_blog": {
@@ -6475,9 +6577,11 @@
    "latest_link": "https://blog.naver.com/rlatldms227/224423792730",
    "closed_mentions": 0,
    "group_mentions": 0,
-   "positive_posts": 2,
+   "positive_posts": 1,
    "negative_posts": 1,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 0,
+   "polarity_posts": 2
   },
   "license": {
    "state": "open",
@@ -6585,7 +6689,9 @@
    "group_mentions": 0,
    "positive_posts": 0,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 0,
+   "polarity_posts": 0
   },
   "license": {
    "state": "open",
@@ -6674,10 +6780,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 4.2,
-  "rating_count_combined": 4.5,
+  "rating_combined": null,
+  "rating_count_combined": 0,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 9개 (칭찬 9 · 아쉬움 0) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 5개 (칭찬 5 · 아쉬움 0) → ★3.7 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "23:30",
@@ -6688,9 +6794,11 @@
    "latest_link": "https://blog.naver.com/tlsthdud204/224381039600",
    "closed_mentions": 0,
    "group_mentions": 3,
-   "positive_posts": 9,
+   "positive_posts": 5,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 5,
+   "polarity_posts": 5
   },
   "license": {
    "state": "open",
@@ -6783,10 +6891,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": 3.3,
-  "rating_count_combined": 10.0,
+  "rating_combined": 3.4,
+  "rating_count_combined": 8.0,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 29개 (칭찬 26 · 아쉬움 3) → ★3.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 16개 (칭찬 14 · 아쉬움 4) → ★3.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "일",
   "weekday_close": "22:30",
@@ -6797,9 +6905,11 @@
    "latest_link": "https://blog.naver.com/qufseeker/224486364341",
    "closed_mentions": 3,
    "group_mentions": 1,
-   "positive_posts": 26,
-   "negative_posts": 3,
-   "ad_posts": 0
+   "positive_posts": 14,
+   "negative_posts": 4,
+   "ad_posts": 0,
+   "polarity_sum": 13,
+   "polarity_posts": 16
   },
   "license": {
    "state": "open",
@@ -6881,10 +6991,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 3.4,
-  "rating_count_combined": 3.5,
+  "rating_combined": 3.7,
+  "rating_count_combined": 3.0,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 7개 (칭찬 6 · 아쉬움 1) → ★3.1 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 6개 (칭찬 5 · 아쉬움 1) → ★3.4 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "화",
   "weekday_close": "23:00",
@@ -6895,9 +7005,11 @@
    "latest_link": "https://blog.naver.com/h__crystal/224513097499",
    "closed_mentions": 0,
    "group_mentions": 1,
-   "positive_posts": 6,
+   "positive_posts": 5,
    "negative_posts": 1,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 5,
+   "polarity_posts": 6
   },
   "license": {
    "state": "open",
@@ -6982,10 +7094,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": 4.2,
-  "rating_count_combined": 4.5,
+  "rating_combined": null,
+  "rating_count_combined": 0,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 9개 (칭찬 9 · 아쉬움 0) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 4개 (칭찬 4 · 아쉬움 0) → ★3.8 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "21:00",
@@ -6996,9 +7108,11 @@
    "latest_link": "https://blog.naver.com/jinaya90/223863065397",
    "closed_mentions": 0,
    "group_mentions": 0,
-   "positive_posts": 9,
+   "positive_posts": 4,
    "negative_posts": 0,
-   "ad_posts": 1
+   "ad_posts": 1,
+   "polarity_sum": 4,
+   "polarity_posts": 4
   },
   "license": {
    "state": "open",
@@ -7087,9 +7201,7 @@
   },
   "rating_combined": null,
   "rating_count_combined": 0,
-  "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 5개 (칭찬 5 · 아쉬움 0) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
-  ],
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": "20:00",
   "naver_blog": {
@@ -7099,9 +7211,11 @@
    "latest_link": "https://blog.naver.com/sseul_days/224464471877",
    "closed_mentions": 0,
    "group_mentions": 0,
-   "positive_posts": 5,
+   "positive_posts": 1,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 1,
+   "polarity_posts": 1
   },
   "license": {
    "state": "open",
@@ -7221,10 +7335,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": 4.3,
+  "rating_combined": 3.9,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 68개 (칭찬 68 · 아쉬움 0) → ★4.3 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 33개 (칭찬 33 · 아쉬움 2) → ★3.8 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "일",
   "weekday_close": "14:00",
@@ -7235,9 +7349,11 @@
    "latest_link": "https://blog.naver.com/vlclgmd11/224512413138",
    "closed_mentions": 1,
    "group_mentions": 3,
-   "positive_posts": 68,
-   "negative_posts": 0,
-   "ad_posts": 1
+   "positive_posts": 33,
+   "negative_posts": 2,
+   "ad_posts": 1,
+   "polarity_sum": 36,
+   "polarity_posts": 33
   },
   "license": {
    "state": "open",
@@ -7356,10 +7472,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 3.8,
+  "rating_combined": 4.0,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 61개 (칭찬 58 · 아쉬움 3) → ★3.8 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 30개 (칭찬 28 · 아쉬움 3) → ★4.0 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "월",
   "weekday_close": "22:00",
@@ -7370,9 +7486,11 @@
    "latest_link": "https://blog.naver.com/harryjuni_/224486110216",
    "closed_mentions": 1,
    "group_mentions": 3,
-   "positive_posts": 58,
+   "positive_posts": 28,
    "negative_posts": 3,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 35,
+   "polarity_posts": 30
   },
   "license": {
    "state": "open",
@@ -7461,10 +7579,10 @@
    "method": "간식·디저트 메뉴 가격 중앙값",
    "band": "1만 원 이하"
   },
-  "rating_combined": 3.4,
-  "rating_count_combined": 10.0,
+  "rating_combined": 3.5,
+  "rating_count_combined": 6.5,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 20개 (칭찬 18 · 아쉬움 2) → ★3.3 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 13개 (칭찬 11 · 아쉬움 2) → ★3.3 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "토일",
   "weekday_close": "14:00",
@@ -7475,9 +7593,11 @@
    "latest_link": "https://blog.naver.com/dalgonzip/224505088089",
    "closed_mentions": 3,
    "group_mentions": 1,
-   "positive_posts": 18,
+   "positive_posts": 11,
    "negative_posts": 2,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 11,
+   "polarity_posts": 13
   },
   "license": {
    "state": "open",
@@ -7590,10 +7710,10 @@
    "method": "가장 싼 고기 1인분 × 1.3 + 식사·음료 2천 원으로 계산",
    "band": "2만 원 초과"
   },
-  "rating_combined": 4.2,
-  "rating_count_combined": 10.0,
+  "rating_combined": 4.4,
+  "rating_count_combined": 6.0,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 27개 (칭찬 27 · 아쉬움 0) → ★4.3 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 12개 (칭찬 12 · 아쉬움 0) → ★4.6 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "일",
   "weekday_close": "24:00",
@@ -7604,9 +7724,11 @@
    "latest_link": "https://blog.naver.com/inspire1123/224507528870",
    "closed_mentions": 0,
    "group_mentions": 1,
-   "positive_posts": 27,
+   "positive_posts": 12,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 17,
+   "polarity_posts": 12
   },
   "license": {
    "state": "open",
@@ -7723,10 +7845,10 @@
    "method": "가장 싼 고기 1인분 × 1.3 + 식사·음료 2천 원으로 계산",
    "band": "1만 5천~2만 원"
   },
-  "rating_combined": 4.2,
-  "rating_count_combined": 10.0,
+  "rating_combined": 4.3,
+  "rating_count_combined": 4.5,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 22개 (칭찬 22 · 아쉬움 0) → ★4.3 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 9개 (칭찬 9 · 아쉬움 0) → ★4.4 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "21:30",
@@ -7737,9 +7859,11 @@
    "latest_link": "https://blog.naver.com/pkmst555/224467572244",
    "closed_mentions": 0,
    "group_mentions": 2,
-   "positive_posts": 22,
+   "positive_posts": 9,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 12,
+   "polarity_posts": 9
   },
   "license": {
    "state": "open",
@@ -7825,10 +7949,10 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
-  "rating_combined": 4.0,
-  "rating_count_combined": 10.0,
+  "rating_combined": 3.5,
+  "rating_count_combined": 6.5,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 40개 (칭찬 39 · 아쉬움 1) → ★4.0 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 13개 (칭찬 12 · 아쉬움 1) → ★3.3 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "19:00",
@@ -7839,9 +7963,11 @@
    "latest_link": "https://blog.naver.com/jgps3136/224511870400",
    "closed_mentions": 1,
    "group_mentions": 1,
-   "positive_posts": 39,
+   "positive_posts": 12,
    "negative_posts": 1,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 11,
+   "polarity_posts": 13
   },
   "license": {
    "state": "open",
@@ -7906,7 +8032,9 @@
    "group_mentions": 0,
    "positive_posts": 0,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 0,
+   "polarity_posts": 0
   },
   "manual_status": {
    "name": "고기어때",
@@ -7963,7 +8091,9 @@
    "group_mentions": 0,
    "positive_posts": 0,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 0,
+   "polarity_posts": 0
   },
   "license": {
    "state": "closed",
@@ -8027,17 +8157,17 @@
    "latest_link": "https://blog.naver.com/sman110102/224472935649",
    "closed_mentions": 0,
    "group_mentions": 0,
-   "positive_posts": 3,
+   "positive_posts": 2,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 2,
+   "polarity_posts": 2
   },
   "last_blog": "2026-11-11",
   "meat": false,
   "rating_combined": null,
   "rating_count_combined": 0,
-  "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 3개 (칭찬 3 · 아쉬움 0) → ★4.1 (다른 가게와 비교한 상대값, 협찬 글 제외)"
-  ]
+  "rating_sources": []
  },
  {
   "kakao_id": null,
@@ -8081,7 +8211,9 @@
    "group_mentions": 0,
    "positive_posts": 0,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 0,
+   "polarity_posts": 0
   },
   "meat": false,
   "rating_combined": null,
@@ -8128,17 +8260,17 @@
    "latest_link": "https://blog.naver.com/m_s_a_n/222910876588",
    "closed_mentions": 0,
    "group_mentions": 0,
-   "positive_posts": 3,
+   "positive_posts": 1,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 1,
+   "polarity_posts": 1
   },
   "last_blog": "2022-10-26",
   "meat": false,
   "rating_combined": null,
   "rating_count_combined": 0,
-  "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 3개 (칭찬 3 · 아쉬움 0) → ★4.1 (다른 가게와 비교한 상대값, 협찬 글 제외)"
-  ]
+  "rating_sources": []
  },
  {
   "kakao_id": null,
@@ -8181,9 +8313,11 @@
    "latest_link": "https://blog.naver.com/silvergrandma/224251550831",
    "closed_mentions": 0,
    "group_mentions": 0,
-   "positive_posts": 8,
+   "positive_posts": 5,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 8,
+   "polarity_posts": 5
   },
   "last_blog": "2026-04-14",
   "license": {
@@ -8204,10 +8338,10 @@
    ]
   },
   "meat": false,
-  "rating_combined": 4.2,
-  "rating_count_combined": 4.0,
+  "rating_combined": null,
+  "rating_count_combined": 0,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 8개 (칭찬 8 · 아쉬움 0) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 5개 (칭찬 5 · 아쉬움 0) → ★4.7 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ]
  },
  {
@@ -8253,7 +8387,9 @@
    "group_mentions": 0,
    "positive_posts": 0,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 0,
+   "polarity_posts": 0
   },
   "license": {
    "state": "closed",
@@ -8320,7 +8456,9 @@
    "group_mentions": 0,
    "positive_posts": 0,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 0,
+   "polarity_posts": 0
   },
   "license": {
    "state": "closed",
@@ -8387,7 +8525,9 @@
    "group_mentions": 0,
    "positive_posts": 0,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 0,
+   "polarity_posts": 0
   },
   "license": {
    "state": "closed",
@@ -8452,9 +8592,11 @@
    "latest_link": "https://blog.naver.com/hbs2002i/224134428227",
    "closed_mentions": 0,
    "group_mentions": 0,
-   "positive_posts": 1,
+   "positive_posts": 2,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 3,
+   "polarity_posts": 2
   },
   "last_blog": "2026-01-05",
   "license": {
@@ -8519,19 +8661,21 @@
    "latest_link": "https://blog.naver.com/myidnice/223530201538",
    "closed_mentions": 1,
    "group_mentions": 0,
-   "positive_posts": 7,
+   "positive_posts": 6,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 9,
+   "polarity_posts": 6
   },
   "last_blog": "2024-07-30",
   "mentions": {
    "closed": 1
   },
   "meat": false,
-  "rating_combined": 4.1,
-  "rating_count_combined": 3.5,
+  "rating_combined": 4.4,
+  "rating_count_combined": 3.0,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 7개 (칭찬 7 · 아쉬움 0) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 6개 (칭찬 6 · 아쉬움 0) → ★4.6 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ]
  },
  {
@@ -8577,7 +8721,9 @@
    "group_mentions": 0,
    "positive_posts": 0,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 0,
+   "polarity_posts": 0
   },
   "license": {
    "state": "open",
@@ -8643,9 +8789,11 @@
    "latest_link": "https://blog.naver.com/my_starlit/223954968918",
    "closed_mentions": 0,
    "group_mentions": 0,
-   "positive_posts": 2,
+   "positive_posts": 1,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 2,
+   "polarity_posts": 1
   },
   "last_blog": "2025-08-01",
   "license": {
@@ -8713,7 +8861,9 @@
    "group_mentions": 0,
    "positive_posts": 0,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 0,
+   "polarity_posts": 0
   },
   "license": {
    "state": "closed",
@@ -8780,7 +8930,9 @@
    "group_mentions": 0,
    "positive_posts": 1,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 1,
+   "polarity_posts": 1
   },
   "last_blog": "2026-11-15",
   "license": {
@@ -8845,16 +8997,18 @@
    "latest_link": "https://blog.naver.com/jolly0417/224513296704",
    "closed_mentions": 0,
    "group_mentions": 2,
-   "positive_posts": 44,
+   "positive_posts": 10,
    "negative_posts": 0,
-   "ad_posts": 1
+   "ad_posts": 1,
+   "polarity_sum": 11,
+   "polarity_posts": 10
   },
   "last_blog": "2026-12-12",
   "meat": false,
-  "rating_combined": 4.3,
-  "rating_count_combined": 10.0,
+  "rating_combined": 3.9,
+  "rating_count_combined": 5.0,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 44개 (칭찬 44 · 아쉬움 0) → ★4.3 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 10개 (칭찬 10 · 아쉬움 0) → ★3.9 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ]
  },
  {
@@ -8896,16 +9050,18 @@
    "latest_link": "https://blog.naver.com/wisdomalwayshappy/224440441384",
    "closed_mentions": 0,
    "group_mentions": 0,
-   "positive_posts": 5,
+   "positive_posts": 4,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 5,
+   "polarity_posts": 4
   },
   "last_blog": "2026-10-13",
   "meat": false,
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 5개 (칭찬 5 · 아쉬움 0) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 4개 (칭찬 4 · 아쉬움 0) → ★4.1 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ]
  },
  {
@@ -8950,9 +9106,11 @@
    "latest_link": "https://blog.naver.com/omumnew/224451630818",
    "closed_mentions": 0,
    "group_mentions": 1,
-   "positive_posts": 30,
+   "positive_posts": 13,
    "negative_posts": 2,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 17,
+   "polarity_posts": 14
   },
   "last_blog": "2026-10-23",
   "license": {
@@ -8981,10 +9139,10 @@
    "note": "저장소 관리자(mkm-3000)가 영업 중임을 직접 확인해 알려 줌 (카카오맵에는 아직 없음)"
   },
   "meat": true,
-  "rating_combined": 3.7,
-  "rating_count_combined": 10.0,
+  "rating_combined": 4.1,
+  "rating_count_combined": 7.0,
   "rating_sources": [
-   "네이버 블로그 후기 평가가 담긴 글 32개 (칭찬 30 · 아쉬움 2) → ★3.6 (다른 가게와 비교한 상대값, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 14개 (칭찬 13 · 아쉬움 2) → ★4.1 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ]
  },
  {
@@ -9028,7 +9186,9 @@
    "group_mentions": 0,
    "positive_posts": 0,
    "negative_posts": 0,
-   "ad_posts": 0
+   "ad_posts": 0,
+   "polarity_sum": 0,
+   "polarity_posts": 0
   },
   "meat": false,
   "rating_combined": null,
