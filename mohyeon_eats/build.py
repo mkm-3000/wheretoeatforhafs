@@ -215,11 +215,14 @@ def write_page_data(records: list[dict], docs: Path, report: dict | None = None)
     (docs / "data.js").write_text("window.MOHYEON_DATA=" + payload + ";\n", encoding="utf-8")
     template = (docs / "index.html").read_text(encoding="utf-8")
     scorer = (docs / "score.js").read_text(encoding="utf-8")
-    standalone = template.replace('<script src="data.js"></script>', "<script>window.MOHYEON_DATA=" + payload.replace("</", "<\\/") + ";</script>")
-    standalone = standalone.replace('<script src="score.js"></script>', "<script>" + scorer + "</script>")
+    import re
+    tag = lambda name: re.compile(r'<script src="' + re.escape(name) + r'(\?v=[^"]*)?"></script>')  # ?v=… 버전 표시 포함
+    standalone = tag("data.js").sub(lambda m: "<script>window.MOHYEON_DATA=" + payload.replace("</", "<\\/") + ";</script>", template)
+    standalone = tag("score.js").sub(lambda m: "<script>" + scorer + "</script>", standalone)
     cfg = docs / "config.js"
     if cfg.exists():
-        standalone = standalone.replace('<script src="config.js"></script>', "<script>" + cfg.read_text(encoding="utf-8") + "</script>")
+        conf = cfg.read_text(encoding="utf-8")
+        standalone = tag("config.js").sub(lambda m: "<script>" + conf + "</script>", standalone)
     (OUT / "standalone.html").write_text(standalone, encoding="utf-8")
 
 
