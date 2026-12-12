@@ -235,9 +235,9 @@ select,input[type=number],input[type=time],input[type=month]{min-height:46px;bor
 </div></section>
 
 
-<script src="data.js?v=20261212i"></script>
-<script src="score.js?v=20261212i"></script>
-<script src="config.js?v=20261212i"></script>
+<script src="data.js?v=20261212j"></script>
+<script src="score.js?v=20261212j"></script>
+<script src="config.js?v=20261212j"></script>
 <script>
 {
 const D = window.MOHYEON_DATA, S = window.MohyeonScore;
@@ -276,8 +276,9 @@ function setMode(m, reset) {
   if (reset) {
     $("people").value = MODES[m].people; $("dur").value = MODES[m].dur; $("budget").value = "";
   }
-  const saved = !reset && Array.isArray(state.types) ? state.types.filter(t => MODES[m].types.includes(t)) : null;
-  renderChips(m, saved && (saved.length || state.types.length === 0) ? saved : MODES[m].first);
+  // 고른 종류는 모드마다 따로 기억해요 (예전 버전의 'types'는 쓰지 않음)
+  const saved = state["types_" + m];
+  renderChips(m, Array.isArray(saved) ? saved.filter(t => MODES[m].types.includes(t)) : MODES[m].first);
   $("resTitle").textContent = MODES[m].title; $("cafeTitle").textContent = MODES[m].cafeTitle;
   $("budget").placeholder = MODES[m].budget.toLocaleString("ko-KR") + " (기본)";
 }
@@ -296,7 +297,8 @@ const ST = {active: "g", likely: "w", check: "r"}, CAP = {confirmed: "g", likely
 let ranked = [], scoredAll = [];
 function run() {
   const o = opts();
-  try { localStorage.setItem("mohyeon-opt", JSON.stringify({mode: o.mode, types: o.types, people: o.people, day: o.day, start: o.start, dur: o.duration, walk: o.walk, needSeat: o.needSeat, budget: $("budget").value})); } catch (e) {}
+  state["types_" + o.mode] = o.types;
+  try { localStorage.setItem("mohyeon-opt", JSON.stringify({...state, mode: o.mode, ["types_" + o.mode]: o.types, people: o.people, day: o.day, start: o.start, dur: o.duration, walk: o.walk, needSeat: o.needSeat, budget: $("budget").value})); } catch (e) {}
   scoredAll = D.restaurants.filter(r => r.map_id && r.food_type !== "cafe").map(r => ({r, s: S.score(r, o, D.weights)}));
   cafesOpen = cafeCandidates(o); cafeSet = new Set(cafesOpen.map(x => x.r.map_id));
   ranked = scoredAll.filter(x => x.s.eligible && (x.r.walk_min || 99) <= o.walk && (!o.needSeat || !["caution", "unlikely"].includes(x.r.capacity.level)))
