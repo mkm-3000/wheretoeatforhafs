@@ -11,7 +11,7 @@ def rank(records: list[dict], people: int = 6, day: str = "금", start: str = "1
     """budget은 1인 예상 지출액(원). meat_first면 조건에 맞는 고깃집(영업 중·영업 추정)을 맨 위에 둡니다."""
     out = []
     for r in records:
-        if not r.get("kakao_id"):  # 지도에 없는 가게는 위치·영업시간을 몰라 후보에서 빼요 (웹페이지와 같음)
+        if not (r.get("map_id") or r.get("kakao_id")):  # 위치를 모르는 가게는 후보에서 빼요 (웹페이지와 같음)
             continue
         if r["alcohol"]["level"] == "focused" and not include_alcohol_focused:
             continue
@@ -22,7 +22,7 @@ def rank(records: list[dict], people: int = 6, day: str = "금", start: str = "1
             continue
         out.append({**s, "name": r["name"], "category": r.get("category"), "tel": r.get("tel"),
                     "walk_min": r.get("walk_min"), "est": r["estimate"]["per_person"],
-                    "capacity": r["capacity"]["label"], "kakao_url": r.get("kakao_url"),
+                    "capacity": r["capacity"]["label"], "kakao_url": r.get("map_url") or r.get("kakao_url"),
                     "meat": assess.is_meat(r), "meat_priority": assess.meat_priority(r)})
     out.sort(key=lambda x: (-(meat_first and x["meat_priority"]), -x["score"], x["walk_min"] or 99))
     return out

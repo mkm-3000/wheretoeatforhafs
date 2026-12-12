@@ -245,6 +245,61 @@ def apply_manual(records: list[dict], path: Path) -> int:
     return n
 
 
+def place_unmapped(records: list[dict], path: Path, report: dict | None = None, as_of=config.DATA_AS_OF,
+                   community: dict | None = None) -> int:
+    """카카오맵에 없지만 영업 중인 가게를 지도·추천 후보에 넣습니다.
+
+    위치는 ① data/manual_places.csv(사람이 확인한 값) ② 네이버 지역 검색 ③ 공식 인허가 자료 좌표 순서로 찾아요.
+    manual_places.csv 에 영업시간·메뉴를 적으면 자리·가격·영업시간 판단에도 써요.
+    """
+    import hashlib
+    from urllib.parse import quote
+    manual = {row["name"]: row for row in load_guide(path)} if path.exists() else {}
+    report = report or {}
+    n = 0
+    for r in records:
+        if r.get("kakao_id") or r["status"]["code"] not in ("active", "likely"):
+            continue
+        m = manual.get(r["name"]) or {}
+        nl = (report.get("naver_local") or {}).get(r["name"]) or {}
+        lic = next((x for x in (r.get("license") or {}).get("matched") or [] if x.get("lat")), {})
+        if m.get("lat"):
+            lat, lon, src = float(m["lat"]), float(m["lon"]), m.get("source") or "직접 확인"
+        elif nl.get("lat"):
+            lat, lon, src = nl["lat"], nl["lon"], "네이버 지역 검색"
+        elif lic:
+            lat, lon, src = lic["lat"], lic["lon"], "공식 인허가 자료 좌표"
+        else:
+            continue
+        status, manual_status, guide, lic_info = r["status"], r.get("manual_status"), r.get("guide"), r.get("license")
+        base = {k: v for k, v in r.items() if k not in ("status", "capacity", "alcohol", "estimate")}
+        base.update({
+            "lat": lat, "lon": lon, "match": "placed",
+            "address": m.get("address") or nl.get("address") or (lic.get("address") if lic else None) or r.get("address"),
+            "category": m.get("category") or nl.get("category") or r.get("category"),
+            "tel": m.get("tel") or nl.get("tel") or r.get("tel"),
+            "hours": m.get("hours") or r.get("hours"),
+            "menu": m.get("menu") or r.get("menu"),
+            "facilities": r.get("facilities") or [], "mentions": r.get("mentions") or {},
+        })
+        base["distance_m"] = geo.from_school_m(lat, lon)
+        base["walk_min"] = geo.walk_minutes(base["distance_m"])
+        base["walk_source"] = "estimate"
+        map_id = "n" + hashlib.md5(r["name"].encode()).hexdigest()[:10]
+        if (community or {}).get(map_id):
+            base["community"] = community[map_id]
+        new = assess.enrich(base, as_of)
+        new.update({"status": status, "guide": guide, "license": lic_info, "location_source": src,
+                    "map_id": map_id,
+                    "map_url": nl.get("link") or f"https://map.naver.com/p/search/{quote(r['name'] + ' 모현')}"})
+        if manual_status:
+            new["manual_status"] = manual_status
+        r.clear()
+        r.update(new)
+        n += 1
+    return n
+
+
 def apply_naver_place(records: list[dict], path: Path) -> int:
     """사람이 네이버 플레이스에서 직접 확인한 별점(data/naver_place.csv)을 붙입니다."""
     if not path.exists():
@@ -267,8 +322,8 @@ def main() -> list[dict]:
     geos = load_geo(RAW / "kakao_geo_2026-12-11.psv")
     guide = load_guide(ROOT / "data" / "seed_guide.csv")
     from . import community as community_mod
-    records = assemble(details, geos, guide, community=community_mod.summarize(community_mod.load_reviews()),
-                       walks=walk_mod.load())
+    community = community_mod.summarize(community_mod.load_reviews())
+    records = assemble(details, geos, guide, community=community, walks=walk_mod.load())
     refresh_path = OUT / "refresh_report.json"
     report = None
     if refresh_path.exists():
@@ -276,9 +331,12 @@ def main() -> list[dict]:
         report = json.loads(refresh_path.read_text(encoding="utf-8"))
         apply_report(records, report)
     apply_manual(records, ROOT / "data" / "manual_status.csv")
+    place_unmapped(records, ROOT / "data" / "manual_places.csv", report, community=community)
     apply_naver_place(records, ROOT / "data" / "naver_place.csv")
     stats = assess.blog_stats(records)
     for r in records:
+        r.setdefault("map_id", r.get("kakao_id"))
+        r.setdefault("map_url", r.get("kakao_url"))
         r["meat"] = assess.is_meat(r)
         r.update(assess.rate(r, stats))
     community_mod.write_issue_templates(records)

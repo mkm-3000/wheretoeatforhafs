@@ -45,6 +45,17 @@ def run(records: list[dict], localdata_paths: list[Path] | None = None, as_of: d
             q = f"{r['name'].split(' ')[0]} 모현"
             items = naver_blog.search(naver_id, naver_secret, q)
             report["naver"][r.get("kakao_id") or r["name"]] = naver_blog.activity(items, r["name"], as_of)
+        # 카카오맵에 없는 가게는 네이버 지역 검색으로 위치를 찾아 둡니다 (지도·추천 후보에 넣기 위해)
+        from .sources import naver_local
+        report["naver_local"] = {}
+        for r in records:
+            if r.get("kakao_id") or r["status"]["code"] in ("closed", "street"):
+                continue
+            try:
+                hit = naver_local.pick(naver_local.search(naver_id, naver_secret, f"{r['name'].split(' ')[0]} 모현"), r["name"])
+            except Exception as e:  # 한 가게 실패로 전체 점검을 멈추지 않아요
+                hit = {"error": str(e)[:200]}
+            report["naver_local"][r["name"]] = hit
 
     if localdata_paths:
         from .sources import localdata
@@ -65,6 +76,7 @@ def run(records: list[dict], localdata_paths: list[Path] | None = None, as_of: d
                 if row["x"] and row["y"]:
                     la, lo = to_wgs(row["x"], row["y"])
                     row["dist_m"] = geo.from_school_m(la, lo)
+                    row["lat"], row["lon"] = round(la, 7), round(lo, 7)
         report["coordinate_fit_points"] = len(pairs)
         venues = localdata.adult_venues(rows)
         report["adult_venues"] = venues
@@ -88,7 +100,7 @@ def run(records: list[dict], localdata_paths: list[Path] | None = None, as_of: d
                     "matched_names": sorted({x["name"] for x in v["rows"]}),
                     "matched": [{"name": x["name"], "state": x["state"], "closed_on": x["closed_on"],
                                  "address": x["address"].split(" 경기도")[0], "biz_type": x["biz_type"],
-                                 "dist_m": x.get("dist_m")} for x in v["rows"]][:5]}
+                                 "dist_m": x.get("dist_m"), "lat": x.get("lat"), "lon": x.get("lon")} for x in v["rows"]][:5]}
                 report["localdata"][r.get("kakao_id") or r["name"]] = v
     return report
 
@@ -166,6 +178,8 @@ def merge_with_previous(new: dict, old: dict | None) -> dict:
         out["kakao"] = old["kakao"]
     if not new.get("naver") and old.get("naver"):
         out["naver"] = old["naver"]
+    if not new.get("naver_local") and old.get("naver_local"):
+        out["naver_local"] = old["naver_local"]
     return out
 
 

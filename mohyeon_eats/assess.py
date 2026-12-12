@@ -54,9 +54,14 @@ def status(rec: dict, as_of: date) -> dict:
         code, label = "check", "영업 여부 확인 필요"
     if not sched.registered and code == "active":
         code, label = "likely", "영업 추정 · 영업시간 미등록"
-    if (rec.get("mentions") or {}).get("closed"):
-        ev.append("보이는 후기·블로그 글에 '폐업·휴업·문 닫음' 같은 말이 있어요.")
-        code, label = "check", "영업 여부 확인 필요"
+    closed = (rec.get("mentions") or {}).get("closed") or 0
+    if closed:
+        ev.append(f"보이는 후기·블로그 글 {closed}건에 '폐업·휴업·문 닫음' 같은 말이 있어요.")
+        if closed == 1 and months is not None and months <= 3:
+            # 한 건뿐이고 최근 3개월 안에도 새 글이 있으면 '명절 휴업' 같은 일시적인 휴무 이야기로 봐요
+            ev.append("한 건뿐이고 최근 3개월 안에도 새 글이 있어 일시적인 휴무 이야기로 보고 상태를 바꾸지 않았어요.")
+        else:
+            code, label = "check", "영업 여부 확인 필요"
     return {"code": code, "label": label, "evidence": ev}
 
 

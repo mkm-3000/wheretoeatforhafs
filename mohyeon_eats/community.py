@@ -65,7 +65,7 @@ def _int(v, lo, hi):
 def resolve_place(text: str | None, kakao_id: str | None, records: list[dict]) -> dict | None:
     if kakao_id:
         for r in records:
-            if r.get("kakao_id") == kakao_id:
+            if kakao_id in (r.get("kakao_id"), r.get("map_id")):  # 카카오맵에 없는 가게는 map_id 로 찾아요
                 return r
     if not text:
         return None
@@ -86,7 +86,7 @@ def review_row(issue: dict, fields: dict, place: dict | None, approved_on: str) 
     return {
         "issue": issue["number"],
         "approved_on": approved_on,
-        "kakao_id": (place or {}).get("kakao_id") or "",
+        "kakao_id": (place or {}).get("kakao_id") or (place or {}).get("map_id") or "",
         "name": (place or {}).get("name") or (fields.get("place") or "").strip()[:40],
         "rating": rating or "",
         "people": _int(fields.get("people"), 1, 60) or "",
@@ -186,7 +186,7 @@ def _yaml_str(s: str) -> str:
 def write_issue_templates(records: list[dict], folder: Path = ROOT / ".github" / "ISSUE_TEMPLATE") -> None:
     """후기·상태 제보 양식의 가게 목록을 지금 데이터로 다시 씁니다(지도에 있는 가게, 가나다순)."""
     folder.mkdir(parents=True, exist_ok=True)
-    names = sorted({r["name"] for r in records if r.get("kakao_id")})
+    names = sorted({r["name"] for r in records if r.get("kakao_id") or r.get("map_id")})
     options = "\n".join(f"        - {_yaml_str(n)}" for n in names + ["목록에 없음 (메모에 적어 주세요)"])
     all_names = sorted({(r.get("guide") or {}).get("name") or r["name"] for r in records if r["status"]["code"] != "street"})
     status_options = "\n".join(f"        - {_yaml_str(n)}" for n in all_names + ["목록에 없음 (메모에 적어 주세요)"])

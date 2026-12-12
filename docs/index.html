@@ -189,9 +189,9 @@ select,input[type=number],input[type=time],input[type=month]{min-height:46px;bor
 </div></section>
 
 
-<script src="data.js?v=20261212d"></script>
-<script src="score.js?v=20261212d"></script>
-<script src="config.js?v=20261212d"></script>
+<script src="data.js?v=20261212e"></script>
+<script src="score.js?v=20261212e"></script>
+<script src="config.js?v=20261212e"></script>
 <script>
 {
 const D = window.MOHYEON_DATA, S = window.MohyeonScore;
@@ -224,7 +224,7 @@ let ranked = [], scoredAll = [];
 function run() {
   const o = opts();
   try { localStorage.setItem("mohyeon-opt", JSON.stringify({meatFirst: o.meatFirst, people: o.people, day: o.day, start: o.start, dur: o.duration, walk: o.walk, needSeat: o.needSeat, budget: $("budget").value})); } catch (e) {}
-  scoredAll = D.restaurants.filter(r => r.kakao_id).map(r => ({r, s: S.score(r, o, D.weights)}));
+  scoredAll = D.restaurants.filter(r => r.map_id).map(r => ({r, s: S.score(r, o, D.weights)}));
   ranked = scoredAll.filter(x => x.s.eligible && (x.r.walk_min || 99) <= o.walk && (!o.needSeat || x.r.capacity.level === "confirmed"))
                     .sort((a, b) => (o.meatFirst ? S.meatPriority(b.r) - S.meatPriority(a.r) : 0) || b.s.score - a.s.score || a.r.walk_min - b.r.walk_min);
   const excluded = scoredAll.length - ranked.length;
@@ -240,7 +240,7 @@ function card({r, s}, n) {
   const close = r.weekday_close ? `평일 ${esc(r.weekday_close)} 마감` : "영업시간 미등록";
   const off = r.closed_days ? ` · ${esc(r.closed_days)} 휴무` : "";
   const rating = r.rating_combined != null ? `★ ${r.rating_combined} <span class="note">(네이버·후기 종합)</span>` : "별점 근거 부족";
-  return `<article class="card" id="c${esc(r.kakao_id)}">
+  return `<article class="card" id="c${esc(r.map_id)}">
 <div class="rank">${n}</div>
 <div><h3>${esc(r.name)}<span class="cat">${esc(r.category)}</span></h3></div>
 <div class="sc"><b>${Math.round(s.score)}</b><span>점 / 100</span></div>
@@ -250,15 +250,15 @@ ${r.community ? `<p class="cm">승인된 후기 <b>${r.community.count}건</b>${
 <ul class="why">${s.reasons.slice(1).map(x => `<li>${esc(x)}</li>`).join("")}${s.cautions.filter(x => x !== r.status.label && x !== r.alcohol.label).map(x => `<li class="c">${esc(x)}</li>`).join("")}</ul>
 ${g}
 <details class="more"><summary>판단 근거와 메뉴 보기</summary>
-${ev("영업 상태", r.status.evidence)}${ev("별점 근거", r.rating_sources)}${ev("자리", r.capacity.evidence)}${ev("술", r.alcohol.evidence)}
+${ev("영업 상태", r.status.evidence)}${r.location_source ? ev("위치", [r.location_source + " (카카오맵 장소 목록에 없어 직접 넣은 위치)"]) : ""}${ev("별점 근거", r.rating_sources)}${ev("자리", r.capacity.evidence)}${ev("술", r.alcohol.evidence)}
 <h4>가격</h4><ul><li>${esc(r.estimate.method)}</li>${(r.menu || "").split(";").filter(Boolean).map(m => { const i = m.lastIndexOf("="); return `<li>${esc(m.slice(0, i))} ${(+m.slice(i + 1)).toLocaleString("ko-KR")}원</li>`; }).join("")}</ul>
 <h4>영업시간</h4><ul><li>${esc(r.hours || "등록 안 됨")}</li></ul>
 ${r.community ? `<h4>후기</h4><ul>${r.community.recent.map(v => `<li>${v.rating ? "★".repeat(+v.rating) + " " : ""}${esc(v.text || "")} <span class="note">${esc([v.visited, v.people ? v.people + "명" : "", v.cost ? (+v.cost).toLocaleString("ko-KR") + "원" : "", v.channel].filter(Boolean).join(" · "))}</span></li>`).join("")}</ul>` : ""}
 ${r.parking ? `<h4>주차</h4><ul><li>${esc(r.parking)}</li></ul>` : ""}
 ${r.pay_options && r.pay_options.length ? `<h4>결제</h4><ul><li>${esc(r.pay_options.join(", "))}</li></ul>` : ""}
 </details>
-<button type="button" class="rvbtn" data-rv="${esc(r.kakao_id)}">이 가게 후기 남기기</button>
-<div class="links"><a href="${esc(r.kakao_url)}" target="_blank" rel="noopener">카카오맵에서 보기</a>${r.tel ? `<span>전화 ${esc(r.tel)}</span>` : ""}<span class="note">${esc(r.address || "")}</span></div>
+<button type="button" class="rvbtn" data-rv="${esc(r.map_id)}">이 가게 후기 남기기</button>
+<div class="links"><a href="${esc(r.map_url)}" target="_blank" rel="noopener">${r.kakao_id ? "카카오맵에서 보기" : "네이버 지도에서 보기"}</a>${r.tel ? `<span>전화 ${esc(r.tel)}</span>` : ""}<span class="note">${esc(r.address || "")}</span></div>
 </article>`;
 }
 
@@ -299,16 +299,16 @@ function drawKakao() {
     const lat = D.school.lat + rad * 0.87 / 111320, lon = D.school.lon + rad * 0.5 / (111320 * Math.cos(D.school.lat * Math.PI / 180));
     add(new K.CustomOverlay({position: new K.LatLng(lat, lon), content: node(`${min}분`, "kring"), yAnchor: 0.5, xAnchor: 0}));
   });
-  const top = new Map(ranked.slice(0, 15).map((x, i) => [x.r.kakao_id, i + 1]));
-  const okSet = new Set(ranked.map(x => x.r.kakao_id));
+  const top = new Map(ranked.slice(0, 15).map((x, i) => [x.r.map_id, i + 1]));
+  const okSet = new Set(ranked.map(x => x.r.map_id));
   for (const r of D.restaurants) {
-    if (!r.lat || !r.kakao_id || top.has(r.kakao_id)) continue;
-    const d = node("", "kdot"); d.style.background = okSet.has(r.kakao_id) ? "#f5b800" : "#b9bcc4"; d.title = r.name;
-    add(new K.CustomOverlay({position: new K.LatLng(r.lat, r.lon), content: d, zIndex: okSet.has(r.kakao_id) ? 2 : 1}));
+    if (!r.lat || !r.map_id || top.has(r.map_id)) continue;
+    const d = node("", "kdot"); d.style.background = okSet.has(r.map_id) ? "#f5b800" : "#b9bcc4"; d.title = r.name;
+    add(new K.CustomOverlay({position: new K.LatLng(r.lat, r.lon), content: d, zIndex: okSet.has(r.map_id) ? 2 : 1}));
   }
   add(new K.CustomOverlay({position: c, content: node("<i></i>학교", "kschool"), xAnchor: 0.1, zIndex: 5}));
   for (const [id, n] of [...top.entries()].reverse()) {
-    const r = D.restaurants.find(x => x.kakao_id === id);
+    const r = D.restaurants.find(x => x.map_id === id);
     const b = document.createElement("button"); b.type = "button"; b.className = "kpin"; b.textContent = n;
     b.title = r.name; b.setAttribute("aria-label", `${n}위 ${r.name}`);
     b.addEventListener("click", () => goCard(id));
@@ -343,13 +343,13 @@ function draw() {
     const lx = cx + rad * 0.5, ly = cy - rad * 0.87;
     if (lx < W - 30 && ly > 14) h += `<text x="${lx + 4}" y="${ly}" font-size="12" fill="var(--mute)">${min}분</text>`;
   });
-  const top = new Map(ranked.slice(0, 15).map((x, i) => [x.r.kakao_id, i + 1]));
-  const okSet = new Set(ranked.map(x => x.r.kakao_id));
-  const sorted = pts.slice().sort((a, b) => (top.has(a.r.kakao_id) - top.has(b.r.kakao_id)) || (okSet.has(a.r.kakao_id) - okSet.has(b.r.kakao_id)));
+  const top = new Map(ranked.slice(0, 15).map((x, i) => [x.r.map_id, i + 1]));
+  const okSet = new Set(ranked.map(x => x.r.map_id));
+  const sorted = pts.slice().sort((a, b) => (top.has(a.r.map_id) - top.has(b.r.map_id)) || (okSet.has(a.r.map_id) - okSet.has(b.r.map_id)));
   for (const p of sorted) {
     const x = X(p.x), y = Y(p.y);
     if (x < -10 || x > W + 10 || y < -10 || y > H + 10) continue;
-    const id = p.r.kakao_id, n = top.get(id);
+    const id = p.r.map_id, n = top.get(id);
     if (n) h += `<g class="pin" data-id="${esc(id)}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="${W < 520 ? 9 : 11}" fill="var(--btn)" stroke="var(--bg)" stroke-width="2"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="${W < 520 ? 10 : 12}" font-weight="800" fill="#fff">${n}</text><title>${esc(p.r.name)}</title></g>`;
     else h += `<circle cx="${x}" cy="${y}" r="4.5" fill="${okSet.has(id) ? "var(--yel)" : "var(--line)"}" stroke="var(--bg)"><title>${esc(p.r.name)}</title></circle>`;
   }
@@ -363,7 +363,7 @@ svg.addEventListener("click", e => {
 const mapRO = new ResizeObserver(() => { if (!kmap) draw(); }); mapRO.observe(svg);
 loadKakao();
 
-$("gone").innerHTML = D.restaurants.filter(r => !r.kakao_id).map(r =>
+$("gone").innerHTML = D.restaurants.filter(r => !r.map_id).map(r =>
   `<tr><td data-l="가게">${esc(r.name)}</td><td data-l="분류">${esc(r.guide.section)}</td><td data-l="가이드">${esc(r.guide.note)}</td><td data-l="상태">${esc(r.status.label)}</td></tr>`).join("");
 
 if (D.adult_venues && D.license_checked) {
@@ -378,8 +378,8 @@ if (D.adult_venues && D.license_checked) {
 
 // 후기 남기기
 const CFG = window.MOHYEON_CONFIG || {};
-const mapped = D.restaurants.filter(r => r.kakao_id).sort((a, b) => a.name.localeCompare(b.name, "ko"));
-$("rvPlace").innerHTML = `<option value="">가게를 골라 주세요</option>` + mapped.map(r => `<option value="${esc(r.kakao_id)}">${esc(r.name)}</option>`).join("");
+const mapped = D.restaurants.filter(r => r.map_id).sort((a, b) => a.name.localeCompare(b.name, "ko"));
+$("rvPlace").innerHTML = `<option value="">가게를 골라 주세요</option>` + mapped.map(r => `<option value="${esc(r.map_id)}">${esc(r.name)}</option>`).join("");
 $("rvStars").innerHTML = [5, 4, 3, 2, 1].map(n => `<label><input type="radio" name="rvRating" value="${n}"><span>${"★".repeat(n)}</span></label>`).join("");
 const now = new Date(); $("rvVisited").value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
 $("rvText").addEventListener("input", () => { $("rvCount").textContent = `${$("rvText").value.length} / 300`; });
@@ -397,7 +397,7 @@ document.addEventListener("click", e => {
 $("rvForm").addEventListener("submit", async e => {
   e.preventDefault();
   const msg = $("rvMsg"); msg.className = "msg";
-  const place = mapped.find(r => r.kakao_id === $("rvPlace").value);
+  const place = mapped.find(r => r.map_id === $("rvPlace").value);
   const rating = (document.querySelector('input[name="rvRating"]:checked') || {}).value;
   if (!CFG.reviewEndpoint) {
     // 익명 서버가 없으면, 적은 내용을 GitHub 후기 양식에 미리 채워서 엽니다
@@ -419,7 +419,7 @@ $("rvForm").addEventListener("submit", async e => {
   $("rvSend").disabled = true; msg.textContent = "보내는 중이에요…";
   try {
     const res = await fetch(CFG.reviewEndpoint, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({
-      kakao_id: place.kakao_id, name: place.name, rating: +rating, people: $("rvPeople").value, cost: $("rvCost").value,
+      kakao_id: place.map_id, name: place.name, rating: +rating, people: $("rvPeople").value, cost: $("rvCost").value,
       seating: $("rvSeat").value, vibe: $("rvVibe").value, visited: $("rvVisited").value, text, hp: $("rvHp").value, elapsed: Date.now() - rvShown})});
     const out = await res.json().catch(() => ({}));
     if (res.ok && out.ok) {

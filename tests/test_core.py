@@ -77,7 +77,9 @@ class AssessTest(unittest.TestCase):
         self.assertEqual(_rec(last_review="2025-06-01")["status"]["code"], "likely")
         self.assertEqual(_rec(last_review="2023-01-01")["status"]["code"], "check")
         self.assertEqual(_rec(hours="")["status"]["code"], "likely")
-        self.assertEqual(_rec(mentions={"closed": 1})["status"]["code"], "check")
+        self.assertEqual(_rec(mentions={"closed": 1})["status"]["code"], "active")  # 한 건 + 최근 글 → 일시 휴무로 봄
+        self.assertEqual(_rec(mentions={"closed": 2})["status"]["code"], "check")
+        self.assertEqual(_rec(mentions={"closed": 1}, last_review="2026-06-01")["status"]["code"], "check")
         self.assertEqual(assess.enrich({"name": "x", "match": "not_found"}, AS_OF)["status"]["code"], "missing")
 
     def test_capacity_evidence(self):
@@ -167,6 +169,30 @@ class AssessTest(unittest.TestCase):
         plain = recommend.rank(recs, 6, "금", "18:00", meat_first=False)
         self.assertEqual([x["score"] for x in plain], sorted([x["score"] for x in plain], reverse=True))
         self.assertEqual(sorted(x["name"] for x in ranked), sorted(x["name"] for x in plain))
+
+
+class PlacementTest(unittest.TestCase):
+    def test_hoga_grill_is_placed_and_ranked(self):
+        recs = build.main()
+        r = next(x for x in recs if x["name"] == "호가그릴")
+        self.assertIsNone(r.get("kakao_id"))
+        self.assertTrue(r["map_id"].startswith("n") and r["lat"] and r["lon"])
+        self.assertEqual(r["status"]["code"], "active")
+        self.assertTrue(r["meat"])
+        self.assertIn("naver", r["map_url"])
+        ranked = recommend.rank(recs, 6, "금", "18:00", max_walk=20)
+        self.assertIn("호가그릴", [x["name"] for x in ranked if x["meat_priority"]])
+
+    def test_naver_local_pick(self):
+        from mohyeon_eats.sources import naver_local
+        items = [{"title": "<b>호가</b>그릴 강남점", "address": "서울특별시 강남구", "mapx": "1270000000", "mapy": "375000000"},
+                 {"title": "<b>호가그릴</b>", "roadAddress": "경기도 용인시 처인구 모현읍 백옥대로2384번길 21-8",
+                  "address": "경기도 용인시 처인구 모현읍 왕산리 506-2", "mapx": "1272518266", "mapy": "373363762",
+                  "category": "한식>육류,고기요리", "telephone": ""}]
+        hit = naver_local.pick(items, "호가그릴")
+        self.assertAlmostEqual(hit["lat"], 37.3363762, places=6)
+        self.assertAlmostEqual(hit["lon"], 127.2518266, places=6)
+        self.assertEqual(hit["category"], "육류,고기요리")
 
 
 class SourcesTest(unittest.TestCase):
