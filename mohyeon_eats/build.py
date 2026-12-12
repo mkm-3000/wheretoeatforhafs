@@ -205,6 +205,7 @@ def page_payload(records: list[dict], report: dict | None = None) -> dict:
         "school": {"name": config.SCHOOL_NAME, "lat": config.SCHOOL_LAT, "lon": config.SCHOOL_LON},
         "default_budget": config.DEFAULT_BUDGET_PER_PERSON,
         "weights": config.Weights().__dict__,
+        "food_types": config.FOOD_TYPES,
         "restaurants": records,
     }
 
@@ -246,7 +247,7 @@ def apply_manual(records: list[dict], path: Path) -> int:
 
 
 def place_unmapped(records: list[dict], path: Path, report: dict | None = None, as_of=config.DATA_AS_OF,
-                   community: dict | None = None) -> int:
+                   community: dict | None = None, walks: dict | None = None) -> int:
     """카카오맵에 없지만 영업 중인 가게를 지도·추천 후보에 넣습니다.
 
     위치는 ① data/manual_places.csv(사람이 확인한 값) ② 네이버 지역 검색 ③ 공식 인허가 자료 좌표 순서로 찾아요.
@@ -286,6 +287,7 @@ def place_unmapped(records: list[dict], path: Path, report: dict | None = None, 
         base["walk_min"] = geo.walk_minutes(base["distance_m"])
         base["walk_source"] = "estimate"
         map_id = "n" + hashlib.md5(r["name"].encode()).hexdigest()[:10]
+        walk_mod.apply(base, (walks or {}).get(map_id))  # 카카오 도보 길찾기로 잰 값이 있으면 써요
         if (community or {}).get(map_id):
             base["community"] = community[map_id]
         new = assess.enrich(base, as_of)
@@ -331,13 +333,16 @@ def main() -> list[dict]:
         report = json.loads(refresh_path.read_text(encoding="utf-8"))
         apply_report(records, report)
     apply_manual(records, ROOT / "data" / "manual_status.csv")
-    place_unmapped(records, ROOT / "data" / "manual_places.csv", report, community=community)
+    place_unmapped(records, ROOT / "data" / "manual_places.csv", report, community=community, walks=walk_mod.load())
     apply_naver_place(records, ROOT / "data" / "naver_place.csv")
     stats = assess.blog_stats(records)
     for r in records:
         r.setdefault("map_id", r.get("kakao_id"))
         r.setdefault("map_url", r.get("kakao_url"))
         r["meat"] = assess.is_meat(r)
+        r["food_type"] = assess.food_type(r)
+        if r.get("naver_blog") and r.get("match") not in ("not_found", "street_vendor"):
+            r["capacity"] = assess.capacity(r)  # 블로그의 단체·좁다 언급까지 반영
         r.update(assess.rate(r, stats))
     community_mod.write_issue_templates(records)
     (OUT / "restaurants.json").write_text(json.dumps(records, ensure_ascii=False, indent=1), encoding="utf-8")

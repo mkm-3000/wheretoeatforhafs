@@ -52,9 +52,9 @@
   },
   "capacity": {
    "level": "unknown",
-   "label": "자리 정보 없음 · 전화 확인",
+   "label": "좁다는 말 없음",
    "evidence": [
-    "좌석 정보가 없어요. 예약 전화로 6명 자리를 확인하세요."
+    "좁다는 후기가 없어요. 나누어 앉아도 되니 큰 문제는 없어 보여요. 인원이 많으면 미리 전화해 보세요."
    ]
   },
   "alcohol": {
@@ -107,7 +107,8 @@
   },
   "map_id": "10482410",
   "map_url": "https://place.map.kakao.com/10482410",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "1071176094",
@@ -160,9 +161,9 @@
   },
   "capacity": {
    "level": "unknown",
-   "label": "자리 정보 없음 · 전화 확인",
+   "label": "좁다는 말 없음",
    "evidence": [
-    "좌석 정보가 없어요. 예약 전화로 6명 자리를 확인하세요."
+    "좁다는 후기가 없어요. 나누어 앉아도 되니 큰 문제는 없어 보여요. 인원이 많으면 미리 전화해 보세요."
    ]
   },
   "alcohol": {
@@ -215,7 +216,8 @@
   },
   "map_id": "1071176094",
   "map_url": "https://place.map.kakao.com/1071176094",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "102959137",
@@ -290,7 +292,7 @@
   },
   "capacity": {
    "level": "confirmed",
-   "label": "6명 자리 가능성 높음",
+   "label": "매장 넓은 편",
    "evidence": [
     "블로그 리뷰 요약의 방문 목적에 '단체 회식 단체 모임'가 있어요."
    ]
@@ -345,7 +347,8 @@
   },
   "map_id": "102959137",
   "map_url": "https://place.map.kakao.com/102959137",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "1695382520",
@@ -413,9 +416,9 @@
   },
   "capacity": {
    "level": "likely",
-   "label": "6명 가능해 보임",
+   "label": "매장 넓은 편으로 보임",
    "evidence": [
-    "보이는 후기에 단체·모임 언급 0회, 넓다는 언급 1회가 있어요."
+    "후기·블로그에 단체·회식·모임 언급 0회, 넓다는 언급 1회가 있어요."
    ]
   },
   "alcohol": {
@@ -470,7 +473,8 @@
   },
   "map_id": "1695382520",
   "map_url": "https://place.map.kakao.com/1695382520",
-  "meat": false
+  "meat": false,
+  "food_type": "tteok"
  },
  {
   "kakao_id": "938812683",
@@ -529,9 +533,9 @@
   },
   "capacity": {
    "level": "unknown",
-   "label": "자리 정보 없음 · 전화 확인",
+   "label": "좁다는 말 없음",
    "evidence": [
-    "좌석 정보가 없어요. 예약 전화로 6명 자리를 확인하세요."
+    "좁다는 후기가 없어요. 나누어 앉아도 되니 큰 문제는 없어 보여요. 인원이 많으면 미리 전화해 보세요."
    ]
   },
   "alcohol": {
@@ -586,7 +590,8 @@
   },
   "map_id": "938812683",
   "map_url": "https://place.map.kakao.com/938812683",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "1272117891",
@@ -637,9 +642,9 @@
   },
   "capacity": {
    "level": "unknown",
-   "label": "자리 정보 없음 · 전화 확인",
+   "label": "좁다는 말 없음",
    "evidence": [
-    "좌석 정보가 없어요. 예약 전화로 6명 자리를 확인하세요."
+    "좁다는 후기가 없어요. 나누어 앉아도 되니 큰 문제는 없어 보여요. 인원이 많으면 미리 전화해 보세요."
    ]
   },
   "alcohol": {
@@ -692,7 +697,8 @@
   },
   "map_id": "1272117891",
   "map_url": "https://place.map.kakao.com/1272117891",
-  "meat": false
+  "meat": false,
+  "food_type": "chicken"
  },
  {
   "kakao_id": "2079689863",
@@ -736,9 +742,9 @@
   },
   "capacity": {
    "level": "unknown",
-   "label": "자리 정보 없음 · 전화 확인",
+   "label": "좁다는 말 없음",
    "evidence": [
-    "좌석 정보가 없어요. 예약 전화로 6명 자리를 확인하세요."
+    "좁다는 후기가 없어요. 나누어 앉아도 되니 큰 문제는 없어 보여요. 인원이 많으면 미리 전화해 보세요."
    ]
   },
   "alcohol": {
@@ -791,7 +797,8 @@
   },
   "map_id": "2079689863",
   "map_url": "https://place.map.kakao.com/2079689863",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "15395115",
@@ -839,9 +846,9 @@
   },
   "capacity": {
    "level": "unknown",
-   "label": "자리 정보 없음 · 전화 확인",
+   "label": "좁다는 말 없음",
    "evidence": [
-    "좌석 정보가 없어요. 예약 전화로 6명 자리를 확인하세요."
+    "좁다는 후기가 없어요. 나누어 앉아도 되니 큰 문제는 없어 보여요. 인원이 많으면 미리 전화해 보세요."
    ]
   },
   "alcohol": {
@@ -894,7 +901,8 @@
   },
   "map_id": "15395115",
   "map_url": "https://place.map.kakao.com/15395115",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "621243441",
@@ -935,10 +943,10 @@
    ]
   },
   "capacity": {
-   "level": "unknown",
-   "label": "자리 정보 없음 · 전화 확인",
+   "level": "likely",
+   "label": "매장 넓은 편으로 보임",
    "evidence": [
-    "좌석 정보가 없어요. 예약 전화로 6명 자리를 확인하세요."
+    "후기·블로그에 단체·회식·모임 언급 2회, 넓다는 언급 0회가 있어요."
    ]
   },
   "alcohol": {
@@ -993,7 +1001,8 @@
   },
   "map_id": "621243441",
   "map_url": "https://place.map.kakao.com/621243441",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "18108567",
@@ -1065,10 +1074,9 @@
   },
   "capacity": {
    "level": "confirmed",
-   "label": "6명 자리 가능성 높음",
+   "label": "매장 넓은 편",
    "evidence": [
-    "카카오맵 매장 정보에 '단체석'이 있어요.",
-    "카카오맵 매장 정보에 '프라이빗룸'이 있어요."
+    "카카오맵 매장 정보에 '단체석'·'프라이빗룸'이 있어요."
    ]
   },
   "alcohol": {
@@ -1123,7 +1131,8 @@
   },
   "map_id": "18108567",
   "map_url": "https://place.map.kakao.com/18108567",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "1484815076",
@@ -1169,9 +1178,9 @@
   },
   "capacity": {
    "level": "unknown",
-   "label": "자리 정보 없음 · 전화 확인",
+   "label": "좁다는 말 없음",
    "evidence": [
-    "좌석 정보가 없어요. 예약 전화로 6명 자리를 확인하세요."
+    "좁다는 후기가 없어요. 나누어 앉아도 되니 큰 문제는 없어 보여요. 인원이 많으면 미리 전화해 보세요."
    ]
   },
   "alcohol": {
@@ -1224,7 +1233,8 @@
   },
   "map_id": "1484815076",
   "map_url": "https://place.map.kakao.com/1484815076",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "521315598",
@@ -1274,9 +1284,9 @@
   },
   "capacity": {
    "level": "unknown",
-   "label": "자리 정보 없음 · 전화 확인",
+   "label": "좁다는 말 없음",
    "evidence": [
-    "좌석 정보가 없어요. 예약 전화로 6명 자리를 확인하세요."
+    "좁다는 후기가 없어요. 나누어 앉아도 되니 큰 문제는 없어 보여요. 인원이 많으면 미리 전화해 보세요."
    ]
   },
   "alcohol": {
@@ -1331,7 +1341,8 @@
   },
   "map_id": "521315598",
   "map_url": "https://place.map.kakao.com/521315598",
-  "meat": true
+  "meat": true,
+  "food_type": "meat"
  },
  {
   "kakao_id": "9481653",
@@ -1385,10 +1396,10 @@
    ]
   },
   "capacity": {
-   "level": "unknown",
-   "label": "자리 정보 없음 · 전화 확인",
+   "level": "likely",
+   "label": "매장 넓은 편으로 보임",
    "evidence": [
-    "좌석 정보가 없어요. 예약 전화로 6명 자리를 확인하세요."
+    "후기·블로그에 단체·회식·모임 언급 2회, 넓다는 언급 0회가 있어요."
    ]
   },
   "alcohol": {
@@ -1443,7 +1454,8 @@
   },
   "map_id": "9481653",
   "map_url": "https://place.map.kakao.com/9481653",
-  "meat": false
+  "meat": false,
+  "food_type": "chicken"
  },
  {
   "kakao_id": "314529108",
@@ -1498,9 +1510,9 @@
   },
   "capacity": {
    "level": "unknown",
-   "label": "자리 정보 없음 · 전화 확인",
+   "label": "좁다는 말 없음",
    "evidence": [
-    "좌석 정보가 없어요. 예약 전화로 6명 자리를 확인하세요."
+    "좁다는 후기가 없어요. 나누어 앉아도 되니 큰 문제는 없어 보여요. 인원이 많으면 미리 전화해 보세요."
    ]
   },
   "alcohol": {
@@ -1555,7 +1567,8 @@
   },
   "map_id": "314529108",
   "map_url": "https://place.map.kakao.com/314529108",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "27524193",
@@ -1612,9 +1625,9 @@
   },
   "capacity": {
    "level": "caution",
-   "label": "자리가 좁을 수 있음",
+   "label": "매장이 좁을 수 있음",
    "evidence": [
-    "후기에 '좁다·협소·웨이팅' 같은 말이 더 많아요."
+    "후기·블로그에 '좁다·협소·자리 없음' 같은 말이 1회 나와요."
    ]
   },
   "alcohol": {
@@ -1669,7 +1682,8 @@
   },
   "map_id": "27524193",
   "map_url": "https://place.map.kakao.com/27524193",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "280711596",
@@ -1746,7 +1760,7 @@
   },
   "capacity": {
    "level": "confirmed",
-   "label": "6명 자리 가능성 높음",
+   "label": "매장 넓은 편",
    "evidence": [
     "카카오맵 매장 정보에 '단체석'이 있어요.",
     "블로그 리뷰 요약의 방문 목적에 '가족 단위 식사 단체 회식 술자리'가 있어요."
@@ -1804,7 +1818,8 @@
   },
   "map_id": "280711596",
   "map_url": "https://place.map.kakao.com/280711596",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "1145405679",
@@ -1854,9 +1869,9 @@
   },
   "capacity": {
    "level": "unknown",
-   "label": "자리 정보 없음 · 전화 확인",
+   "label": "좁다는 말 없음",
    "evidence": [
-    "좌석 정보가 없어요. 예약 전화로 6명 자리를 확인하세요."
+    "좁다는 후기가 없어요. 나누어 앉아도 되니 큰 문제는 없어 보여요. 인원이 많으면 미리 전화해 보세요."
    ]
   },
   "alcohol": {
@@ -1911,7 +1926,8 @@
   },
   "map_id": "1145405679",
   "map_url": "https://place.map.kakao.com/1145405679",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "266475046",
@@ -1965,9 +1981,9 @@
   },
   "capacity": {
    "level": "unknown",
-   "label": "자리 정보 없음 · 전화 확인",
+   "label": "좁다는 말 없음",
    "evidence": [
-    "좌석 정보가 없어요. 예약 전화로 6명 자리를 확인하세요."
+    "좁다는 후기가 없어요. 나누어 앉아도 되니 큰 문제는 없어 보여요. 인원이 많으면 미리 전화해 보세요."
    ]
   },
   "alcohol": {
@@ -2020,7 +2036,8 @@
   },
   "map_id": "266475046",
   "map_url": "https://place.map.kakao.com/266475046",
-  "meat": false
+  "meat": false,
+  "food_type": "chicken"
  },
  {
   "kakao_id": "841214258",
@@ -2094,11 +2111,10 @@
    ]
   },
   "capacity": {
-   "level": "caution",
-   "label": "자리가 좁을 수 있음",
+   "level": "likely",
+   "label": "매장 넓은 편으로 보임",
    "evidence": [
-    "블로그 리뷰 요약에 직장 모임 방문이 있어요.",
-    "후기에 '좁다·협소·웨이팅' 같은 말이 더 많아요."
+    "후기·블로그에 단체·회식·모임 언급 2회, 넓다는 언급 0회가 있어요."
    ]
   },
   "alcohol": {
@@ -2155,7 +2171,8 @@
   },
   "map_id": "841214258",
   "map_url": "https://place.map.kakao.com/841214258",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "810808309",
@@ -2197,9 +2214,9 @@
   },
   "capacity": {
    "level": "unknown",
-   "label": "자리 정보 없음 · 전화 확인",
+   "label": "좁다는 말 없음",
    "evidence": [
-    "좌석 정보가 없어요. 예약 전화로 6명 자리를 확인하세요."
+    "좁다는 후기가 없어요. 나누어 앉아도 되니 큰 문제는 없어 보여요. 인원이 많으면 미리 전화해 보세요."
    ]
   },
   "alcohol": {
@@ -2254,7 +2271,8 @@
   },
   "map_id": "810808309",
   "map_url": "https://place.map.kakao.com/810808309",
-  "meat": false
+  "meat": false,
+  "food_type": "chicken"
  },
  {
   "kakao_id": "109299133",
@@ -2296,7 +2314,7 @@
   },
   "capacity": {
    "level": "unlikely",
-   "label": "여럿이 앉기 어려워 보임",
+   "label": "배달 위주로 보임",
    "evidence": [
     "방문 후기 없이 배달앱 정보만 보여서 배달 위주 가게일 수 있어요."
    ]
@@ -2351,7 +2369,8 @@
   },
   "map_id": "109299133",
   "map_url": "https://place.map.kakao.com/109299133",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "2105618159",
@@ -2430,7 +2449,7 @@
   },
   "capacity": {
    "level": "confirmed",
-   "label": "6명 자리 가능성 높음",
+   "label": "매장 넓은 편",
    "evidence": [
     "카카오맵 매장 정보에 '단체석'이 있어요.",
     "블로그 리뷰 요약의 방문 목적에 '단체 회식 가족 단위 식사 술자리'가 있어요."
@@ -2489,7 +2508,8 @@
   },
   "map_id": "2105618159",
   "map_url": "https://place.map.kakao.com/2105618159",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "21274954",
@@ -2544,9 +2564,9 @@
   },
   "capacity": {
    "level": "unknown",
-   "label": "자리 정보 없음 · 전화 확인",
+   "label": "좁다는 말 없음",
    "evidence": [
-    "좌석 정보가 없어요. 예약 전화로 6명 자리를 확인하세요."
+    "좁다는 후기가 없어요. 나누어 앉아도 되니 큰 문제는 없어 보여요. 인원이 많으면 미리 전화해 보세요."
    ]
   },
   "alcohol": {
@@ -2601,7 +2621,8 @@
   },
   "map_id": "21274954",
   "map_url": "https://place.map.kakao.com/21274954",
-  "meat": false
+  "meat": false,
+  "food_type": "chicken"
  },
  {
   "kakao_id": "795195212",
@@ -2653,9 +2674,9 @@
   },
   "capacity": {
    "level": "unknown",
-   "label": "자리 정보 없음 · 전화 확인",
+   "label": "좁다는 말 없음",
    "evidence": [
-    "좌석 정보가 없어요. 예약 전화로 6명 자리를 확인하세요."
+    "좁다는 후기가 없어요. 나누어 앉아도 되니 큰 문제는 없어 보여요. 인원이 많으면 미리 전화해 보세요."
    ]
   },
   "alcohol": {
@@ -2708,7 +2729,8 @@
   },
   "map_id": "795195212",
   "map_url": "https://place.map.kakao.com/795195212",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "944970560",
@@ -2779,7 +2801,7 @@
   },
   "capacity": {
    "level": "confirmed",
-   "label": "6명 자리 가능성 높음",
+   "label": "매장 넓은 편",
    "evidence": [
     "카카오맵 매장 정보에 '단체석'이 있어요.",
     "블로그 리뷰 요약의 방문 목적에 '가족 단위 식사 점심식사 단체 모임'가 있어요."
@@ -2837,7 +2859,8 @@
   },
   "map_id": "944970560",
   "map_url": "https://place.map.kakao.com/944970560",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "1085450321",
@@ -2881,9 +2904,9 @@
   },
   "capacity": {
    "level": "unknown",
-   "label": "자리 정보 없음 · 전화 확인",
+   "label": "좁다는 말 없음",
    "evidence": [
-    "좌석 정보가 없어요. 예약 전화로 6명 자리를 확인하세요."
+    "좁다는 후기가 없어요. 나누어 앉아도 되니 큰 문제는 없어 보여요. 인원이 많으면 미리 전화해 보세요."
    ]
   },
   "alcohol": {
@@ -2936,7 +2959,8 @@
   },
   "map_id": "1085450321",
   "map_url": "https://place.map.kakao.com/1085450321",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "745740604",
@@ -2988,9 +3012,9 @@
   },
   "capacity": {
    "level": "likely",
-   "label": "6명 가능해 보임",
+   "label": "매장 넓은 편으로 보임",
    "evidence": [
-    "보이는 후기에 단체·모임 언급 0회, 넓다는 언급 1회가 있어요."
+    "후기·블로그에 단체·회식·모임 언급 0회, 넓다는 언급 1회가 있어요."
    ]
   },
   "alcohol": {
@@ -3043,7 +3067,8 @@
   },
   "map_id": "745740604",
   "map_url": "https://place.map.kakao.com/745740604",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "414581987",
@@ -3087,9 +3112,9 @@
   },
   "capacity": {
    "level": "unknown",
-   "label": "자리 정보 없음 · 전화 확인",
+   "label": "좁다는 말 없음",
    "evidence": [
-    "좌석 정보가 없어요. 예약 전화로 6명 자리를 확인하세요."
+    "좁다는 후기가 없어요. 나누어 앉아도 되니 큰 문제는 없어 보여요. 인원이 많으면 미리 전화해 보세요."
    ]
   },
   "alcohol": {
@@ -3144,7 +3169,8 @@
   },
   "map_id": "414581987",
   "map_url": "https://place.map.kakao.com/414581987",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "968193146",
@@ -3214,7 +3240,7 @@
   },
   "capacity": {
    "level": "confirmed",
-   "label": "6명 자리 가능성 높음",
+   "label": "매장 넓은 편",
    "evidence": [
     "블로그 리뷰 요약의 방문 목적에 '단체 회식 2차 저녁식사'가 있어요."
    ]
@@ -3270,7 +3296,8 @@
   },
   "map_id": "968193146",
   "map_url": "https://place.map.kakao.com/968193146",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "475295602",
@@ -3346,7 +3373,7 @@
   },
   "capacity": {
    "level": "confirmed",
-   "label": "6명 자리 가능성 높음",
+   "label": "매장 넓은 편",
    "evidence": [
     "카카오맵 매장 정보에 '단체석'이 있어요."
    ]
@@ -3403,7 +3430,8 @@
   },
   "map_id": "475295602",
   "map_url": "https://place.map.kakao.com/475295602",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "1247759772",
@@ -3476,9 +3504,9 @@
   },
   "capacity": {
    "level": "likely",
-   "label": "6명 가능해 보임",
+   "label": "매장 넓은 편으로 보임",
    "evidence": [
-    "보이는 후기에 단체·모임 언급 0회, 넓다는 언급 1회가 있어요."
+    "후기·블로그에 단체·회식·모임 언급 6회, 넓다는 언급 1회가 있어요."
    ]
   },
   "alcohol": {
@@ -3533,7 +3561,8 @@
   },
   "map_id": "1247759772",
   "map_url": "https://place.map.kakao.com/1247759772",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "1285676138",
@@ -3599,9 +3628,9 @@
   },
   "capacity": {
    "level": "likely",
-   "label": "6명 가능해 보임",
+   "label": "매장 넓은 편으로 보임",
    "evidence": [
-    "블로그 리뷰 요약에 직장 모임 방문이 있어요."
+    "후기·블로그에 단체·회식·모임 언급 3회, 넓다는 언급 0회가 있어요."
    ]
   },
   "alcohol": {
@@ -3656,7 +3685,8 @@
   },
   "map_id": "1285676138",
   "map_url": "https://place.map.kakao.com/1285676138",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "1166203852",
@@ -3709,9 +3739,9 @@
   },
   "capacity": {
    "level": "unknown",
-   "label": "자리 정보 없음 · 전화 확인",
+   "label": "좁다는 말 없음",
    "evidence": [
-    "좌석 정보가 없어요. 예약 전화로 6명 자리를 확인하세요."
+    "좁다는 후기가 없어요. 나누어 앉아도 되니 큰 문제는 없어 보여요. 인원이 많으면 미리 전화해 보세요."
    ]
   },
   "alcohol": {
@@ -3766,7 +3796,8 @@
   },
   "map_id": "1166203852",
   "map_url": "https://place.map.kakao.com/1166203852",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "97665736",
@@ -3814,9 +3845,9 @@
   },
   "capacity": {
    "level": "unknown",
-   "label": "자리 정보 없음 · 전화 확인",
+   "label": "좁다는 말 없음",
    "evidence": [
-    "좌석 정보가 없어요. 예약 전화로 6명 자리를 확인하세요."
+    "좁다는 후기가 없어요. 나누어 앉아도 되니 큰 문제는 없어 보여요. 인원이 많으면 미리 전화해 보세요."
    ]
   },
   "alcohol": {
@@ -3869,7 +3900,8 @@
   },
   "map_id": "97665736",
   "map_url": "https://place.map.kakao.com/97665736",
-  "meat": false
+  "meat": false,
+  "food_type": "tteok"
  },
  {
   "kakao_id": "927011013",
@@ -3924,9 +3956,9 @@
   },
   "capacity": {
    "level": "unknown",
-   "label": "자리 정보 없음 · 전화 확인",
+   "label": "좁다는 말 없음",
    "evidence": [
-    "좌석 정보가 없어요. 예약 전화로 6명 자리를 확인하세요."
+    "좁다는 후기가 없어요. 나누어 앉아도 되니 큰 문제는 없어 보여요. 인원이 많으면 미리 전화해 보세요."
    ]
   },
   "alcohol": {
@@ -3981,7 +4013,8 @@
   },
   "map_id": "927011013",
   "map_url": "https://place.map.kakao.com/927011013",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "17465219",
@@ -4052,10 +4085,10 @@
    ]
   },
   "capacity": {
-   "level": "likely",
-   "label": "6명 가능해 보임",
+   "level": "unknown",
+   "label": "좁다는 말 없음",
    "evidence": [
-    "블로그 리뷰 요약에 직장 모임 방문이 있어요."
+    "좁다는 후기가 없어요. 나누어 앉아도 되니 큰 문제는 없어 보여요. 인원이 많으면 미리 전화해 보세요."
    ]
   },
   "alcohol": {
@@ -4110,7 +4143,8 @@
   },
   "map_id": "17465219",
   "map_url": "https://place.map.kakao.com/17465219",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "1518575461",
@@ -4190,10 +4224,9 @@
   },
   "capacity": {
    "level": "confirmed",
-   "label": "6명 자리 가능성 높음",
+   "label": "매장 넓은 편",
    "evidence": [
-    "카카오맵 매장 정보에 '단체석'이 있어요.",
-    "카카오맵 매장 정보에 '프라이빗룸'이 있어요.",
+    "카카오맵 매장 정보에 '단체석'·'프라이빗룸'이 있어요.",
     "블로그 리뷰 요약의 방문 목적에 '가족 단위 식사 단체 회식 단체 모임'가 있어요."
    ]
   },
@@ -4249,7 +4282,8 @@
   },
   "map_id": "1518575461",
   "map_url": "https://place.map.kakao.com/1518575461",
-  "meat": true
+  "meat": true,
+  "food_type": "meat"
  },
  {
   "kakao_id": "12088529",
@@ -4302,9 +4336,9 @@
   },
   "capacity": {
    "level": "unknown",
-   "label": "자리 정보 없음 · 전화 확인",
+   "label": "좁다는 말 없음",
    "evidence": [
-    "좌석 정보가 없어요. 예약 전화로 6명 자리를 확인하세요."
+    "좁다는 후기가 없어요. 나누어 앉아도 되니 큰 문제는 없어 보여요. 인원이 많으면 미리 전화해 보세요."
    ]
   },
   "alcohol": {
@@ -4357,7 +4391,8 @@
   },
   "map_id": "12088529",
   "map_url": "https://place.map.kakao.com/12088529",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "491622311",
@@ -4403,10 +4438,10 @@
    ]
   },
   "capacity": {
-   "level": "unknown",
-   "label": "자리 정보 없음 · 전화 확인",
+   "level": "likely",
+   "label": "매장 넓은 편으로 보임",
    "evidence": [
-    "좌석 정보가 없어요. 예약 전화로 6명 자리를 확인하세요."
+    "후기·블로그에 단체·회식·모임 언급 3회, 넓다는 언급 0회가 있어요."
    ]
   },
   "alcohol": {
@@ -4461,7 +4496,8 @@
   },
   "map_id": "491622311",
   "map_url": "https://place.map.kakao.com/491622311",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "674463905",
@@ -4528,7 +4564,7 @@
   },
   "capacity": {
    "level": "confirmed",
-   "label": "6명 자리 가능성 높음",
+   "label": "매장 넓은 편",
    "evidence": [
     "카카오맵 매장 정보에 '단체석'이 있어요.",
     "블로그 리뷰 요약의 방문 목적에 '단체 회식 가족 단위 식사'가 있어요."
@@ -4568,7 +4604,8 @@
   },
   "map_id": "674463905",
   "map_url": "https://place.map.kakao.com/674463905",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "647795724",
@@ -4621,9 +4658,9 @@
   },
   "capacity": {
    "level": "caution",
-   "label": "자리가 좁을 수 있음",
+   "label": "매장이 좁을 수 있음",
    "evidence": [
-    "후기에 '좁다·협소·웨이팅' 같은 말이 더 많아요."
+    "후기·블로그에 '좁다·협소·자리 없음' 같은 말이 1회 나와요."
    ]
   },
   "alcohol": {
@@ -4676,7 +4713,8 @@
   },
   "map_id": "647795724",
   "map_url": "https://place.map.kakao.com/647795724",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "1677387588",
@@ -4723,9 +4761,9 @@
   },
   "capacity": {
    "level": "unknown",
-   "label": "자리 정보 없음 · 전화 확인",
+   "label": "좁다는 말 없음",
    "evidence": [
-    "좌석 정보가 없어요. 예약 전화로 6명 자리를 확인하세요."
+    "좁다는 후기가 없어요. 나누어 앉아도 되니 큰 문제는 없어 보여요. 인원이 많으면 미리 전화해 보세요."
    ]
   },
   "alcohol": {
@@ -4778,7 +4816,8 @@
   },
   "map_id": "1677387588",
   "map_url": "https://place.map.kakao.com/1677387588",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "1245898045",
@@ -4853,9 +4892,9 @@
   },
   "capacity": {
    "level": "unknown",
-   "label": "자리 정보 없음 · 전화 확인",
+   "label": "좁다는 말 없음",
    "evidence": [
-    "좌석 정보가 없어요. 예약 전화로 6명 자리를 확인하세요."
+    "좁다는 후기가 없어요. 나누어 앉아도 되니 큰 문제는 없어 보여요. 인원이 많으면 미리 전화해 보세요."
    ]
   },
   "alcohol": {
@@ -4918,7 +4957,8 @@
   },
   "map_id": "1245898045",
   "map_url": "https://place.map.kakao.com/1245898045",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "248506532",
@@ -4970,9 +5010,9 @@
   },
   "capacity": {
    "level": "unknown",
-   "label": "자리 정보 없음 · 전화 확인",
+   "label": "좁다는 말 없음",
    "evidence": [
-    "좌석 정보가 없어요. 예약 전화로 6명 자리를 확인하세요."
+    "좁다는 후기가 없어요. 나누어 앉아도 되니 큰 문제는 없어 보여요. 인원이 많으면 미리 전화해 보세요."
    ]
   },
   "alcohol": {
@@ -5033,7 +5073,8 @@
   },
   "map_id": "248506532",
   "map_url": "https://place.map.kakao.com/248506532",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "134700958",
@@ -5079,8 +5120,9 @@
   },
   "capacity": {
    "level": "unlikely",
-   "label": "여럿이 앉기 어려워 보임",
+   "label": "배달 위주로 보임",
    "evidence": [
+    "후기·블로그에 단체·회식·모임 언급 13회, 넓다는 언급 0회가 있어요.",
     "방문 후기 없이 배달앱 정보만 보여서 배달 위주 가게일 수 있어요."
    ]
   },
@@ -5118,7 +5160,8 @@
   },
   "map_id": "134700958",
   "map_url": "https://place.map.kakao.com/134700958",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "1952523446",
@@ -5194,7 +5237,7 @@
   },
   "capacity": {
    "level": "confirmed",
-   "label": "6명 자리 가능성 높음",
+   "label": "매장 넓은 편",
    "evidence": [
     "카카오맵 매장 정보에 '단체석'이 있어요."
    ]
@@ -5249,7 +5292,8 @@
   },
   "map_id": "1952523446",
   "map_url": "https://place.map.kakao.com/1952523446",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "389741177",
@@ -5304,9 +5348,9 @@
   },
   "capacity": {
    "level": "likely",
-   "label": "6명 가능해 보임",
+   "label": "매장 넓은 편으로 보임",
    "evidence": [
-    "보이는 후기에 단체·모임 언급 0회, 넓다는 언급 1회가 있어요."
+    "후기·블로그에 단체·회식·모임 언급 2회, 넓다는 언급 1회가 있어요."
    ]
   },
   "alcohol": {
@@ -5361,7 +5405,8 @@
   },
   "map_id": "389741177",
   "map_url": "https://place.map.kakao.com/389741177",
-  "meat": true
+  "meat": true,
+  "food_type": "meat"
  },
  {
   "kakao_id": "674424260",
@@ -5406,9 +5451,9 @@
   },
   "capacity": {
    "level": "unknown",
-   "label": "자리 정보 없음 · 전화 확인",
+   "label": "좁다는 말 없음",
    "evidence": [
-    "좌석 정보가 없어요. 예약 전화로 6명 자리를 확인하세요."
+    "좁다는 후기가 없어요. 나누어 앉아도 되니 큰 문제는 없어 보여요. 인원이 많으면 미리 전화해 보세요."
    ]
   },
   "alcohol": {
@@ -5443,7 +5488,8 @@
   },
   "map_id": "674424260",
   "map_url": "https://place.map.kakao.com/674424260",
-  "meat": true
+  "meat": true,
+  "food_type": "meat"
  },
  {
   "kakao_id": "194667477",
@@ -5517,9 +5563,9 @@
   },
   "capacity": {
    "level": "unknown",
-   "label": "자리 정보 없음 · 전화 확인",
+   "label": "좁다는 말 없음",
    "evidence": [
-    "좌석 정보가 없어요. 예약 전화로 6명 자리를 확인하세요."
+    "좁다는 후기가 없어요. 나누어 앉아도 되니 큰 문제는 없어 보여요. 인원이 많으면 미리 전화해 보세요."
    ]
   },
   "alcohol": {
@@ -5572,7 +5618,8 @@
   },
   "map_id": "194667477",
   "map_url": "https://place.map.kakao.com/194667477",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "2128693370",
@@ -5626,10 +5673,10 @@
    ]
   },
   "capacity": {
-   "level": "unknown",
-   "label": "자리 정보 없음 · 전화 확인",
+   "level": "likely",
+   "label": "매장 넓은 편으로 보임",
    "evidence": [
-    "좌석 정보가 없어요. 예약 전화로 6명 자리를 확인하세요."
+    "후기·블로그에 단체·회식·모임 언급 2회, 넓다는 언급 0회가 있어요."
    ]
   },
   "alcohol": {
@@ -5684,7 +5731,8 @@
   },
   "map_id": "2128693370",
   "map_url": "https://place.map.kakao.com/2128693370",
-  "meat": false
+  "meat": false,
+  "food_type": "chicken"
  },
  {
   "kakao_id": "597168241",
@@ -5738,9 +5786,9 @@
   },
   "capacity": {
    "level": "likely",
-   "label": "6명 가능해 보임",
+   "label": "매장 넓은 편으로 보임",
    "evidence": [
-    "보이는 후기에 단체·모임 언급 0회, 넓다는 언급 1회가 있어요."
+    "후기·블로그에 단체·회식·모임 언급 2회, 넓다는 언급 1회가 있어요."
    ]
   },
   "alcohol": {
@@ -5795,7 +5843,8 @@
   },
   "map_id": "597168241",
   "map_url": "https://place.map.kakao.com/597168241",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "190933309",
@@ -5872,7 +5921,7 @@
   },
   "capacity": {
    "level": "confirmed",
-   "label": "6명 자리 가능성 높음",
+   "label": "매장 넓은 편",
    "evidence": [
     "카카오맵 매장 정보에 '단체석'이 있어요.",
     "블로그 리뷰 요약의 방문 목적에 '단체 회식 단체 모임'가 있어요."
@@ -5931,7 +5980,8 @@
   },
   "map_id": "190933309",
   "map_url": "https://place.map.kakao.com/190933309",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "1812563143",
@@ -5981,9 +6031,9 @@
   },
   "capacity": {
    "level": "unknown",
-   "label": "자리 정보 없음 · 전화 확인",
+   "label": "좁다는 말 없음",
    "evidence": [
-    "좌석 정보가 없어요. 예약 전화로 6명 자리를 확인하세요."
+    "좁다는 후기가 없어요. 나누어 앉아도 되니 큰 문제는 없어 보여요. 인원이 많으면 미리 전화해 보세요."
    ]
   },
   "alcohol": {
@@ -6036,7 +6086,8 @@
   },
   "map_id": "1812563143",
   "map_url": "https://place.map.kakao.com/1812563143",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "814055467",
@@ -6085,9 +6136,9 @@
   },
   "capacity": {
    "level": "unknown",
-   "label": "자리 정보 없음 · 전화 확인",
+   "label": "좁다는 말 없음",
    "evidence": [
-    "좌석 정보가 없어요. 예약 전화로 6명 자리를 확인하세요."
+    "좁다는 후기가 없어요. 나누어 앉아도 되니 큰 문제는 없어 보여요. 인원이 많으면 미리 전화해 보세요."
    ]
   },
   "alcohol": {
@@ -6142,7 +6193,8 @@
   },
   "map_id": "814055467",
   "map_url": "https://place.map.kakao.com/814055467",
-  "meat": false
+  "meat": false,
+  "food_type": "tteok"
  },
  {
   "kakao_id": "1064448282",
@@ -6191,9 +6243,9 @@
   },
   "capacity": {
    "level": "unknown",
-   "label": "자리 정보 없음 · 전화 확인",
+   "label": "좁다는 말 없음",
    "evidence": [
-    "좌석 정보가 없어요. 예약 전화로 6명 자리를 확인하세요."
+    "좁다는 후기가 없어요. 나누어 앉아도 되니 큰 문제는 없어 보여요. 인원이 많으면 미리 전화해 보세요."
    ]
   },
   "alcohol": {
@@ -6246,7 +6298,8 @@
   },
   "map_id": "1064448282",
   "map_url": "https://place.map.kakao.com/1064448282",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "52359577",
@@ -6301,9 +6354,9 @@
   },
   "capacity": {
    "level": "caution",
-   "label": "자리가 좁을 수 있음",
+   "label": "매장이 좁을 수 있음",
    "evidence": [
-    "후기에 '좁다·협소·웨이팅' 같은 말이 더 많아요."
+    "후기·블로그에 '좁다·협소·자리 없음' 같은 말이 1회 나와요."
    ]
   },
   "alcohol": {
@@ -6356,7 +6409,8 @@
   },
   "map_id": "52359577",
   "map_url": "https://place.map.kakao.com/52359577",
-  "meat": false
+  "meat": false,
+  "food_type": "tteok"
  },
  {
   "kakao_id": "955455327",
@@ -6435,7 +6489,7 @@
   },
   "capacity": {
    "level": "confirmed",
-   "label": "6명 자리 가능성 높음",
+   "label": "매장 넓은 편",
    "evidence": [
     "블로그 리뷰 요약의 방문 목적에 '단체 회식 가족 모임/행사'가 있어요."
    ]
@@ -6492,7 +6546,8 @@
   },
   "map_id": "955455327",
   "map_url": "https://place.map.kakao.com/955455327",
-  "meat": true
+  "meat": true,
+  "food_type": "meat"
  },
  {
   "kakao_id": "76043449",
@@ -6544,9 +6599,9 @@
   },
   "capacity": {
    "level": "likely",
-   "label": "6명 가능해 보임",
+   "label": "매장 넓은 편으로 보임",
    "evidence": [
-    "보이는 후기에 단체·모임 언급 0회, 넓다는 언급 1회가 있어요."
+    "후기·블로그에 단체·회식·모임 언급 0회, 넓다는 언급 1회가 있어요."
    ]
   },
   "alcohol": {
@@ -6601,7 +6656,8 @@
   },
   "map_id": "76043449",
   "map_url": "https://place.map.kakao.com/76043449",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "25133662",
@@ -6653,9 +6709,9 @@
   },
   "capacity": {
    "level": "unknown",
-   "label": "자리 정보 없음 · 전화 확인",
+   "label": "좁다는 말 없음",
    "evidence": [
-    "좌석 정보가 없어요. 예약 전화로 6명 자리를 확인하세요."
+    "좁다는 후기가 없어요. 나누어 앉아도 되니 큰 문제는 없어 보여요. 인원이 많으면 미리 전화해 보세요."
    ]
   },
   "alcohol": {
@@ -6708,7 +6764,8 @@
   },
   "map_id": "25133662",
   "map_url": "https://place.map.kakao.com/25133662",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "611223485",
@@ -6765,9 +6822,9 @@
   },
   "capacity": {
    "level": "unknown",
-   "label": "자리 정보 없음 · 전화 확인",
+   "label": "좁다는 말 없음",
    "evidence": [
-    "좌석 정보가 없어요. 예약 전화로 6명 자리를 확인하세요."
+    "좁다는 후기가 없어요. 나누어 앉아도 되니 큰 문제는 없어 보여요. 인원이 많으면 미리 전화해 보세요."
    ]
   },
   "alcohol": {
@@ -6820,7 +6877,8 @@
   },
   "map_id": "611223485",
   "map_url": "https://place.map.kakao.com/611223485",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "1597675461",
@@ -6871,10 +6929,10 @@
    ]
   },
   "capacity": {
-   "level": "unknown",
-   "label": "자리 정보 없음 · 전화 확인",
+   "level": "likely",
+   "label": "매장 넓은 편으로 보임",
    "evidence": [
-    "좌석 정보가 없어요. 예약 전화로 6명 자리를 확인하세요."
+    "후기·블로그에 단체·회식·모임 언급 3회, 넓다는 언급 0회가 있어요."
    ]
   },
   "alcohol": {
@@ -6929,7 +6987,8 @@
   },
   "map_id": "1597675461",
   "map_url": "https://place.map.kakao.com/1597675461",
-  "meat": false
+  "meat": false,
+  "food_type": "chicken"
  },
  {
   "kakao_id": "9497718",
@@ -6986,9 +7045,9 @@
   },
   "capacity": {
    "level": "unknown",
-   "label": "자리 정보 없음 · 전화 확인",
+   "label": "좁다는 말 없음",
    "evidence": [
-    "좌석 정보가 없어요. 예약 전화로 6명 자리를 확인하세요."
+    "좁다는 후기가 없어요. 나누어 앉아도 되니 큰 문제는 없어 보여요. 인원이 많으면 미리 전화해 보세요."
    ]
   },
   "alcohol": {
@@ -7043,7 +7102,8 @@
   },
   "map_id": "9497718",
   "map_url": "https://place.map.kakao.com/9497718",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "1802381888",
@@ -7088,9 +7148,9 @@
   },
   "capacity": {
    "level": "unknown",
-   "label": "자리 정보 없음 · 전화 확인",
+   "label": "좁다는 말 없음",
    "evidence": [
-    "좌석 정보가 없어요. 예약 전화로 6명 자리를 확인하세요."
+    "좁다는 후기가 없어요. 나누어 앉아도 되니 큰 문제는 없어 보여요. 인원이 많으면 미리 전화해 보세요."
    ]
   },
   "alcohol": {
@@ -7145,7 +7205,8 @@
   },
   "map_id": "1802381888",
   "map_url": "https://place.map.kakao.com/1802381888",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "953201626",
@@ -7193,9 +7254,9 @@
   },
   "capacity": {
    "level": "unknown",
-   "label": "자리 정보 없음 · 전화 확인",
+   "label": "좁다는 말 없음",
    "evidence": [
-    "좌석 정보가 없어요. 예약 전화로 6명 자리를 확인하세요."
+    "좁다는 후기가 없어요. 나누어 앉아도 되니 큰 문제는 없어 보여요. 인원이 많으면 미리 전화해 보세요."
    ]
   },
   "alcohol": {
@@ -7250,7 +7311,8 @@
   },
   "map_id": "953201626",
   "map_url": "https://place.map.kakao.com/953201626",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "223510238",
@@ -7300,9 +7362,9 @@
   },
   "capacity": {
    "level": "likely",
-   "label": "6명 가능해 보임",
+   "label": "매장 넓은 편으로 보임",
    "evidence": [
-    "보이는 후기에 단체·모임 언급 0회, 넓다는 언급 1회가 있어요."
+    "후기·블로그에 단체·회식·모임 언급 0회, 넓다는 언급 1회가 있어요."
    ]
   },
   "alcohol": {
@@ -7355,7 +7417,8 @@
   },
   "map_id": "223510238",
   "map_url": "https://place.map.kakao.com/223510238",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "342894989",
@@ -7438,10 +7501,9 @@
   },
   "capacity": {
    "level": "confirmed",
-   "label": "6명 자리 가능성 높음",
+   "label": "매장 넓은 편",
    "evidence": [
-    "카카오맵 매장 정보에 '단체석'이 있어요.",
-    "카카오맵 매장 정보에 '프라이빗룸'이 있어요."
+    "카카오맵 매장 정보에 '단체석'·'프라이빗룸'이 있어요."
    ]
   },
   "alcohol": {
@@ -7496,7 +7558,8 @@
   },
   "map_id": "342894989",
   "map_url": "https://place.map.kakao.com/342894989",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "14102480",
@@ -7577,10 +7640,9 @@
   },
   "capacity": {
    "level": "confirmed",
-   "label": "6명 자리 가능성 높음",
+   "label": "매장 넓은 편",
    "evidence": [
-    "카카오맵 매장 정보에 '단체석'이 있어요.",
-    "카카오맵 매장 정보에 '프라이빗룸'이 있어요.",
+    "카카오맵 매장 정보에 '단체석'·'프라이빗룸'이 있어요.",
     "블로그 리뷰 요약의 방문 목적에 '가족 단위 식사 단체 모임 간단한 식사'가 있어요."
    ]
   },
@@ -7636,7 +7698,8 @@
   },
   "map_id": "14102480",
   "map_url": "https://place.map.kakao.com/14102480",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "1988877449",
@@ -7685,9 +7748,9 @@
   },
   "capacity": {
    "level": "unknown",
-   "label": "자리 정보 없음 · 전화 확인",
+   "label": "좁다는 말 없음",
    "evidence": [
-    "좌석 정보가 없어요. 예약 전화로 6명 자리를 확인하세요."
+    "좁다는 후기가 없어요. 나누어 앉아도 되니 큰 문제는 없어 보여요. 인원이 많으면 미리 전화해 보세요."
    ]
   },
   "alcohol": {
@@ -7742,7 +7805,8 @@
   },
   "map_id": "1988877449",
   "map_url": "https://place.map.kakao.com/1988877449",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "260728463",
@@ -7817,7 +7881,7 @@
   },
   "capacity": {
    "level": "confirmed",
-   "label": "6명 자리 가능성 높음",
+   "label": "매장 넓은 편",
    "evidence": [
     "카카오맵 매장 정보에 '단체석'이 있어요.",
     "블로그 리뷰 요약의 방문 목적에 '단체 회식 가족 단위 식사 친구들과의 모임'가 있어요."
@@ -7875,7 +7939,8 @@
   },
   "map_id": "260728463",
   "map_url": "https://place.map.kakao.com/260728463",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": "9775541",
@@ -7953,10 +8018,9 @@
   },
   "capacity": {
    "level": "confirmed",
-   "label": "6명 자리 가능성 높음",
+   "label": "매장 넓은 편",
    "evidence": [
-    "카카오맵 매장 정보에 '단체석'이 있어요.",
-    "카카오맵 매장 정보에 '프라이빗룸'이 있어요.",
+    "카카오맵 매장 정보에 '단체석'·'프라이빗룸'이 있어요.",
     "블로그 리뷰 요약의 방문 목적에 '점심식사 가족 단위 식사 단체 모임'가 있어요."
    ]
   },
@@ -8012,7 +8076,8 @@
   },
   "map_id": "9775541",
   "map_url": "https://place.map.kakao.com/9775541",
-  "meat": true
+  "meat": true,
+  "food_type": "meat"
  },
  {
   "kakao_id": "27503992",
@@ -8062,9 +8127,9 @@
   },
   "capacity": {
    "level": "unknown",
-   "label": "자리 정보 없음 · 전화 확인",
+   "label": "좁다는 말 없음",
    "evidence": [
-    "좌석 정보가 없어요. 예약 전화로 6명 자리를 확인하세요."
+    "좁다는 후기가 없어요. 나누어 앉아도 되니 큰 문제는 없어 보여요. 인원이 많으면 미리 전화해 보세요."
    ]
   },
   "alcohol": {
@@ -8119,7 +8184,8 @@
   },
   "map_id": "27503992",
   "map_url": "https://place.map.kakao.com/27503992",
-  "meat": false
+  "meat": false,
+  "food_type": null
  },
  {
   "kakao_id": null,
@@ -8178,6 +8244,7 @@
   "map_id": null,
   "map_url": null,
   "meat": true,
+  "food_type": "meat",
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": []
@@ -8249,6 +8316,7 @@
   "map_id": null,
   "map_url": null,
   "meat": true,
+  "food_type": "meat",
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": []
@@ -8303,6 +8371,7 @@
   "map_id": null,
   "map_url": null,
   "meat": false,
+  "food_type": null,
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": []
@@ -8356,6 +8425,7 @@
   "map_id": null,
   "map_url": null,
   "meat": false,
+  "food_type": null,
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": []
@@ -8410,6 +8480,7 @@
   "map_id": null,
   "map_url": null,
   "meat": false,
+  "food_type": null,
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": []
@@ -8482,6 +8553,7 @@
   "map_id": null,
   "map_url": null,
   "meat": false,
+  "food_type": null,
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [
@@ -8555,6 +8627,7 @@
   "map_id": null,
   "map_url": null,
   "meat": false,
+  "food_type": null,
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": []
@@ -8626,6 +8699,7 @@
   "map_id": null,
   "map_url": null,
   "meat": false,
+  "food_type": null,
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": []
@@ -8697,6 +8771,7 @@
   "map_id": null,
   "map_url": null,
   "meat": false,
+  "food_type": null,
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": []
@@ -8769,6 +8844,7 @@
   "map_id": null,
   "map_url": null,
   "meat": false,
+  "food_type": null,
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": []
@@ -8826,6 +8902,7 @@
   "map_id": null,
   "map_url": null,
   "meat": false,
+  "food_type": null,
   "rating_combined": 4.4,
   "rating_count_combined": 3.0,
   "rating_sources": [
@@ -8900,6 +8977,7 @@
   "map_id": null,
   "map_url": null,
   "meat": false,
+  "food_type": null,
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": []
@@ -8972,6 +9050,7 @@
   "map_id": null,
   "map_url": null,
   "meat": false,
+  "food_type": "chicken",
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": []
@@ -9043,6 +9122,7 @@
   "map_id": null,
   "map_url": null,
   "meat": true,
+  "food_type": "meat",
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": []
@@ -9115,6 +9195,7 @@
   "map_id": null,
   "map_url": null,
   "meat": false,
+  "food_type": null,
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": []
@@ -9169,6 +9250,7 @@
   "map_id": null,
   "map_url": null,
   "meat": false,
+  "food_type": null,
   "rating_combined": 3.9,
   "rating_count_combined": 5.0,
   "rating_sources": [
@@ -9224,6 +9306,7 @@
   "map_id": null,
   "map_url": null,
   "meat": false,
+  "food_type": null,
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [
@@ -9289,8 +9372,9 @@
   "facilities": [],
   "mentions": {},
   "distance_m": 792,
-  "walk_min": 15,
-  "walk_source": "estimate",
+  "walk_min": 18,
+  "walk_source": "kakao",
+  "walk_route_m": 1100,
   "status": {
    "code": "active",
    "label": "영업 중 (제보, 2026-12-12)",
@@ -9303,9 +9387,9 @@
   },
   "capacity": {
    "level": "unknown",
-   "label": "자리 정보 없음 · 전화 확인",
+   "label": "좁다는 말 없음",
    "evidence": [
-    "좌석 정보가 없어요. 예약 전화로 6명 자리를 확인하세요."
+    "좁다는 후기가 없어요. 나누어 앉아도 되니 큰 문제는 없어 보여요. 인원이 많으면 미리 전화해 보세요."
    ]
   },
   "alcohol": {
@@ -9330,7 +9414,8 @@
   "location_source": "인허가 주소를 카카오맵 주소 검색으로 좌표 변환 (2026-12-12)",
   "map_id": "n70f1bc1d73",
   "map_url": "https://map.naver.com/p/search/%ED%98%B8%EA%B0%80%EA%B7%B8%EB%A6%B4%20%EB%AA%A8%ED%98%84",
-  "meat": true
+  "meat": true,
+  "food_type": "meat"
  },
  {
   "kakao_id": null,
@@ -9380,6 +9465,7 @@
   "map_id": null,
   "map_url": null,
   "meat": false,
+  "food_type": null,
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": []

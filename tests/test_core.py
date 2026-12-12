@@ -127,6 +127,24 @@ class AssessTest(unittest.TestCase):
         self.assertFalse(assess.is_meat(_rec(category="닭요리")))
         self.assertFalse(assess.is_meat(_rec(category="한식")))
 
+    def test_food_types(self):
+        self.assertEqual(assess.food_type(_rec(category="육류,고기")), "meat")
+        self.assertEqual(assess.food_type(_rec(category="치킨")), "chicken")
+        self.assertEqual(assess.food_type(_rec(category="떡볶이")), "tteok")
+        self.assertEqual(assess.food_type(_rec(category="분식", menu="떡볶이=4000;순대=4000")), "tteok")
+        self.assertIsNone(assess.food_type(_rec(category="분식", menu="김밥=3000")))
+        r = _rec(category="치킨")
+        self.assertFalse(assess.type_priority(r, ("meat",)))
+        self.assertTrue(assess.type_priority(r, ("meat", "chicken")))
+
+    def test_space_only_penalizes_cramped(self):
+        self.assertEqual(_rec()["capacity"]["level"], "unknown")  # 정보가 없으면 보통으로 봐요
+        self.assertEqual(_rec(mentions={"cramped": 3})["capacity"]["level"], "caution")
+        self.assertEqual(_rec(facilities=["단체석"])["capacity"]["level"], "confirmed")
+        plain = assess.score(_rec(), 6, "금", "18:00")["score"]
+        tight = assess.score(_rec(mentions={"cramped": 3}), 6, "금", "18:00")["score"]
+        self.assertLess(tight, plain)
+
     def test_rating_ignores_kakao_and_blends_naver(self):
         r = _rec()  # _rec 에는 카카오 별점 4.5가 들어 있지만 쓰지 않아요
         self.assertIsNone(r["rating_combined"])
@@ -160,7 +178,7 @@ class AssessTest(unittest.TestCase):
         from mohyeon_eats import recommend
         recs = json.loads((build.ROOT / "data" / "processed" / "restaurants.json").read_text(encoding="utf-8"))
         ranked = recommend.rank(recs, 6, "금", "18:00")
-        flags = [x["meat_priority"] for x in ranked]
+        flags = [x["type_priority"] for x in ranked]
         self.assertTrue(any(flags))
         n = sum(flags)
         self.assertTrue(all(flags[:n]) and not any(flags[n:]))  # 고깃집 묶음이 맨 위에 모여 있음
@@ -181,7 +199,10 @@ class PlacementTest(unittest.TestCase):
         self.assertTrue(r["meat"])
         self.assertIn("naver", r["map_url"])
         ranked = recommend.rank(recs, 6, "금", "18:00", max_walk=20)
-        self.assertIn("호가그릴", [x["name"] for x in ranked if x["meat_priority"]])
+        self.assertIn("호가그릴", [x["name"] for x in ranked if x["type_priority"]])
+        both = recommend.rank(recs, 6, "금", "18:00", max_walk=20, first_types=("meat", "chicken"))
+        n = sum(x["type_priority"] for x in both)
+        self.assertTrue({x["food_type"] for x in both[:n]} <= {"meat", "chicken"} and "chicken" in {x["food_type"] for x in both[:n]})
 
     def test_naver_local_pick(self):
         from mohyeon_eats.sources import naver_local

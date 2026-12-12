@@ -2,13 +2,17 @@
 
 from __future__ import annotations
 
-from . import assess
+from . import assess, config
 
 
 def rank(records: list[dict], people: int = 6, day: str = "금", start: str = "18:00",
          duration_min: int = 120, budget: int | None = None, max_walk: int | None = None,
-         include_alcohol_focused: bool = False, meat_first: bool = True) -> list[dict]:
-    """budget은 1인 예상 지출액(원). meat_first면 조건에 맞는 고깃집(영업 중·영업 추정)을 맨 위에 둡니다."""
+         include_alcohol_focused: bool = False, meat_first: bool = True,
+         first_types: tuple[str, ...] | None = None) -> list[dict]:
+    """budget은 1인 예상 지출액(원). first_types(기본: 고깃집)에 든 종류 중 영업 중·영업 추정인 곳을 맨 위에 둡니다.
+    meat_first=False 이고 first_types 를 주지 않으면 점수 순서로만 봐요."""
+    if first_types is None:
+        first_types = config.DEFAULT_FIRST_TYPES if meat_first else ()
     out = []
     for r in records:
         if not (r.get("map_id") or r.get("kakao_id")):  # 위치를 모르는 가게는 후보에서 빼요 (웹페이지와 같음)
@@ -23,8 +27,9 @@ def rank(records: list[dict], people: int = 6, day: str = "금", start: str = "1
         out.append({**s, "name": r["name"], "category": r.get("category"), "tel": r.get("tel"),
                     "walk_min": r.get("walk_min"), "est": r["estimate"]["per_person"],
                     "capacity": r["capacity"]["label"], "kakao_url": r.get("map_url") or r.get("kakao_url"),
-                    "meat": assess.is_meat(r), "meat_priority": assess.meat_priority(r)})
-    out.sort(key=lambda x: (-(meat_first and x["meat_priority"]), -x["score"], x["walk_min"] or 99))
+                    "meat": assess.is_meat(r), "food_type": r.get("food_type", assess.food_type(r)),
+                    "meat_priority": assess.meat_priority(r), "type_priority": assess.type_priority(r, first_types)})
+    out.sort(key=lambda x: (-x["type_priority"], -x["score"], x["walk_min"] or 99))
     return out
 
 

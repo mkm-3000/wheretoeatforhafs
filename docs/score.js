@@ -55,6 +55,8 @@
   function isMeat(rec) { return !!rec.meat; }
   // '고깃집 먼저 보기'에서 맨 위 묶음에 올릴지: 고깃집이면서 영업 중이거나 영업 추정
   function meatPriority(rec) { return isMeat(rec) && (rec.status.code === "active" || rec.status.code === "likely"); }
+  // '먼저 볼 회식 종류'(types: ["meat","chicken","tteok"] 중 고른 것)에 들면서 영업 중·영업 추정인지 (assess.py 의 type_priority)
+  function typePriority(rec, types) { return (types || []).indexOf(rec.food_type) >= 0 && (rec.status.code === "active" || rec.status.code === "likely"); }
 
   // opt.budget: 1인 예상 지출액(원)
   function score(rec, opt, weights) {
@@ -62,7 +64,7 @@
     var reasons = [], cautions = [], st = rec.status.code;
     if (["missing", "street", "closed", "paused"].indexOf(st) >= 0) return { score: 0, eligible: false, reasons: [], cautions: [rec.status.label] };
     if (rec.alcohol.level === "focused") return { score: 0, eligible: false, reasons: [], cautions: [rec.alcohol.label] };
-    var cap = { confirmed: 1, likely: 0.7, unknown: 0.4, caution: 0.25, unlikely: 0 }[rec.capacity.level];
+    var cap = { confirmed: 1, likely: 0.9, unknown: 0.75, caution: 0.3, unlikely: 0 }[rec.capacity.level];
     reasons.push(rec.capacity.label.replace(/^\d+명/, opt.people + "명"));
     var est = rec.estimate.per_person, bud;
     if (est == null) { bud = 0.4; cautions.push("1인 비용을 어림할 수 없어요"); }
@@ -88,7 +90,7 @@
     return { score: Math.round(total * 10) / 10, eligible: true, reasons: reasons, cautions: cautions };
   }
 
-  var api = { parseHours: parseHours, openDuring: openDuring, score: score, mins: mins, isMeat: isMeat, meatPriority: meatPriority };
+  var api = { parseHours: parseHours, openDuring: openDuring, score: score, mins: mins, isMeat: isMeat, meatPriority: meatPriority, typePriority: typePriority };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.MohyeonScore = api;
 })(this);

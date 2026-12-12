@@ -30,7 +30,9 @@ def main(argv=None) -> None:
     rc.add_argument("--hours", type=float, default=2, help="머무를 시간")
     rc.add_argument("--budget", type=int, default=config.DEFAULT_BUDGET_PER_PERSON,
                     help=f"1인 예상 지출액(원). 기본 {config.DEFAULT_BUDGET_PER_PERSON:,}원")
-    rc.add_argument("--no-meat-first", action="store_true", help="고깃집을 맨 위에 두지 않고 점수 순서로만 봅니다")
+    rc.add_argument("--first", default="meat",
+                    help="먼저 볼 회식 종류 (쉼표로 여럿: meat=고깃집, chicken=치킨, tteok=떡볶이). 기본 meat")
+    rc.add_argument("--no-meat-first", action="store_true", help="종류 구분 없이 점수 순서로만 봅니다")
     rc.add_argument("--max-walk", type=int, help="학교에서 걸어서 최대 몇 분")
     rc.add_argument("--top", type=int, default=10)
     rc.add_argument("--json", action="store_true")
@@ -64,15 +66,15 @@ def main(argv=None) -> None:
     elif a.cmd == "recommend":
         recs = build.main()
         ranked = recommend.rank(recs, a.people, a.day, a.time, int(a.hours * 60), a.budget, a.max_walk,
-                                meat_first=not a.no_meat_first)[: a.top]
+                                first_types=() if a.no_meat_first else tuple(t for t in a.first.split(",") if t))[: a.top]
         if a.json:
             print(json.dumps(ranked, ensure_ascii=False, indent=1))
             return
-        first = "" if a.no_meat_first else " · 고깃집 먼저"
+        first = "" if a.no_meat_first else " · " + "·".join(config.FOOD_TYPES.get(t, t) for t in a.first.split(",") if t) + " 먼저"
         print(f"{a.people}명 · {a.day}요일 {a.time}부터 {a.hours:g}시간 · 1인 예상 지출 {a.budget:,}원{first}\n")
         for i, r in enumerate(ranked, 1):
             est = f"{r['est']:,}원" if r["est"] else "가격 미상"
-            tag = " [고깃집]" if r["meat"] else ""
+            tag = f" [{config.FOOD_TYPES[r['food_type']]}]" if r.get("food_type") else ""
             print(f"{i:2d}. {r['name']} ({r['category']}){tag} {r['score']:.0f}점 · 도보 약 {r['walk_min']}분 · 1인 약 {est}")
             print(f"    좋은 점: {' / '.join(r['reasons'])}")
             if r["cautions"]:

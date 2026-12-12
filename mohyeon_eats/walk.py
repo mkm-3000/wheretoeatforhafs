@@ -48,8 +48,13 @@ def _same_place(rec: dict, row: dict) -> bool:
         return False
 
 
+def place_key(rec: dict) -> str | None:
+    """걷는 시간 기록의 열쇠: 카카오 장소 번호, 없으면(카카오맵에 없는 가게) map_id."""
+    return rec.get("kakao_id") or rec.get("map_id")
+
+
 def needs_check(rec: dict, row: dict | None) -> bool:
-    if rec.get("lat") is None or not rec.get("kakao_id"):
+    if rec.get("lat") is None or not place_key(rec):
         return False
     return row is None or not _same_place(rec, row) or row.get("status") in RETRY
 
@@ -61,7 +66,7 @@ def update(records: list[dict], key: str, today: str, rows: dict[str, dict] | No
     kwargs = {"fetch": fetch} if fetch else {}
     stats = {"checked": 0, "ok": 0, "failed": []}
     for rec in records:
-        kid = rec.get("kakao_id")
+        kid = place_key(rec)
         if not (force and rec.get("lat") is not None and kid) and not needs_check(rec, rows.get(kid)):
             continue
         if limit is not None and stats["checked"] >= limit:

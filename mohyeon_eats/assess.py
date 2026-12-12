@@ -66,52 +66,52 @@ def status(rec: dict, as_of: date) -> dict:
 
 
 def capacity(rec: dict, people: int = 6) -> dict:
-    """여럿이 앉을 수 있는지: confirmed / likely / unknown / caution / unlikely."""
+    """매장이 너무 좁지 않은지. 동아리 회식은 나누어 앉아도 되므로 '좁다'는 근거가 있을 때만 감점해요.
+
+    confirmed: 넓다는 근거가 뚜렷함 / likely: 넓은 편으로 보임 / unknown: 좁다는 말 없음(보통으로 봄)
+    caution: 좁다는 후기가 더 많음 / unlikely: 배달 위주로 보여 매장에서 먹기 어려움
+    """
     fac = rec.get("facilities") or []
     summary = rec.get("blog_summary") or {}
     m = rec.get("mentions") or {}
+    nb = rec.get("naver_blog") or {}
     ev = []
     level = "unknown"
-    if "단체석" in fac:
-        ev.append("카카오맵 매장 정보에 '단체석'이 있어요.")
-        level = "confirmed"
-    if "프라이빗룸" in fac:
-        ev.append("카카오맵 매장 정보에 '프라이빗룸'이 있어요.")
+    if "단체석" in fac or "프라이빗룸" in fac:
+        ev.append("카카오맵 매장 정보에 " + "·".join(f"'{x}'" for x in fac if x in ("단체석", "프라이빗룸")) + "이 있어요.")
         level = "confirmed"
     purpose = " ".join(summary.get("방문 목적", []))
     if "단체" in purpose:
         ev.append(f"블로그 리뷰 요약의 방문 목적에 '{purpose}'가 있어요.")
         level = "confirmed"
     if level != "confirmed":
-        if "비즈니스·직장 모임" in " ".join(summary.get("동반인", [])):
-            ev.append("블로그 리뷰 요약에 직장 모임 방문이 있어요.")
-            level = "likely"
-        if m.get("group", 0) >= 2 or m.get("spacious", 0) >= 1:
-            ev.append(f"보이는 후기에 단체·모임 언급 {m.get('group', 0)}회, 넓다는 언급 {m.get('spacious', 0)}회가 있어요.")
+        group = m.get("group", 0) + (nb.get("group_mentions") or 0)
+        if group >= 2 or m.get("spacious", 0) >= 1:
+            ev.append(f"후기·블로그에 단체·회식·모임 언급 {group}회, 넓다는 언급 {m.get('spacious', 0)}회가 있어요.")
             level = "likely"
     com = rec.get("community") or {}
     if com.get("group_ok"):
-        ev.append(f"승인된 후기 {com['group_ok']}건: 5명 이상이 가서 자리가 괜찮았대요.")
+        ev.append(f"승인된 후기 {com['group_ok']}건: 여럿이 가서 자리가 괜찮았대요.")
         level = "confirmed"
+    cramped = m.get("cramped", 0) + (nb.get("cramped_posts") or 0)
     if com.get("seating_bad") and com.get("seating_bad", 0) > com.get("group_ok", 0):
-        ev.append(f"승인된 후기 {com['seating_bad']}건: 여럿이 앉기 어려웠대요.")
+        ev.append(f"승인된 후기 {com['seating_bad']}건: 자리가 좁았대요.")
         level = "caution"
-    if m.get("cramped", 0) > m.get("spacious", 0):
-        ev.append("후기에 '좁다·협소·웨이팅' 같은 말이 더 많아요.")
-        if level in ("unknown", "likely"):
-            level = "caution"
+    elif cramped > m.get("spacious", 0) + (1 if level in ("confirmed", "likely") else 0):
+        ev.append(f"후기·블로그에 '좁다·협소·자리 없음' 같은 말이 {cramped}회 나와요.")
+        level = "caution"
     if rec.get("delivery_suspect"):
         ev.append("방문 후기 없이 배달앱 정보만 보여서 배달 위주 가게일 수 있어요.")
         level = "unlikely"
     labels = {
-        "confirmed": f"{people}명 자리 가능성 높음",
-        "likely": f"{people}명 가능해 보임",
-        "unknown": "자리 정보 없음 · 전화 확인",
-        "caution": "자리가 좁을 수 있음",
-        "unlikely": "여럿이 앉기 어려워 보임",
+        "confirmed": "매장 넓은 편",
+        "likely": "매장 넓은 편으로 보임",
+        "unknown": "좁다는 말 없음",
+        "caution": "매장이 좁을 수 있음",
+        "unlikely": "배달 위주로 보임",
     }
     if not ev:
-        ev.append("좌석 정보가 없어요. 예약 전화로 6명 자리를 확인하세요.")
+        ev.append("좁다는 후기가 없어요. 나누어 앉아도 되니 큰 문제는 없어 보여요. 인원이 많으면 미리 전화해 보세요.")
     return {"level": level, "label": labels[level], "evidence": ev}
 
 
@@ -255,9 +255,27 @@ def is_meat(rec: dict) -> bool:
     return False
 
 
+def food_type(rec: dict) -> str | None:
+    """회식 종류: meat(소·돼지고기 구이) / chicken(치킨) / tteok(떡볶이) / None."""
+    if rec.get("meat", None) if "meat" in rec else is_meat(rec):
+        return "meat"
+    cat, name, menu_s = rec.get("category") or "", rec.get("name") or "", rec.get("menu") or ""
+    if any(k in cat for k in config.CHICKEN_CATEGORIES) or "치킨" in name:
+        return "chicken"
+    if any(k in cat for k in config.TTEOK_CATEGORIES) or "떡볶이" in name or ("분식" in cat and "떡볶이" in menu_s):
+        return "tteok"
+    return None
+
+
+def type_priority(rec: dict, types=config.DEFAULT_FIRST_TYPES) -> bool:
+    """'먼저 볼 회식 종류'에서 맨 위 묶음에 올릴지 (고른 종류이면서 영업 중이거나 영업 추정)."""
+    ft = rec.get("food_type", food_type(rec))
+    return ft in (types or ()) and rec["status"]["code"] in config.MEAT_PRIORITY_STATUS
+
+
 def meat_priority(rec: dict) -> bool:
-    """'고깃집 먼저 보기'에서 맨 위 묶음에 올릴 고깃집인지 (영업 중이거나 영업 추정)."""
-    return bool(rec.get("meat", is_meat(rec))) and rec["status"]["code"] in config.MEAT_PRIORITY_STATUS
+    """고깃집이면서 영업 중이거나 영업 추정 (type_priority 의 고깃집 경우)."""
+    return type_priority(rec, ("meat",))
 
 
 def score(rec: dict, people: int, day: str, start: str, duration_min: int = 120,
@@ -273,7 +291,7 @@ def score(rec: dict, people: int, day: str, start: str, duration_min: int = 120,
     if rec["alcohol"]["level"] == "focused":
         return {"score": 0, "eligible": False, "reasons": [], "cautions": [rec["alcohol"]["label"]]}
 
-    cap = {"confirmed": 1.0, "likely": 0.7, "unknown": 0.4, "caution": 0.25, "unlikely": 0.0}[rec["capacity"]["level"]]
+    cap = {"confirmed": 1.0, "likely": 0.9, "unknown": 0.75, "caution": 0.3, "unlikely": 0.0}[rec["capacity"]["level"]]
     reasons.append(rec["capacity"]["label"])
 
     est = rec["estimate"]["per_person"]

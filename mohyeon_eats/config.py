@@ -31,6 +31,11 @@ MEAT_EXCLUDE = ("해물", "생선", "회", "횟집", "조개", "장어", "낙지
 # 업종이 '갈비'뿐이면 갈비탕집일 수 있어, 메뉴에 구이 단서가 있을 때만 고깃집으로 봐요.
 MEAT_GRILL_MENU = ("삼겹", "목살", "항정", "갈매기", "가브리", "등심", "안심", "채끝", "차돌", "우삼겹", "생갈비", "막갈비",
                    "돼지갈비", "소갈비", "양념갈비", "갈비살", "꽃살", "구이", "생고기", "한우", "200g", "250g", "300g", "1인분")
+# '먼저 볼 회식 종류'로 고를 수 있는 종류. 고른 종류 중 영업 중·영업 추정인 곳을 맨 위에 모아요.
+FOOD_TYPES = {"meat": "고깃집", "chicken": "치킨", "tteok": "떡볶이"}
+DEFAULT_FIRST_TYPES = ("meat",)
+CHICKEN_CATEGORIES = ("치킨", "닭강정")
+TTEOK_CATEGORIES = ("떡볶이",)
 # 고깃집 묶음에 올릴 영업 상태 ('확인 필요'인 곳은 점수 순서대로만 보여요)
 MEAT_PRIORITY_STATUS = ("active", "likely")
 
@@ -60,11 +65,11 @@ ALCOHOL_COMMON_CATEGORIES = ("곱창", "막창", "양꼬치", "육류", "고기"
 
 @dataclass
 class Weights:
-    capacity: float = 30
+    capacity: float = 15   # 매장이 너무 좁지 않은지 (나누어 앉아도 되므로 비중을 낮춤)
     budget: float = 25
     hours: float = 15
-    distance: float = 15
-    reputation: float = 10
+    distance: float = 20
+    reputation: float = 15
     status: float = 5
 
 

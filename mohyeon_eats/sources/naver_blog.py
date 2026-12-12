@@ -17,6 +17,7 @@ from .http import get_json
 URL = "https://naverapihub.apigw.ntruss.com/search/v1/blog"
 CLOSED = re.compile(r"폐업|영업 ?종료|문을? 닫았|없어졌|가게를? 접|장사를? 접")  # '명절 휴업', '10시에 문 닫아요' 같은 말은 빼요
 GROUP = re.compile(r"단체|회식|모임|동아리|여럿이")
+CRAMPED = re.compile(r"좁|협소|자리가 ?없|웨이팅이 ?길|테이블이 ?적")
 # 별점을 어림하려고 글 제목·요약에 나온 좋은 말과 아쉬운 말을 셉니다 (본문은 저장하지 않아요).
 # '맛집', '추천'처럼 제목에 습관적으로 붙는 말은 세지 않고, 실제 경험을 말하는 표현만 셉니다.
 STRONG_POS = re.compile(r"존맛|JMT|인생|또 ?갈|또 ?올|또 ?가고|재방문|단골|강추|최고|감동|미쳤|대존맛|맛있어서 또")
@@ -69,6 +70,7 @@ def activity(items: list[dict], name: str, as_of: date) -> dict:
         "latest_link": max(rel, key=lambda x: x[0])[2] if rel else None,
         "closed_mentions": sum(1 for _, t, _ in rel if CLOSED.search(t)),
         "group_mentions": sum(1 for _, t, _ in rel if GROUP.search(t)),
+        "cramped_posts": sum(1 for _, t, _ in rel if CRAMPED.search(t)),
         # 협찬·체험단 글은 별점 어림에서 빼요
         "positive_posts": sum(1 for _, t, _ in rel if POSITIVE.search(t) and not NEGATIVE.search(t) and not AD.search(t)),
         "negative_posts": sum(1 for _, t, _ in rel if NEGATIVE.search(t) and not AD.search(t)),
