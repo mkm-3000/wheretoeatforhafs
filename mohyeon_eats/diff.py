@@ -55,6 +55,12 @@ def summarize(before_path, after_path, report_path=None) -> tuple[str, int]:
             lines += ["### 카카오맵에서 새로 찾은 음식점 (사람이 보고 추가할지 정해 주세요)",
                       *[f"- {c['name']} · {c.get('category') or ''} · {c.get('address') or ''}" for c in new[:40]], ""]
             changed += len(new)
+        pending = [after[k]["name"] for k in kakao.get("missed") or []
+                   if k in after and k not in (kakao.get("delisted") or [])]
+        if pending and kakao.get("checked_on") == rep.get("generated"):
+            # 상태는 바꾸지 않고 알리기만 합니다(검색 누락일 수 있음). 다음 점검에서도 못 찾으면 '내려감'으로 바뀌어요.
+            lines += ["### 이번 지도 검색에서 못 찾은 곳 (상태는 그대로, 다음 점검에서 다시 확인)",
+                      *[f"- {n}" for n in pending], ""]
 
     if not lines:
         return "이번 점검에서 바뀐 점이 없어요.\n", 0

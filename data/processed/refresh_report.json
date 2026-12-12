@@ -774,7 +774,8 @@
     "kakao_url": "http://place.map.kakao.com/1131226965"
    }
   ],
-  "delisted": [
+  "delisted": [],
+  "missed": [
    "1484815076",
    "280711596",
    "109299133",

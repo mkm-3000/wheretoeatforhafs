@@ -31,9 +31,12 @@ def run(records: list[dict], localdata_paths: list[Path] | None = None, as_of: d
         report["kakao"] = {
             "checked_on": as_of.isoformat(),
             "new_candidates": [v for k, v in found.items() if k not in known],
-            "delisted": [r["kakao_id"] for r in records
-                         if r.get("kakao_id") and r["kakao_id"] not in found
-                         and not kakao_local.still_listed(kakao_key, r["kakao_id"], r["name"])],
+            # 이번 점검에서 못 찾은 곳. 검색 누락일 수 있어서 바로 '내려감'으로 보지 않고,
+            # 두 번 연속(다음 점검에서도) 못 찾을 때만 delisted로 올립니다(confirm_delisted).
+            "missed": [r["kakao_id"] for r in records
+                       if r.get("kakao_id") and r["kakao_id"] not in found
+                       and not kakao_local.still_listed(kakao_key, r["kakao_id"], r["name"])],
+            "delisted": [],
         }
 
     if naver_id and naver_secret:
@@ -104,7 +107,8 @@ def apply_report(records: list[dict], report: dict) -> None:
                 r.setdefault("mentions", {})["closed"] = (r.get("mentions") or {}).get("closed", 0) + nv["closed_mentions"]
             if r.get("match") not in ("not_found", "street_vendor"):
                 r["status"] = assess.status(r, date.fromisoformat(report["generated"]))
-        if key in delisted:
+        lic_open = ((report.get("localdata") or {}).get(key) or {}).get("state") == "open"
+        if key in delisted and not lic_open:  # 공식 인허가 자료상 영업 중이면 지도 검색 누락으로 봅니다
             r["status"] = {"code": "check", "label": "지도에서 내려감 · 확인 필요",
                            "evidence": r["status"]["evidence"] + ["다시 확인했을 때 카카오맵에서 찾을 수 없었어요."]}
         sb = (report.get("same_building") or {}).get(key)
@@ -133,6 +137,16 @@ def apply_report(records: list[dict], report: dict) -> None:
             if ld.get("alcohol_biz_type"):
                 r["alcohol"] = {"level": "focused", "label": f"인허가 업태 '{ld['alcohol_biz_type']}' · 술집으로 봄",
                                 "evidence": [f"공식 인허가 자료의 업태가 '{ld['alcohol_biz_type']}'예요."]}
+
+
+def confirm_delisted(new: dict, old: dict | None) -> dict:
+    """지난 점검과 이번 점검에서 연달아 못 찾은 곳만 '지도에서 내려감'으로 확정합니다."""
+    kakao = new.get("kakao")
+    if not kakao:
+        return new
+    before = set(((old or {}).get("kakao") or {}).get("missed") or [])
+    kakao["delisted"] = [k for k in kakao.get("missed") or [] if k in before]
+    return new
 
 
 LICENSE_KEYS = ("localdata", "adult_venues", "license_files", "same_building", "coordinate_fit_points", "license_generated")
@@ -172,7 +186,7 @@ def main(localdata_paths: list[str], localdata_dir: str | None = None) -> Path:
         report["license_generated"] = report["generated"]
     path = OUT / "refresh_report.json"
     old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
-    report = merge_with_previous(report, old)
+    report = merge_with_previous(confirm_delisted(report, old), old)
     path.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     build_main()
     return path

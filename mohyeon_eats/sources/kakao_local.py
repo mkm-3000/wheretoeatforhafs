@@ -66,8 +66,27 @@ def discover(key: str, radius_m: int = 1500, step_m: int = 400, codes=(FOOD,),
     return found
 
 
+def _queries(name: str) -> list[str]:
+    """'족발예찬 용인모현점' → ['족발예찬 용인모현점', '족발예찬', '족발예찬 모현'] 처럼 여러 이름으로 찾아봅니다."""
+    parts = name.split()
+    base = " ".join(p for p in parts if not p.endswith("점")) or parts[0]
+    out = []
+    for q in (name, base, f"{parts[0]} 모현"):
+        if q and q not in out:
+            out.append(q)
+    return out
+
+
 def still_listed(key: str, kakao_id: str, name: str, fetch: Fetcher = get_json) -> bool:
-    """가게 이름으로 학교 주변을 검색해 같은 id가 아직 지도에 있는지 확인합니다."""
-    data = fetch(f"{BASE}/keyword.json", {"query": name, "x": config.SCHOOL_LON, "y": config.SCHOOL_LAT,
-                                          "radius": 3000, "sort": "distance"}, _headers(key))
-    return any(d.get("id") == kakao_id for d in data.get("documents", []))
+    """가게 이름(여러 형태)으로 학교 주변을 검색해 같은 id가 아직 지도에 있는지 확인합니다.
+    한 번이라도 같은 id가 나오면 남아 있는 것으로 봐요."""
+    for q in _queries(name):
+        for page in (1, 2, 3):
+            data = fetch(f"{BASE}/keyword.json", {"query": q, "x": config.SCHOOL_LON, "y": config.SCHOOL_LAT,
+                                                  "radius": 5000, "sort": "distance", "page": page, "size": 15},
+                         _headers(key))
+            if any(d.get("id") == kakao_id for d in data.get("documents", [])):
+                return True
+            if data.get("meta", {}).get("is_end", True):
+                break
+    return False

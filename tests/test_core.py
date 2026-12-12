@@ -535,3 +535,40 @@ class WalkTimesTest(unittest.TestCase):
                                        capture_output=True, text=True, check=True).stdout)
         self.assertAlmostEqual(js["score"], py["score"], delta=0.11)
         self.assertEqual(js["reasons"], py["reasons"])
+
+
+class DelistingTest(unittest.TestCase):
+    """지도 검색에서 한 번 못 찾았다고 '내려감'으로 바꾸지 않는지 확인합니다 (2026-12-12 오탐 7곳 재발 방지)."""
+
+    def test_two_strikes_needed(self):
+        from mohyeon_eats import refresh
+        first = refresh.confirm_delisted({"kakao": {"missed": ["1", "2"], "delisted": []}}, None)
+        self.assertEqual(first["kakao"]["delisted"], [])
+        second = refresh.confirm_delisted({"kakao": {"missed": ["2", "3"], "delisted": []}}, first)
+        self.assertEqual(second["kakao"]["delisted"], ["2"])
+
+    def test_old_style_report_does_not_count_as_strike(self):
+        from mohyeon_eats import refresh
+        old = {"kakao": {"delisted": ["1"]}}  # 예전 방식(한 번에 확정)으로 기록된 결과
+        new = refresh.confirm_delisted({"kakao": {"missed": ["1"], "delisted": []}}, old)
+        self.assertEqual(new["kakao"]["delisted"], [])
+
+    def test_license_open_beats_delisting(self):
+        from mohyeon_eats import refresh
+        recs = [r for r in build.main() if r.get("kakao_id")][:1]
+        kid = recs[0]["kakao_id"]
+        report = {"generated": "2026-12-12", "kakao": {"delisted": [kid]},
+                  "localdata": {kid: {"state": "open", "label": "영업/정상", "matched_names": ["x"]}}}
+        refresh.apply_report(recs, report)
+        self.assertNotEqual(recs[0]["status"]["label"], "지도에서 내려감 · 확인 필요")
+
+    def test_still_listed_tries_short_name(self):
+        tried = []
+
+        def fake(url, params, headers):
+            tried.append(params["query"])
+            docs = [{"id": "280711596"}] if params["query"] == "족발예찬" else []
+            return {"documents": docs, "meta": {"is_end": True}}
+
+        self.assertTrue(kakao_local.still_listed("KEY", "280711596", "족발예찬 용인모현점", fetch=fake))
+        self.assertEqual(tried, ["족발예찬 용인모현점", "족발예찬"])
