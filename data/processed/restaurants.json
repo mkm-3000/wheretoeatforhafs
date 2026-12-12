@@ -71,9 +71,7 @@
   },
   "rating_combined": null,
   "rating_count_combined": 0,
-  "rating_sources": [
-   "네이버 블로그 후기 좋은 말 2개 · 아쉬운 말 0개 (→ ★4.0, 협찬 글 제외)"
-  ],
+  "rating_sources": [],
   "closed_days": "일",
   "weekday_close": "20:30",
   "naver_blog": {
@@ -177,9 +175,7 @@
   },
   "rating_combined": null,
   "rating_count_combined": 0,
-  "rating_sources": [
-   "네이버 블로그 후기 좋은 말 2개 · 아쉬운 말 0개 (→ ★4.0, 협찬 글 제외)"
-  ],
+  "rating_sources": [],
   "closed_days": "일",
   "weekday_close": "24:00",
   "naver_blog": {
@@ -305,9 +301,7 @@
   },
   "rating_combined": null,
   "rating_count_combined": 0,
-  "rating_sources": [
-   "네이버 블로그 후기 좋은 말 2개 · 아쉬운 말 0개 (→ ★4.0, 협찬 글 제외)"
-  ],
+  "rating_sources": [],
   "closed_days": "일",
   "weekday_close": "21:00",
   "naver_blog": {
@@ -427,7 +421,7 @@
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 5개 · 아쉬운 말 0개 (→ ★4.4, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 5개 (칭찬 5 · 아쉬움 0) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "화일",
   "weekday_close": "19:30",
@@ -536,10 +530,10 @@
    "method": "무게 단위 판매라 1인 비용을 어림하지 않음",
    "band": "가격 정보 부족"
   },
-  "rating_combined": 4.3,
+  "rating_combined": 3.5,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 21개 · 아쉬운 말 2개 (→ ★4.5, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 23개 (칭찬 21 · 아쉬움 2) → ★3.4 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "21:00",
@@ -643,7 +637,7 @@
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 3개 · 아쉬운 말 0개 (→ ★4.2, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 3개 (칭찬 3 · 아쉬움 0) → ★4.1 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "24:00",
@@ -737,10 +731,10 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
-  "rating_combined": 4.3,
+  "rating_combined": 3.7,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 28개 · 아쉬운 말 2개 (→ ★4.6, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 30개 (칭찬 28 · 아쉬움 2) → ★3.6 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "금",
   "weekday_close": "21:30",
@@ -840,9 +834,7 @@
   },
   "rating_combined": null,
   "rating_count_combined": 0,
-  "rating_sources": [
-   "네이버 블로그 후기 좋은 말 2개 · 아쉬운 말 0개 (→ ★4.0, 협찬 글 제외)"
-  ],
+  "rating_sources": [],
   "closed_days": "",
   "weekday_close": null,
   "naver_blog": {
@@ -933,10 +925,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 4.4,
+  "rating_combined": 3.9,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 22개 · 아쉬운 말 1개 (→ ★4.7, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 23개 (칭찬 22 · 아쉬움 1) → ★3.8 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "다음 날 03:00",
@@ -1059,10 +1051,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 4.1,
+  "rating_combined": 3.2,
   "rating_count_combined": 7.0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 12개 · 아쉬운 말 2개 (→ ★4.2, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 14개 (칭찬 12 · 아쉬움 2) → ★2.9 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "22:00",
@@ -1161,7 +1153,7 @@
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 3개 · 아쉬운 말 0개 (→ ★4.2, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 3개 (칭찬 3 · 아쉬움 0) → ★4.1 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "21:00",
@@ -1261,10 +1253,10 @@
    "method": "가장 싼 고기 1인분 × 1.3 + 식사·음료 2천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 4.3,
+  "rating_combined": 4.2,
   "rating_count_combined": 5.5,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 11개 · 아쉬운 말 0개 (→ ★4.7, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 11개 (칭찬 11 · 아쉬움 0) → ★4.3 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": null,
@@ -1371,7 +1363,7 @@
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 3개 · 아쉬운 말 0개 (→ ★4.2, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 3개 (칭찬 3 · 아쉬움 0) → ★4.1 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": null,
@@ -1479,7 +1471,7 @@
   "rating_combined": 4.2,
   "rating_count_combined": 5.0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 10개 · 아쉬운 말 0개 (→ ★4.7, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 10개 (칭찬 10 · 아쉬움 0) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "21:00",
@@ -1586,10 +1578,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 5천~2만 원"
   },
-  "rating_combined": 4.3,
+  "rating_combined": 4.2,
   "rating_count_combined": 6.5,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 13개 · 아쉬운 말 0개 (→ ★4.7, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 13개 (칭찬 13 · 아쉬움 0) → ★4.3 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "일",
   "weekday_close": "20:30",
@@ -1717,10 +1709,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 4.5,
+  "rating_combined": 4.0,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 40개 · 아쉬운 말 1개 (→ ★4.8, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 41개 (칭찬 40 · 아쉬움 1) → ★4.0 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "23:00",
@@ -1823,7 +1815,7 @@
   "rating_combined": 4.2,
   "rating_count_combined": 4.0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 8개 · 아쉬운 말 0개 (→ ★4.6, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 8개 (칭찬 8 · 아쉬움 0) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": null,
@@ -1927,10 +1919,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 4.4,
+  "rating_combined": 3.8,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 36개 · 아쉬운 말 2개 (→ ★4.7, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 38개 (칭찬 36 · 아쉬움 2) → ★3.7 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "24:00",
@@ -2058,10 +2050,10 @@
    "method": "가장 싼 고기 1인분 × 1.3 + 식사·음료 2천 원으로 계산",
    "band": "2만 원 초과"
   },
-  "rating_combined": 4.5,
+  "rating_combined": 4.3,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 30개 · 아쉬운 말 0개 (→ ★4.9, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 30개 (칭찬 30 · 아쉬움 0) → ★4.3 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "일",
   "weekday_close": "22:00",
@@ -2156,7 +2148,7 @@
   "rating_combined": 4.1,
   "rating_count_combined": 3.5,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 7개 · 아쉬운 말 0개 (→ ★4.6, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 7개 (칭찬 7 · 아쉬움 0) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "24:00",
@@ -2380,10 +2372,10 @@
    "method": "가장 싼 고기 1인분 × 1.3 + 식사·음료 2천 원으로 계산",
    "band": "1만 5천~2만 원"
   },
-  "rating_combined": 4.5,
+  "rating_combined": 4.0,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 41개 · 아쉬운 말 1개 (→ ★4.8, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 42개 (칭찬 41 · 아쉬움 1) → ★4.1 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "토",
   "weekday_close": "23:00",
@@ -2488,10 +2480,10 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
-  "rating_combined": 4.4,
+  "rating_combined": 3.9,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 27개 · 아쉬운 말 1개 (→ ★4.7, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 28개 (칭찬 27 · 아쉬움 1) → ★3.9 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "일",
   "weekday_close": "23:00",
@@ -2596,7 +2588,7 @@
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 3개 · 아쉬운 말 0개 (→ ★4.2, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 3개 (칭찬 3 · 아쉬움 0) → ★4.1 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "22:00",
@@ -2718,10 +2710,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 4.4,
+  "rating_combined": 3.8,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 19개 · 아쉬운 말 1개 (→ ★4.6, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 20개 (칭찬 19 · 아쉬움 1) → ★3.8 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "일",
   "weekday_close": "21:00",
@@ -2920,9 +2912,7 @@
   },
   "rating_combined": null,
   "rating_count_combined": 0,
-  "rating_sources": [
-   "네이버 블로그 후기 좋은 말 2개 · 아쉬운 말 0개 (→ ★4.0, 협찬 글 제외)"
-  ],
+  "rating_sources": [],
   "closed_days": "월",
   "weekday_close": "21:00",
   "naver_blog": {
@@ -3015,10 +3005,10 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
-  "rating_combined": 3.9,
+  "rating_combined": 3.4,
   "rating_count_combined": 3.5,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 6개 · 아쉬운 말 1개 (→ ★4.1, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 7개 (칭찬 6 · 아쉬움 1) → ★3.1 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "일",
   "weekday_close": "20:30",
@@ -3266,10 +3256,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 4.4,
+  "rating_combined": 4.0,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 29개 · 아쉬운 말 1개 (→ ★4.8, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 30개 (칭찬 29 · 아쉬움 1) → ★3.9 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "21:00",
@@ -3392,10 +3382,10 @@
    "method": "간식·디저트 메뉴 가격 중앙값",
    "band": "1만 원 이하"
   },
-  "rating_combined": 4.5,
+  "rating_combined": 4.3,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 50개 · 아쉬운 말 0개 (→ ★4.9, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 50개 (칭찬 50 · 아쉬움 0) → ★4.3 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "22:00",
@@ -3511,10 +3501,10 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
-  "rating_combined": 4.5,
+  "rating_combined": 4.0,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 78개 · 아쉬운 말 2개 (→ ★4.9, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 80개 (칭찬 78 · 아쉬움 2) → ★4.0 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "22:00",
@@ -3620,7 +3610,7 @@
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 5개 · 아쉬운 말 0개 (→ ★4.4, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 5개 (칭찬 5 · 아쉬움 0) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "일",
   "weekday_close": "23:00",
@@ -3718,10 +3708,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": 4.4,
+  "rating_combined": 4.0,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 31개 · 아쉬운 말 1개 (→ ★4.8, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 32개 (칭찬 31 · 아쉬움 1) → ★4.0 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "21:15",
@@ -3829,7 +3819,7 @@
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 5개 · 아쉬운 말 0개 (→ ★4.4, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 5개 (칭찬 5 · 아쉬움 0) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "23:00",
@@ -3951,10 +3941,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 4.5,
+  "rating_combined": 4.3,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 42개 · 아쉬운 말 0개 (→ ★4.9, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 42개 (칭찬 42 · 아쉬움 0) → ★4.3 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "일",
   "weekday_close": "19:30",
@@ -4085,10 +4075,10 @@
    "method": "가장 싼 고기 1인분 × 1.3 + 식사·음료 2천 원으로 계산",
    "band": "1만 5천~2만 원"
   },
-  "rating_combined": 4.5,
+  "rating_combined": 4.1,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 65개 · 아쉬운 말 1개 (→ ★4.9, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 66개 (칭찬 65 · 아쉬움 1) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "22:00",
@@ -4194,7 +4184,7 @@
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 3개 · 아쉬운 말 0개 (→ ★4.2, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 3개 (칭찬 3 · 아쉬움 0) → ★4.1 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "22:00",
@@ -4291,10 +4281,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": 4.5,
+  "rating_combined": 4.1,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 58개 · 아쉬운 말 1개 (→ ★4.9, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 59개 (칭찬 58 · 아쉬움 1) → ★4.1 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "22:00",
@@ -4412,10 +4402,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 4.5,
+  "rating_combined": 4.2,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 94개 · 아쉬운 말 1개 (→ ★4.9, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 95개 (칭찬 94 · 아쉬움 1) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "일",
   "weekday_close": "23:00",
@@ -4502,9 +4492,7 @@
   },
   "rating_combined": null,
   "rating_count_combined": 0,
-  "rating_sources": [
-   "네이버 블로그 후기 좋은 말 1개 · 아쉬운 말 0개 (→ ★3.7, 협찬 글 제외)"
-  ],
+  "rating_sources": [],
   "closed_days": "일",
   "weekday_close": "21:00",
   "naver_blog": {
@@ -4603,7 +4591,7 @@
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 4개 · 아쉬운 말 0개 (→ ★4.3, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 4개 (칭찬 4 · 아쉬움 0) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "다음 날 03:00",
@@ -4728,10 +4716,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": 4.5,
+  "rating_combined": 4.1,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 55개 · 아쉬운 말 1개 (→ ★4.9, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 56개 (칭찬 55 · 아쉬움 1) → ★4.1 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "토",
   "weekday_close": "19:30",
@@ -4844,7 +4832,7 @@
   "rating_combined": 4.1,
   "rating_count_combined": 3.0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 6개 · 아쉬운 말 0개 (→ ★4.5, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 6개 (칭찬 6 · 아쉬움 0) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "일",
   "weekday_close": "20:00",
@@ -4947,10 +4935,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 4.5,
+  "rating_combined": 4.2,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 79개 · 아쉬운 말 1개 (→ ★4.9, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 80개 (칭찬 79 · 아쉬움 1) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "11:50",
@@ -5058,10 +5046,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 4.5,
+  "rating_combined": 4.1,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 43개 · 아쉬운 말 1개 (→ ★4.8, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 44개 (칭찬 43 · 아쉬움 1) → ★4.1 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "23:00",
@@ -5169,7 +5157,7 @@
   "rating_combined": 4.1,
   "rating_count_combined": 3.5,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 7개 · 아쉬운 말 0개 (→ ★4.6, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 7개 (칭찬 7 · 아쉬움 0) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "24:00",
@@ -5266,9 +5254,7 @@
   },
   "rating_combined": null,
   "rating_count_combined": 0,
-  "rating_sources": [
-   "네이버 블로그 후기 좋은 말 2개 · 아쉬운 말 0개 (→ ★4.0, 협찬 글 제외)"
-  ],
+  "rating_sources": [],
   "closed_days": "일",
   "weekday_close": "21:30",
   "naver_blog": {
@@ -5373,10 +5359,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": 4.4,
+  "rating_combined": 3.9,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 25개 · 아쉬운 말 1개 (→ ★4.7, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 26개 (칭찬 25 · 아쉬움 1) → ★3.9 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "다음 날 01:00",
@@ -5481,10 +5467,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": 4.5,
+  "rating_combined": 4.2,
   "rating_count_combined": 9.5,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 19개 · 아쉬운 말 0개 (→ ★4.8, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 19개 (칭찬 19 · 아쉬움 0) → ★4.3 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "24:00",
@@ -5588,10 +5574,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": 4.3,
+  "rating_combined": 3.7,
   "rating_count_combined": 8.0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 15개 · 아쉬운 말 1개 (→ ★4.6, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 16개 (칭찬 15 · 아쉬움 1) → ★3.7 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "20:00",
@@ -5720,10 +5706,10 @@
    "method": "가장 싼 고기 1인분 × 1.3 + 식사·음료 2천 원으로 계산",
    "band": "1만 5천~2만 원"
   },
-  "rating_combined": 4.4,
+  "rating_combined": 3.6,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 41개 · 아쉬운 말 3개 (→ ★4.7, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 44개 (칭찬 41 · 아쉬움 3) → ★3.6 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "다음 날 01:00",
@@ -5922,10 +5908,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": 4.5,
+  "rating_combined": 4.3,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 33개 · 아쉬운 말 0개 (→ ★4.9, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 33개 (칭찬 33 · 아쉬움 0) → ★4.3 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "21:00",
@@ -6024,10 +6010,10 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
-  "rating_combined": 4.5,
+  "rating_combined": 4.3,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 44개 · 아쉬운 말 0개 (→ ★4.9, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 44개 (칭찬 44 · 아쉬움 0) → ★4.3 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "다음 날 03:00",
@@ -6134,10 +6120,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": 4.4,
+  "rating_combined": 4.2,
   "rating_count_combined": 7.0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 14개 · 아쉬운 말 0개 (→ ★4.8, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 14개 (칭찬 14 · 아쉬움 0) → ★4.3 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "21:00",
@@ -6265,10 +6251,10 @@
    "method": "가장 싼 고기 1인분 × 1.3 + 식사·음료 2천 원으로 계산",
    "band": "1만 5천~2만 원"
   },
-  "rating_combined": 4.4,
+  "rating_combined": 3.9,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 27개 · 아쉬운 말 1개 (→ ★4.7, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 28개 (칭찬 27 · 아쉬움 1) → ★3.9 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "토",
   "weekday_close": "22:00",
@@ -6373,7 +6359,7 @@
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 5개 · 아쉬운 말 0개 (→ ★4.4, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 5개 (칭찬 5 · 아쉬움 0) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "19:30",
@@ -6478,7 +6464,7 @@
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 2개 · 아쉬운 말 1개 (→ ★3.4, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 3개 (칭찬 2 · 아쉬움 1) → ★2.5 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "토",
   "weekday_close": "19:10",
@@ -6691,7 +6677,7 @@
   "rating_combined": 4.2,
   "rating_count_combined": 4.5,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 9개 · 아쉬운 말 0개 (→ ★4.6, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 9개 (칭찬 9 · 아쉬움 0) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "23:30",
@@ -6797,10 +6783,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": 4.3,
+  "rating_combined": 3.3,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 26개 · 아쉬운 말 3개 (→ ★4.5, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 29개 (칭찬 26 · 아쉬움 3) → ★3.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "일",
   "weekday_close": "22:30",
@@ -6895,10 +6881,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 3.9,
+  "rating_combined": 3.4,
   "rating_count_combined": 3.5,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 6개 · 아쉬운 말 1개 (→ ★4.1, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 7개 (칭찬 6 · 아쉬움 1) → ★3.1 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "화",
   "weekday_close": "23:00",
@@ -6999,7 +6985,7 @@
   "rating_combined": 4.2,
   "rating_count_combined": 4.5,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 9개 · 아쉬운 말 0개 (→ ★4.6, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 9개 (칭찬 9 · 아쉬움 0) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "21:00",
@@ -7102,7 +7088,7 @@
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 5개 · 아쉬운 말 0개 (→ ★4.4, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 5개 (칭찬 5 · 아쉬움 0) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "20:00",
@@ -7235,10 +7221,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만 원 이하"
   },
-  "rating_combined": 4.6,
+  "rating_combined": 4.3,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 68개 · 아쉬운 말 0개 (→ ★4.9, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 68개 (칭찬 68 · 아쉬움 0) → ★4.3 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "일",
   "weekday_close": "14:00",
@@ -7370,10 +7356,10 @@
    "method": "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산",
    "band": "1만~1만 5천 원"
   },
-  "rating_combined": 4.4,
+  "rating_combined": 3.8,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 58개 · 아쉬운 말 3개 (→ ★4.7, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 61개 (칭찬 58 · 아쉬움 3) → ★3.8 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "월",
   "weekday_close": "22:00",
@@ -7475,10 +7461,10 @@
    "method": "간식·디저트 메뉴 가격 중앙값",
    "band": "1만 원 이하"
   },
-  "rating_combined": 4.2,
+  "rating_combined": 3.4,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 18개 · 아쉬운 말 2개 (→ ★4.5, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 20개 (칭찬 18 · 아쉬움 2) → ★3.3 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "토일",
   "weekday_close": "14:00",
@@ -7604,10 +7590,10 @@
    "method": "가장 싼 고기 1인분 × 1.3 + 식사·음료 2천 원으로 계산",
    "band": "2만 원 초과"
   },
-  "rating_combined": 4.5,
+  "rating_combined": 4.2,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 27개 · 아쉬운 말 0개 (→ ★4.9, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 27개 (칭찬 27 · 아쉬움 0) → ★4.3 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "일",
   "weekday_close": "24:00",
@@ -7737,10 +7723,10 @@
    "method": "가장 싼 고기 1인분 × 1.3 + 식사·음료 2천 원으로 계산",
    "band": "1만 5천~2만 원"
   },
-  "rating_combined": 4.5,
+  "rating_combined": 4.2,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 22개 · 아쉬운 말 0개 (→ ★4.8, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 22개 (칭찬 22 · 아쉬움 0) → ★4.3 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "21:30",
@@ -7839,10 +7825,10 @@
    "method": "메뉴 가격 정보 없음",
    "band": "가격 정보 부족"
   },
-  "rating_combined": 4.5,
+  "rating_combined": 4.0,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 39개 · 아쉬운 말 1개 (→ ★4.8, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 40개 (칭찬 39 · 아쉬움 1) → ★4.0 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ],
   "closed_days": "",
   "weekday_close": "19:00",
@@ -8050,7 +8036,7 @@
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 3개 · 아쉬운 말 0개 (→ ★4.2, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 3개 (칭찬 3 · 아쉬움 0) → ★4.1 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ]
  },
  {
@@ -8151,7 +8137,7 @@
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 3개 · 아쉬운 말 0개 (→ ★4.2, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 3개 (칭찬 3 · 아쉬움 0) → ★4.1 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ]
  },
  {
@@ -8221,7 +8207,7 @@
   "rating_combined": 4.2,
   "rating_count_combined": 4.0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 8개 · 아쉬운 말 0개 (→ ★4.6, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 8개 (칭찬 8 · 아쉬움 0) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ]
  },
  {
@@ -8491,9 +8477,7 @@
   "meat": false,
   "rating_combined": null,
   "rating_count_combined": 0,
-  "rating_sources": [
-   "네이버 블로그 후기 좋은 말 1개 · 아쉬운 말 0개 (→ ★3.7, 협찬 글 제외)"
-  ]
+  "rating_sources": []
  },
  {
   "kakao_id": null,
@@ -8547,7 +8531,7 @@
   "rating_combined": 4.1,
   "rating_count_combined": 3.5,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 7개 · 아쉬운 말 0개 (→ ★4.6, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 7개 (칭찬 7 · 아쉬움 0) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ]
  },
  {
@@ -8684,9 +8668,7 @@
   "meat": false,
   "rating_combined": null,
   "rating_count_combined": 0,
-  "rating_sources": [
-   "네이버 블로그 후기 좋은 말 2개 · 아쉬운 말 0개 (→ ★4.0, 협찬 글 제외)"
-  ]
+  "rating_sources": []
  },
  {
   "kakao_id": null,
@@ -8821,9 +8803,7 @@
   "meat": false,
   "rating_combined": null,
   "rating_count_combined": 0,
-  "rating_sources": [
-   "네이버 블로그 후기 좋은 말 1개 · 아쉬운 말 0개 (→ ★3.7, 협찬 글 제외)"
-  ]
+  "rating_sources": []
  },
  {
   "kakao_id": null,
@@ -8871,10 +8851,10 @@
   },
   "last_blog": "2026-12-12",
   "meat": false,
-  "rating_combined": 4.5,
+  "rating_combined": 4.3,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 44개 · 아쉬운 말 0개 (→ ★4.9, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 44개 (칭찬 44 · 아쉬움 0) → ★4.3 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ]
  },
  {
@@ -8925,7 +8905,7 @@
   "rating_combined": null,
   "rating_count_combined": 0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 5개 · 아쉬운 말 0개 (→ ★4.4, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 5개 (칭찬 5 · 아쉬움 0) → ★4.2 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ]
  },
  {
@@ -9001,10 +8981,10 @@
    "note": "저장소 관리자(mkm-3000)가 영업 중임을 직접 확인해 알려 줌 (카카오맵에는 아직 없음)"
   },
   "meat": true,
-  "rating_combined": 4.4,
+  "rating_combined": 3.7,
   "rating_count_combined": 10.0,
   "rating_sources": [
-   "네이버 블로그 후기 좋은 말 30개 · 아쉬운 말 2개 (→ ★4.6, 협찬 글 제외)"
+   "네이버 블로그 후기 평가가 담긴 글 32개 (칭찬 30 · 아쉬움 2) → ★3.6 (다른 가게와 비교한 상대값, 협찬 글 제외)"
   ]
  },
  {

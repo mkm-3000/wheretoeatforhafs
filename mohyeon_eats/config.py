@@ -37,12 +37,19 @@ MEAT_PRIORITY_STATUS = ("active", "likely")
 
 # 별점: 카카오맵 별점은 쓰지 않고, 네이버 플레이스 별점(직접 확인해 data/naver_place.csv 에 적은 값),
 # 네이버 블로그 후기의 좋은 말·아쉬운 말 비율, 이 사이트에 승인된 후기 별점을 합쳐 다시 매겨요.
-RATING_PRIOR = 3.8        # 근거가 적을 때 끌어당길 기준 별점
-RATING_PRIOR_WEIGHT = 5   # 기준 별점을 후기 몇 건만큼으로 볼지
+RATING_PRIOR = 4.0        # 근거가 적을 때 끌어당길 기준 별점
+RATING_PRIOR_WEIGHT = 2   # 기준 별점을 후기 몇 건만큼으로 볼지 (블로그 별점은 따로 한 번 더 끌어당겨서 작게)
 RATING_BLOG_WEIGHT = 0.5  # 블로그 글 1개를 후기 몇 건만큼으로 볼지 (광고성 글이 섞여 있어 낮게)
 RATING_BLOG_MAX = 20      # 블로그 글은 최대 이만큼만 반영
 RATING_PLACE_MAX = 100    # 네이버 플레이스 별점 참여 수는 최대 이만큼만 반영
 RATING_MIN_EVIDENCE = 3   # 근거(가중치 합)가 이보다 적으면 별점을 매기지 않아요
+# 블로그 후기는 대부분 칭찬이라 그대로 별점으로 바꾸면 모두 4점대가 돼요. 그래서 가게마다 '글 하나당 평균 평가'를 구한 뒤
+# 다른 가게들과 비교해 평균이면 ★4.0, 표준편차 하나만큼 좋으면 +RATING_BLOG_SPREAD 점으로 바꿔요(상대 평가).
+RATING_BLOG_CENTER = 4.0
+RATING_BLOG_SPREAD = 0.6
+RATING_BLOG_MIN_POSTS = 3     # 평가가 담긴 글이 이보다 적으면 블로그 별점을 매기지 않아요
+RATING_BLOG_SHRINK = 4        # 글이 적은 가게는 전체 평균 쪽으로 이만큼 끌어당겨요
+RATING_BLOG_SD_FLOOR = 0.2    # 상대 평가에 쓸 표준편차의 최솟값 (-2~+2 척도)
 
 
 # 술 위주 업소로 보고 기본에서 빼는 카테고리 (카카오맵 업종명 기준)

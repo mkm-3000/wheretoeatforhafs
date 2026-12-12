@@ -18,8 +18,25 @@ URL = "https://naverapihub.apigw.ntruss.com/search/v1/blog"
 CLOSED = re.compile(r"폐업|휴업|문을? 닫|영업 종료|없어졌")
 GROUP = re.compile(r"단체|회식|모임|동아리|여럿이")
 # 별점을 어림하려고 글 제목·요약에 나온 좋은 말과 아쉬운 말을 셉니다 (본문은 저장하지 않아요).
-POSITIVE = re.compile(r"맛있|존맛|맛집|추천|최고|만족|친절|재방문|또 ?갈|또 ?올|단골|푸짐|가성비 ?좋|강추|인생")
-NEGATIVE = re.compile(r"별로|실망|불친절|아쉬|맛없|비추|다시는|최악|비싸|불만|위생|느려|오래 ?걸")
+# '맛집', '추천'처럼 제목에 습관적으로 붙는 말은 세지 않고, 실제 경험을 말하는 표현만 셉니다.
+STRONG_POS = re.compile(r"존맛|JMT|인생|또 ?갈|또 ?올|또 ?가고|재방문|단골|강추|최고|감동|미쳤|대존맛|맛있어서 또")
+WEAK_POS = re.compile(r"맛있|맛나|(?<!불)친절|푸짐|가성비 ?(좋|최고|굿)|만족|깔끔|넉넉|분위기 ?좋|부드럽|육즙|든든")
+STRONG_NEG = re.compile(r"최악|다시는|비추|불친절|맛없|위생|돈 ?아깝|실망스")
+WEAK_NEG = re.compile(r"별로|실망|아쉬|비싸|느려|오래 ?걸|짜더|짰|질기|불만|그저 ?그|평범|애매")
+POSITIVE = re.compile(STRONG_POS.pattern + "|" + WEAK_POS.pattern)
+NEGATIVE = re.compile(STRONG_NEG.pattern + "|" + WEAK_NEG.pattern)
+
+
+def polarity(text: str) -> int:
+    """글 하나의 평가를 -2(강한 혹평) ~ +2(강한 칭찬)로 매겨요. 좋은 말과 아쉬운 말이 섞이면 약하게 봐요."""
+    sp, wp, sn, wn = (bool(rx.search(text)) for rx in (STRONG_POS, WEAK_POS, STRONG_NEG, WEAK_NEG))
+    if sn:
+        return -1 if (sp or wp) else -2
+    if wn:
+        return 0 if sp else -1 if not wp else 0
+    if sp:
+        return 2
+    return 1 if wp else 0
 AD = re.compile(r"협찬|체험단|원고료|제공받|소정의")
 TAG = re.compile(r"<[^>]+>")
 
@@ -53,4 +70,7 @@ def activity(items: list[dict], name: str, as_of: date) -> dict:
         "positive_posts": sum(1 for _, t, _ in rel if POSITIVE.search(t) and not NEGATIVE.search(t) and not AD.search(t)),
         "negative_posts": sum(1 for _, t, _ in rel if NEGATIVE.search(t) and not AD.search(t)),
         "ad_posts": sum(1 for _, t, _ in rel if AD.search(t)),
+        # 글마다 -2~+2 로 매긴 평가의 합과, 평가가 0이 아닌 글 수 (협찬 글 제외)
+        "polarity_sum": sum(polarity(t) for _, t, _ in rel if not AD.search(t)),
+        "polarity_posts": sum(1 for _, t, _ in rel if not AD.search(t) and polarity(t) != 0),
     }

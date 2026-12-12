@@ -158,12 +158,52 @@ def enrich(rec: dict, as_of: date, people: int = 6) -> dict:
     return out
 
 
-def rate(rec: dict) -> dict:
+def _blog_signal(nb: dict) -> tuple[float, int] | None:
+    """블로그 글의 (글 하나당 평균 평가 -2~+2, 평가가 담긴 글 수). 예전 자료는 좋은 말 +1, 아쉬운 말 -1 로 봐요."""
+    if "polarity_posts" in nb:
+        n, s = nb.get("polarity_posts") or 0, nb.get("polarity_sum") or 0
+    else:
+        pos, neg = nb.get("positive_posts") or 0, nb.get("negative_posts") or 0
+        n, s = pos + neg, pos - neg
+    return (s / n, n) if n else None
+
+
+def blog_stats(records: list[dict]) -> dict:
+    """모든 가게의 블로그 평가 분포(평균·표준편차). 상대 평가의 기준이 돼요."""
+    import statistics
+    sigs = [s for s in (_blog_signal(r.get("naver_blog") or {}) for r in records) if s and s[1] >= config.RATING_BLOG_MIN_POSTS]
+    if len(sigs) < 5:
+        return {}
+    raw_mean = statistics.mean(a for a, _ in sigs)
+    k = config.RATING_BLOG_SHRINK
+    vals = [(a * n + raw_mean * k) / (n + k) for a, n in sigs]  # 글 수만큼 믿음을 준 값들의 분포
+    # 표준편차가 너무 작으면(거의 모두 칭찬) 아쉬운 글 한두 개로 별점이 크게 떨어지므로 아래 한계를 둬요
+    new = any("polarity_posts" in (r.get("naver_blog") or {}) for r in records)
+    floor = config.RATING_BLOG_SD_FLOOR if new else config.RATING_BLOG_SD_FLOOR / 2  # 예전 자료는 -1~+1 척도
+    return {"mean": raw_mean, "sd": max(statistics.pstdev(vals), floor), "n": len(vals)}
+
+
+def blog_star(nb: dict, stats: dict | None) -> tuple[float, int] | None:
+    """블로그 평가를 다른 가게와 비교해 별점으로 바꿔요. 글이 적으면 전체 평균 쪽으로 끌어당겨요."""
+    sig = _blog_signal(nb or {})
+    if not sig or sig[1] < config.RATING_BLOG_MIN_POSTS:
+        return None
+    avg, n = sig
+    if not stats:  # 비교할 가게가 부족하면 -2~+2 를 1~5점에 그대로 대응
+        return max(1.0, min(5.0, 3 + avg)), n
+    k = config.RATING_BLOG_SHRINK
+    shrunk = (avg * n + stats["mean"] * k) / (n + k)
+    z = (shrunk - stats["mean"]) / stats["sd"]
+    return max(2.5, min(5.0, config.RATING_BLOG_CENTER + config.RATING_BLOG_SPREAD * z)), n
+
+
+def rate(rec: dict, stats: dict | None = None) -> dict:
     """별점을 다시 매깁니다 (카카오맵 별점은 쓰지 않아요).
 
     근거 세 가지를 가중 평균하고, 근거가 적을수록 기준 별점(config.RATING_PRIOR) 쪽으로 끌어당겨요.
     - 네이버 플레이스 별점: 사람이 직접 확인해 data/naver_place.csv 에 적은 값. 참여 수만큼 반영
-    - 네이버 블로그 후기: 좋은 말이 나온 글 비율을 1~5점으로 바꾼 값. 글 1개를 후기 0.5건으로 반영(협찬 글 제외)
+    - 네이버 블로그 후기: 글마다 -2~+2 로 매긴 평가의 평균을 다른 가게와 비교해 별점으로 바꾼 값(상대 평가).
+      글 1개를 후기 0.5건으로 반영(협찬 글 제외). stats 는 blog_stats() 결과
     - 이 사이트에 승인된 후기 별점: 1건을 1건으로 반영
     """
     parts, sources = [], []
@@ -173,11 +213,13 @@ def rate(rec: dict) -> dict:
         parts.append((float(place["star"]), w))
         sources.append(f"네이버 플레이스 ★{float(place['star']):.2f} ({int(place['count'])}명, {place.get('checked') or '확인일 미상'} 확인)")
     nb = rec.get("naver_blog") or {}
-    pos, neg = nb.get("positive_posts") or 0, nb.get("negative_posts") or 0
-    if pos + neg:
-        star = 1 + 4 * (pos + 1) / (pos + neg + 2)
-        parts.append((star, min(pos + neg, config.RATING_BLOG_MAX) * config.RATING_BLOG_WEIGHT))
-        sources.append(f"네이버 블로그 후기 좋은 말 {pos}개 · 아쉬운 말 {neg}개 (→ ★{star:.1f}, 협찬 글 제외)")
+    bs = blog_star(nb, stats)
+    if bs:
+        star, n = bs
+        parts.append((star, min(n, config.RATING_BLOG_MAX) * config.RATING_BLOG_WEIGHT))
+        pos, neg = nb.get("positive_posts") or 0, nb.get("negative_posts") or 0
+        rel = "다른 가게와 비교한 상대값" if stats else "절대값"
+        sources.append(f"네이버 블로그 후기 평가가 담긴 글 {n}개 (칭찬 {pos} · 아쉬움 {neg}) → ★{star:.1f} ({rel}, 협찬 글 제외)")
     com = rec.get("community") or {}
     if com.get("rating_n"):
         parts.append((com["rating_avg"], com["rating_n"]))

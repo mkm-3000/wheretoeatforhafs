@@ -277,9 +277,10 @@ def main() -> list[dict]:
         apply_report(records, report)
     apply_manual(records, ROOT / "data" / "manual_status.csv")
     apply_naver_place(records, ROOT / "data" / "naver_place.csv")
+    stats = assess.blog_stats(records)
     for r in records:
         r["meat"] = assess.is_meat(r)
-        r.update(assess.rate(r))
+        r.update(assess.rate(r, stats))
     community_mod.write_issue_templates(records)
     (OUT / "restaurants.json").write_text(json.dumps(records, ensure_ascii=False, indent=1), encoding="utf-8")
     write_csv(records, OUT / "restaurants.csv")

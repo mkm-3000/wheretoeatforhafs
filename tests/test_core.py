@@ -131,10 +131,28 @@ class AssessTest(unittest.TestCase):
         place = assess.rate({**r, "naver_place": {"star": 4.6, "count": 40, "checked": "2026-12-12"}})
         self.assertTrue(4.4 <= place["rating_combined"] <= 4.6)
         few = assess.rate({**r, "naver_place": {"star": 5.0, "count": 3}})
-        self.assertLess(few["rating_combined"], 4.5)  # 참여가 적으면 기준 별점 쪽으로 끌려와요
+        self.assertLess(few["rating_combined"], 4.7)  # 참여가 적으면 기준 별점 쪽으로 끌려와요
         blog = assess.rate({**r, "naver_blog": {"positive_posts": 2, "negative_posts": 8}})
         self.assertLess(blog["rating_combined"], config.RATING_PRIOR)
         self.assertTrue(any("블로그" in x for x in blog["rating_sources"]))
+
+    def test_blog_polarity_and_relative_rating(self):
+        from mohyeon_eats.sources import naver_blog
+        self.assertEqual(naver_blog.polarity("인생 삼겹살, 또 갈 거예요"), 2)
+        self.assertEqual(naver_blog.polarity("고기가 맛있고 친절해요"), 1)
+        self.assertEqual(naver_blog.polarity("모현 맛집 추천"), 0)  # 습관적인 제목 말은 세지 않아요
+        self.assertEqual(naver_blog.polarity("맛있는데 좀 비싸요"), 0)
+        self.assertEqual(naver_blog.polarity("고기가 질기고 별로"), -1)
+        self.assertEqual(naver_blog.polarity("불친절하고 최악"), -2)
+        recs = [{"naver_blog": {"polarity_sum": s, "polarity_posts": n}} for s, n in
+                ((30, 20), (22, 20), (20, 20), (18, 20), (10, 20), (25, 20), (5, 20))]
+        stats = assess.blog_stats(recs)
+        stars = [assess.blog_star(r["naver_blog"], stats)[0] for r in recs]
+        self.assertGreater(stars[0], 4.4)   # 강한 칭찬이 많은 곳
+        self.assertLess(stars[-1], 3.6)     # 평가가 미지근한 곳
+        self.assertGreater(max(stars) - min(stars), 1.0)  # 4점대에 몰리지 않아요
+        few = assess.blog_star({"polarity_sum": 6, "polarity_posts": 3}, stats)[0]
+        self.assertLess(few, stars[0])      # 글이 적으면 평균 쪽으로 끌려와요
 
     def test_meat_first_ranking(self):
         from mohyeon_eats import recommend
