@@ -113,6 +113,11 @@ export default {
       },
       body: JSON.stringify({ title: `[익명 후기] ${clean.name}`, body: issueBody(clean), labels: ["후기", "익명", "검토 대기"] }),
     });
+    if (!res.ok) {
+      // 원인 확인용: Cloudflare 로그(Observability)에만 남고 글쓴이에게는 보이지 않아요. 토큰 값은 남기지 않습니다.
+      const detail = (await res.text()).slice(0, 300);
+      console.error(`GitHub 이슈 생성 실패: ${res.status} ${detail}`);
+    }
     if (!res.ok) return json({ ok: false, error: "저장하지 못했어요. 잠시 뒤 다시 시도해 주세요." }, 502, h);
     const issue = await res.json();
     return json({ ok: true, number: issue.number }, 200, h);
