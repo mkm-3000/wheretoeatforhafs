@@ -118,7 +118,8 @@ export default {
       const detail = (await res.text()).slice(0, 300);
       console.error(`GitHub 이슈 생성 실패: ${res.status} ${detail}`);
     }
-    if (!res.ok) return json({ ok: false, error: "저장하지 못했어요. 잠시 뒤 다시 시도해 주세요." }, 502, h);
+    // github_status는 원인 확인용 숫자(401 토큰 오류, 403 권한 없음, 404 저장소 못 찾음, 422 내용 오류)만 알려 주고 토큰은 드러내지 않아요.
+    if (!res.ok) return json({ ok: false, error: "저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.", github_status: res.status }, 502, h);
     const issue = await res.json();
     return json({ ok: true, number: issue.number }, 200, h);
   },
