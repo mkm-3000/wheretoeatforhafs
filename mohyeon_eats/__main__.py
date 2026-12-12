@@ -70,11 +70,12 @@ def main(argv=None) -> None:
         a.hours = a.hours or (config.BAB_DURATION_MIN / 60 if bab else 2)
         a.budget = a.budget or (config.BAB_BUDGET_PER_PERSON if bab else config.DEFAULT_BUDGET_PER_PERSON)
         if bab and a.first == "meat":
-            a.first = ""  # 밥약은 회식 종류를 따로 앞세우지 않아요
+            a.first = ",".join(config.BAB_FIRST_TYPES)  # 밥약은 양식을 먼저 봐요
         recs = build.main()
         ranked = recommend.rank(recs, a.people, a.day, a.time, int(a.hours * 60), a.budget, a.max_walk,
                                 first_types=() if a.no_meat_first else tuple(t for t in a.first.split(",") if t),
                                 mode=a.mode)[: a.top]
+        cafes = recommend.rank(recs, a.people, a.day, a.time, 60, a.budget, a.max_walk, first_types=(), mode=a.mode, cafes=True)[:5]
         if a.json:
             print(json.dumps(ranked, ensure_ascii=False, indent=1))
             return
@@ -88,6 +89,10 @@ def main(argv=None) -> None:
             if r["cautions"]:
                 print(f"    주의: {' / '.join(r['cautions'])}")
             print(f"    전화 {r['tel'] or '정보 없음'} · {r['kakao_url']}")
+        if cafes:
+            print("\n후식 카페")
+            for c in cafes:
+                print(f" - {c['name']} · 도보 약 {c['walk_min']}분 · 1인 약 {c['est'] or 0:,}원")
         print("\n확인할 것")
         for c in recommend.checklist(a.people):
             print(f" - {c}")

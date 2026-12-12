@@ -24,7 +24,8 @@ DEFAULT_BUDGET_PER_PERSON = 15000
 # 2명이라 매장 크기는 거의 보지 않고, 대화가 중요하니 저녁에 술 손님이 많은 곳은 조금 감점해요.
 BAB_PEOPLE = 2
 BAB_DURATION_MIN = 90
-BAB_BUDGET_PER_PERSON = 12000
+BAB_BUDGET_PER_PERSON = 20000   # 보통 선배가 사 주므로 양식집 가격대(2만 원 안팎)까지 넉넉히 봐요
+BAB_MEAT_PENALTY = 0.85        # 밥약은 고깃집을 잘 가지 않아요
 BAB_CAPACITY_WEIGHT = 3
 BAB_ALCOHOL_PENALTY = 0.9
 # 인원이 적을 때 따로 계산해 두는 1인 비용 (큰 메뉴를 빼고 계산)
@@ -42,8 +43,15 @@ MEAT_EXCLUDE = ("해물", "생선", "회", "횟집", "조개", "장어", "낙지
 MEAT_GRILL_MENU = ("삼겹", "목살", "항정", "갈매기", "가브리", "등심", "안심", "채끝", "차돌", "우삼겹", "생갈비", "막갈비",
                    "돼지갈비", "소갈비", "양념갈비", "갈비살", "꽃살", "구이", "생고기", "한우", "200g", "250g", "300g", "1인분")
 # '먼저 볼 회식 종류'로 고를 수 있는 종류. 고른 종류 중 영업 중·영업 추정인 곳을 맨 위에 모아요.
-FOOD_TYPES = {"meat": "고깃집", "chicken": "치킨", "tteok": "떡볶이"}
+FOOD_TYPES = {"meat": "고깃집", "chicken": "치킨", "tteok": "떡볶이", "western": "양식", "mood": "분위기 좋은 곳", "cafe": "카페"}
 DEFAULT_FIRST_TYPES = ("meat",)
+GROUP_TYPES = ("meat", "chicken", "tteok")   # 동아리 회식에서 고를 수 있는 종류
+BAB_TYPES = ("western", "mood")              # 밥약·동팅에서 고를 수 있는 종류
+BAB_FIRST_TYPES = ("western",)
+WESTERN_CATEGORIES = ("양식", "이탈리안", "스테이크", "파스타", "브런치", "레스토랑")
+CAFE_CATEGORIES = ("카페", "디저트", "커피", "제과", "베이커리", "빙수", "도넛")
+# 블로그 리뷰 요약의 분위기·방문 목적에 이런 말이 있으면 '분위기 좋은 곳'으로 봐요
+MOOD_WORDS = ("아늑", "감성", "조용", "차분", "세련", "유럽", "분위기 좋", "따뜻", "데이트", "힐링", "여유")
 CHICKEN_CATEGORIES = ("치킨", "닭강정")
 TTEOK_CATEGORIES = ("떡볶이",)
 # 고깃집 묶음에 올릴 영업 상태 ('확인 필요'인 곳은 점수 순서대로만 보여요)

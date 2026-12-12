@@ -12,6 +12,7 @@ import statistics
 from dataclasses import dataclass
 
 SNACK_CATEGORIES = ("도넛", "디저트카페", "카페", "제과", "베이커리")
+WESTERN_CATEGORIES = ("양식", "이탈리안", "스테이크", "파스타", "브런치", "레스토랑")
 MEAT_CATEGORIES = ("육류", "고기", "갈비", "곱창", "막창", "양꼬치")
 _GRAMS = re.compile(r"(\d+(?:\.\d+)?)\s*(kg|g)\b", re.I)
 
@@ -103,6 +104,13 @@ def estimate_per_person(category: str, items: list[MenuItem], people: int = 6) -
     if any(k in cat for k in SNACK_CATEGORIES):
         small = [i.price for i in items if i.price <= 12000] or [min(i.price for i in items)]
         return Estimate(_round500(statistics.median(small)), "간식·디저트 메뉴 가격 중앙값" + note)
+
+    if any(k in cat for k in WESTERN_CATEGORIES):
+        # 양식은 파스타·스테이크가 1인 1메뉴이고, 2만 원이 넘는 화덕피자 같은 메뉴는 나눠 먹는 경우가 많아요
+        mains = [i.price if i.price <= 20000 else i.price / 1.5 for i in items if i.price >= 8000 and not re.search(r"에이드|음료|콜라|사이드|추가", i.name)]
+        if mains:
+            return Estimate(_round500(statistics.median(mains) + 2000),
+                            "양식 메인 메뉴 가격의 중앙값(2만 원 넘는 메뉴는 나눠 먹는 것으로 봄) + 음료 2천 원으로 계산" + note)
 
     if any(k in cat for k in MEAT_CATEGORIES):
         per = [p for p in (meat_serving_price(i) for i in items) if p]

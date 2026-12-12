@@ -147,6 +147,27 @@ class AssessTest(unittest.TestCase):
         gap_bab = assess.score(_rec(), 2, "금", "18:00", mode="bab")["score"] - assess.score(tight, 2, "금", "18:00", mode="bab")["score"]
         self.assertLess(gap_bab, gap_group)  # 2명이면 매장 크기는 덜 중요
 
+    def test_bab_prefers_western_and_cafes_are_separate(self):
+        recs = build.main()
+        names = {r["name"] for r in recs}
+        self.assertTrue({"보나리체타", "당신", "노옥다"} <= names)
+        self.assertEqual(next(r for r in recs if r["name"] == "노옥다")["food_type"], "cafe")
+        self.assertEqual(next(r for r in recs if r["name"] == "보나리체타")["food_type"], "western")
+        bab = recommend.rank(recs, 2, "금", "18:00", 90, 20000, max_walk=20, mode="bab")
+        self.assertTrue(all(x["food_type"] != "cafe" for x in bab))
+        n = sum(x["type_priority"] for x in bab)
+        self.assertTrue(n and all(x["food_type"] == "western" for x in bab[:n]))
+        cafes = recommend.rank(recs, 2, "금", "19:30", 60, 10000, max_walk=20, mode="bab", cafes=True)
+        self.assertTrue(cafes and all(x["food_type"] == "cafe" for x in cafes))
+        meat = next(r for r in recs if r["name"] == "철뚝집 모현외대점")
+        self.assertLess(assess.score(meat, 2, "금", "18:00", 90, 20000, mode="bab")["score"],
+                        assess.score(meat, 2, "금", "18:00", 90, 20000)["score"])
+
+    def test_lunch_price(self):
+        r = _rec(category="육류,고기", menu="냉동삼겹살=11000;점심메뉴-숯불돼지불백=9000")
+        self.assertEqual(assess.estimate_for(r, 2, "12:00"), 10000)
+        self.assertEqual(assess.estimate_for(r, 2, "18:00"), r["estimate"]["per_person"])
+
     def test_food_types(self):
         self.assertEqual(assess.food_type(_rec(category="육류,고기")), "meat")
         self.assertEqual(assess.food_type(_rec(category="치킨")), "chicken")

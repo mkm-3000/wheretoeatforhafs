@@ -5,6 +5,7 @@
 
 from __future__ import annotations
 
+import re
 from datetime import date
 
 from . import config, hours, menu
@@ -158,6 +159,11 @@ def enrich(rec: dict, as_of: date, people: int = 6) -> dict:
     out["estimate"] = {"per_person": est.per_person, "method": est.method, "band": menu.price_band(est.per_person)}
     # 2~3명일 때의 1인 비용 (큰 메뉴를 빼고 계산). 후기의 실제 비용이 있으면 그 값을 그대로 써요.
     out["estimate_by"] = {}
+    lunch = [i for i in items if re.search(r"점심|런치|lunch", i.name, re.I)]
+    if lunch and com.get("cost_n", 0) < 2:  # 점심 메뉴가 따로 있으면 점심(15시 전 시작) 1인 비용으로 써요
+        cheap = min(lunch, key=lambda i: i.price)
+        out["estimate_by"]["lunch"] = {"per_person": menu._round500(cheap.price + 1000),
+                                       "method": f"점심 메뉴 '{cheap.name}' {cheap.price:,}원 + 음료 1천 원"}
     for n in config.SMALL_PARTY_SIZES:
         e = est if com.get("cost_n", 0) >= 2 else menu.estimate_per_person(rec.get("category") or "", items, n)
         if e.per_person is not None and e.per_person != est.per_person:
@@ -262,10 +268,14 @@ def is_meat(rec: dict) -> bool:
 
 
 def food_type(rec: dict) -> str | None:
-    """회식 종류: meat(소·돼지고기 구이) / chicken(치킨) / tteok(떡볶이) / None."""
+    """종류: cafe(카페·디저트) / meat(소·돼지고기 구이) / chicken(치킨) / tteok(떡볶이) / western(양식) / None."""
+    cat, name, menu_s = rec.get("category") or "", rec.get("name") or "", rec.get("menu") or ""
+    if any(k in cat for k in config.CAFE_CATEGORIES) and "만화" not in cat and "애견" not in cat:
+        return "cafe"
     if rec.get("meat", None) if "meat" in rec else is_meat(rec):
         return "meat"
-    cat, name, menu_s = rec.get("category") or "", rec.get("name") or "", rec.get("menu") or ""
+    if any(k in cat for k in config.WESTERN_CATEGORIES):
+        return "western"
     if any(k in cat for k in config.CHICKEN_CATEGORIES) or "치킨" in name:
         return "chicken"
     if any(k in cat for k in config.TTEOK_CATEGORIES) or "떡볶이" in name or ("분식" in cat and "떡볶이" in menu_s):
@@ -273,10 +283,22 @@ def food_type(rec: dict) -> str | None:
     return None
 
 
+def mood(rec: dict) -> list[str]:
+    """분위기를 말해 주는 단서들 (블로그 리뷰 요약의 분위기·방문 목적, 후기 키워드 '분위기')."""
+    summary = rec.get("blog_summary") or {}
+    words = [w for w in summary.get("분위기", []) + summary.get("방문 목적", []) if any(k in w for k in config.MOOD_WORDS)]
+    if (rec.get("review_keywords") or {}).get("분위기", 0) >= 3:
+        words.append(f"후기 키워드 '분위기' {rec['review_keywords']['분위기']}회")
+    return words
+
+
 def type_priority(rec: dict, types=config.DEFAULT_FIRST_TYPES) -> bool:
-    """'먼저 볼 회식 종류'에서 맨 위 묶음에 올릴지 (고른 종류이면서 영업 중이거나 영업 추정)."""
+    """'먼저 볼 종류'에서 맨 위 묶음에 올릴지 (고른 종류이면서 영업 중이거나 영업 추정). 'mood'는 분위기 단서가 있는 곳."""
+    if rec["status"]["code"] not in config.MEAT_PRIORITY_STATUS:
+        return False
     ft = rec.get("food_type", food_type(rec))
-    return ft in (types or ()) and rec["status"]["code"] in config.MEAT_PRIORITY_STATUS
+    has_mood = bool(rec.get("mood", mood(rec)))
+    return ft in (types or ()) or ("mood" in (types or ()) and has_mood)
 
 
 def meat_priority(rec: dict) -> bool:
@@ -284,9 +306,12 @@ def meat_priority(rec: dict) -> bool:
     return type_priority(rec, ("meat",))
 
 
-def estimate_for(rec: dict, people: int) -> int | None:
-    """인원에 맞는 1인 비용: 2~3명이면 따로 계산해 둔 값(큰 메뉴 제외), 아니면 기본값."""
-    alt = (rec.get("estimate_by") or {}).get(str(people))
+def estimate_for(rec: dict, people: int, start: str | None = None) -> int | None:
+    """인원·시간에 맞는 1인 비용: 15시 전에 시작하면 점심 메뉴 값, 2~3명이면 큰 메뉴를 뺀 값, 아니면 기본값."""
+    by = rec.get("estimate_by") or {}
+    if start and start < "15:00" and by.get("lunch"):
+        return by["lunch"]["per_person"]
+    alt = by.get(str(people))
     return alt["per_person"] if alt else rec["estimate"]["per_person"]
 
 
@@ -310,7 +335,7 @@ def score(rec: dict, people: int, day: str, start: str, duration_min: int = 120,
     cap = {"confirmed": 1.0, "likely": 0.9, "unknown": 0.75, "caution": 0.3, "unlikely": 0.0}[rec["capacity"]["level"]]
     reasons.append(rec["capacity"]["label"])
 
-    est = estimate_for(rec, people)
+    est = estimate_for(rec, people, start)
     if est is None:
         bud = 0.4
         cautions.append("1인 비용을 어림할 수 없어요")
@@ -331,7 +356,8 @@ def score(rec: dict, people: int, day: str, start: str, duration_min: int = 120,
         cautions.append(f"{day}요일 영업시간 정보가 없어요")
     elif ok:
         hrs = 1.0
-        reasons.append(f"{day}요일 {start}부터 {duration_min // 60}시간 영업")
+        dur = f"{duration_min // 60}시간" + (f" {duration_min % 60}분" if duration_min % 60 else "")
+        reasons.append(f"{day}요일 {start}부터 {dur} 영업")
     else:
         return {"score": 0, "eligible": False, "reasons": [], "cautions": [f"{day}요일 {start}~ 시간대에 영업하지 않거나 쉬는 시간이에요"]}
 
@@ -357,4 +383,10 @@ def score(rec: dict, people: int, day: str, start: str, duration_min: int = 120,
         cautions.append(rec["alcohol"]["label"])
         if mode == "bab":
             total *= config.BAB_ALCOHOL_PENALTY  # 1:1 식사는 대화가 중요해서 조금 감점
+    if mode == "bab" and rec.get("food_type", food_type(rec)) == "meat":
+        total *= config.BAB_MEAT_PENALTY  # 밥약은 고깃집을 잘 가지 않아요
+        cautions.append("밥약·동팅엔 고깃집을 잘 가지 않아요")
+    mw = rec.get("mood", mood(rec)) if mode == "bab" else []
+    if mw:
+        reasons.append("분위기: " + ", ".join(mw[:3]))
     return {"score": round(total, 1), "eligible": True, "reasons": reasons, "cautions": cautions}

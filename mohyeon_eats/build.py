@@ -207,6 +207,7 @@ def page_payload(records: list[dict], report: dict | None = None) -> dict:
         "bab_budget": config.BAB_BUDGET_PER_PERSON,
         "weights": config.Weights().__dict__,
         "food_types": config.FOOD_TYPES,
+        "group_types": list(config.GROUP_TYPES), "bab_types": list(config.BAB_TYPES),
         "restaurants": records,
     }
 
@@ -321,8 +322,12 @@ def apply_naver_place(records: list[dict], path: Path) -> int:
 
 def main() -> list[dict]:
     OUT.mkdir(parents=True, exist_ok=True)
-    details = load_details(RAW / "kakao_details_2026-12-11.jsonl")
-    geos = load_geo(RAW / "kakao_geo_2026-12-11.psv")
+    # 기본 수집본(2026-12-11)에 밥약용 카페·양식집 추가분(…_bab) 등 같은 형식의 파일을 모두 합쳐요
+    details, geos = {}, {}
+    for p in sorted(RAW.glob("kakao_details_*.jsonl")):
+        details.update(load_details(p))
+    for p in sorted(RAW.glob("kakao_geo_*.psv")):
+        geos.update(load_geo(p))
     guide = load_guide(ROOT / "data" / "seed_guide.csv")
     from . import community as community_mod
     community = community_mod.summarize(community_mod.load_reviews())
@@ -342,6 +347,7 @@ def main() -> list[dict]:
         r.setdefault("map_url", r.get("kakao_url"))
         r["meat"] = assess.is_meat(r)
         r["food_type"] = assess.food_type(r)
+        r["mood"] = assess.mood(r)
         if r.get("naver_blog") and r.get("match") not in ("not_found", "street_vendor"):
             r["capacity"] = assess.capacity(r)  # 블로그의 단체·좁다 언급까지 반영
         r.update(assess.rate(r, stats))
