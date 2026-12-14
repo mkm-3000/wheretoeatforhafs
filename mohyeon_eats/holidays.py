@@ -13,8 +13,6 @@ ROOT = Path(__file__).resolve().parents[1]
 KIND_LABELS = {"seollal": "설 연휴", "chuseok": "추석 연휴", "christmas": "성탄절", "holiday": "공휴일"}
 # 네이버 블로그에서 예년 사례를 찾을 때 붙이는 말
 KIND_QUERIES = {"seollal": "설날", "chuseok": "추석", "christmas": "크리스마스", "holiday": "공휴일"}
-# 근거가 없을 때: 설·추석 연휴엔 쉬는 가게가 많아 조금 낮추고, 다른 공휴일은 안내만 해요
-NO_EVIDENCE_PENALTY = {"seollal": 0.85, "chuseok": 0.85, "christmas": 1.0, "holiday": 1.0}
 CLOSED_PENALTY = 0.5
 MIXED_PENALTY = 0.8
 
@@ -38,7 +36,5 @@ def judge(rec: dict, kind: str) -> dict:
         return {"factor": CLOSED_PENALTY, "reason": None, "caution": f"⚠ 예년 {label}에 쉬었다는 후기가 {cl}건 있어요. 꼭 전화로 확인하세요"}
     if op:
         return {"factor": 1.0, "reason": f"예년 {label}에도 영업한 후기 {op}건", "caution": None}
-    if NO_EVIDENCE_PENALTY.get(kind, 1.0) < 1:
-        return {"factor": NO_EVIDENCE_PENALTY[kind], "reason": None,
-                "caution": f"{label}엔 쉬는 가게가 많은데 예년 후기가 없어요. 전화로 확인하세요"}
-    return {"factor": 1.0, "reason": None, "caution": f"{label} 영업은 예년 후기가 없어 전화로 확인하세요"}
+    # 예년 후기가 없으면 카드에 아무것도 적지 않고 점수도 그대로 둬요 (페이지 요약에 한 번만 안내)
+    return {"factor": 1.0, "reason": None, "caution": None}

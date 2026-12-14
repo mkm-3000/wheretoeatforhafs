@@ -77,8 +77,7 @@
     if (cl && cl === op) return { factor: 0.8, reason: null, caution: "⚠ 예년 " + label + " 영업 후기가 엇갈려요(영업 " + op + "건 · 휴무 " + cl + "건). 전화로 확인하세요" };
     if (cl && cl > op) return { factor: 0.5, reason: null, caution: "⚠ 예년 " + label + "에 쉬었다는 후기가 " + cl + "건 있어요. 꼭 전화로 확인하세요" };
     if (op) return { factor: 1, reason: "예년 " + label + "에도 영업한 후기 " + op + "건", caution: null };
-    if (kind === "seollal" || kind === "chuseok") return { factor: 0.85, reason: null, caution: label + "엔 쉬는 가게가 많은데 예년 후기가 없어요. 전화로 확인하세요" };
-    return { factor: 1, reason: null, caution: label + " 영업은 예년 후기가 없어 전화로 확인하세요" };
+    return { factor: 1, reason: null, caution: null };  // 예년 후기가 없으면 카드에 적지 않아요
   }
 
   function fmtWon(n) { return n.toLocaleString("ko-KR"); }
