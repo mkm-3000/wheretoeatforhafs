@@ -42,7 +42,7 @@ button,select,input{font:inherit;font-size:16px;color:var(--ink)}
 @media(max-width:900px){.top .emblem{width:120px;height:120px;top:calc(50% - 60px)}}
 @media(max-width:700px){.top .emblem{right:16px;top:20px;width:64px;height:64px;border-width:3px}.top .kicker,.top h1{margin-right:76px}}
 </style>
-<header class="band top"><img class="emblem" src="emblem-mosaic.png?v=20261214f" alt="" width="180" height="180"><div class="wrap">
+<header class="band top"><img class="emblem" src="emblem-mosaic.png?v=20261214g" alt="" width="180" height="180"><div class="wrap">
 <span class="kicker" id="kicker">동아리 회식 · 밥약 장소 추천</span>
 <h1>모현 <em>회식</em> 맛집 찾기</h1>
 <p id="intro">학교 주변 회식·밥약 장소를 골라 드려요.</p>
@@ -207,9 +207,9 @@ select,input[type=number],input[type=time],input[type=month]{min-height:46px;bor
 
 
 
-<script src="data.js?v=20261214f"></script>
-<script src="score.js?v=20261214f"></script>
-<script src="config.js?v=20261214f"></script>
+<script src="data.js?v=20261214g"></script>
+<script src="score.js?v=20261214g"></script>
+<script src="config.js?v=20261214g"></script>
 <script>
 {
 const D = window.MOHYEON_DATA, S = window.MohyeonScore;
@@ -238,12 +238,23 @@ const upcomingHolidays = (D.holidays || []).map(h => ({...h, d: new Date(h.date 
   .filter(h => h.d >= today && (h.d - today) / 864e5 <= 60);
 for (const h of upcomingHolidays) DAY_OPTS.push({value: "H" + h.date, day: dowOf(h.d), date: h.d, holiday: h.kind, name: h.name,
   label: `${holiIcon(h)} ${md(h.d)}(${dowOf(h.d)}) ${h.name}`});
+// 학사일정(나이스)의 외출할 수 있는 날: 개교기념일·재량휴업일·전원귀가일 등
+const holiDates = new Set(upcomingHolidays.map(h => h.date));
+const schoolDays = (D.school_days || []).map(h => ({...h, d: new Date(h.date + "T00:00:00")}))
+  .filter(h => h.d >= today && (h.d - today) / 864e5 <= 60 && !holiDates.has(h.date));
+for (const h of schoolDays) {
+  const same = DAY_OPTS.find(o => !o.holiday && ymd(o.date) === h.date);
+  const label = `🏫 ${md(h.d)}(${dowOf(h.d)}) ${h.name}`;
+  if (same) { same.label = label; same.school = h.name; }
+  else DAY_OPTS.push({value: "S" + h.date, day: dowOf(h.d), date: h.d, holiday: null, name: null, school: h.name, label});
+}
+DAY_OPTS.sort((a, b) => a.date - b.date);
 $("day").innerHTML = DAY_OPTS.map(o => `<option value="${o.value}">${esc(o.label)}</option>`).join("");
 $("day").value = DAY_OPTS.some(o => o.value === state.day) ? state.day : DAY_OPTS[0].value;
-if (upcomingHolidays.length) {
-  const h = upcomingHolidays[0];
+const nextSpecial = DAY_OPTS.filter(o => o.holiday || o.school)[0];
+if (nextSpecial) {
   $("holiNote").hidden = false;
-  $("holiNote").innerHTML = `${holiIcon(h)} <b>${md(h.d)}(${dowOf(h.d)}) ${esc(h.name)}</b> <button type="button" id="holiPick">이 날로 보기</button>`;
+  $("holiNote").innerHTML = `<b>${esc(nextSpecial.label)}</b> <button type="button" id="holiPick">이 날로 보기</button>`;
 }
 for (const k of ["people", "start"]) if (state[k] != null) $(k).value = state[k];
 $("needSeat").checked = !!state.needSeat;
@@ -282,7 +293,7 @@ if (state.budget) $("budget").value = state.budget;
 function opts() {
   const dsel = DAY_OPTS.find(x => x.value === $("day").value) || DAY_OPTS[0];
   return {people: Math.max(2, +$("people").value || 6), day: dsel.day, dayValue: dsel.value, holiday: dsel.holiday, holidayName: dsel.name,
-          dayLabel: dsel.holiday ? `${md(dsel.date)}(${dsel.day}) ${dsel.name}` : `${dsel.day}요일(${md(dsel.date)})`, start: $("start").value || "18:00",
+          dayLabel: dsel.holiday ? `${md(dsel.date)}(${dsel.day}) ${dsel.name}` : dsel.school ? `${md(dsel.date)}(${dsel.day}) ${dsel.school}` : `${dsel.day}요일(${md(dsel.date)})`, start: $("start").value || "18:00",
           duration: MODES[state.mode].dur, budget: +$("budget").value || MODES[state.mode].budget, walk: 30, mode: state.mode,
           needSeat: state.mode === "group" && $("needSeat").checked, types: typeBoxes.filter(b => b.checked).map(b => b.value)};
 }
@@ -533,7 +544,7 @@ $("rvForm").addEventListener("submit", async e => {
 if (location.hash === "#review") setTimeout(() => $("review").scrollIntoView(), 300);
 
 for (const id of ["people", "day", "start", "budget", "needSeat"]) $(id).addEventListener("input", run);
-if ($("holiPick")) $("holiPick").addEventListener("click", () => { $("day").value = "H" + upcomingHolidays[0].date; run(); });
+if ($("holiPick")) $("holiPick").addEventListener("click", () => { $("day").value = nextSpecial.value; run(); });
 $("list").addEventListener("click", async e => {
   const p = e.target.closest(".pickcafe");
   if (p) { pickId = p.dataset.pick; renderCafes(); $("cafeBand").scrollIntoView({behavior: "smooth", block: "start"}); return; }

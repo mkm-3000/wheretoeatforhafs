@@ -777,3 +777,38 @@ class DelistingTest(unittest.TestCase):
 
         self.assertTrue(kakao_local.still_listed("KEY", "280711596", "족발예찬 용인모현점", fetch=fake))
         self.assertEqual(tried, ["족발예찬 용인모현점", "족발예찬"])
+
+
+def test_neis_outing_days():
+    from mohyeon_eats.sources import neis
+    rows = [{"date": "2026-10-14", "name": "개교기념일", "kind": "해당없음"},
+            {"date": "2026-10-16", "name": "전원귀가일", "kind": "해당없음"},
+            {"date": "2026-10-23", "name": "재량휴업일", "kind": "휴업일"},
+            {"date": "2026-10-24", "name": "토요휴업일", "kind": "휴업일"},
+            {"date": "2026-12-25", "name": "성탄절", "kind": "공휴일"},
+            {"date": "2027-01-07", "name": "방학식", "kind": "해당없음"}]
+    assert [d["name"] for d in neis.outing_days(rows)] == ["개교기념일", "전원귀가일", "재량휴업일"]
+
+
+def test_neis_fetch_day_by_day_without_key():
+    from datetime import date
+    from mohyeon_eats.sources import neis
+    calls = []
+
+    def fake(url, params):
+        calls.append(params["AA_YMD"])
+        if params["AA_YMD"] == "20261014":
+            return {"SchoolSchedule": [{"head": [{"list_total_count": 1}]},
+                                       {"row": [{"AA_YMD": "20261014", "EVENT_NM": "개교기념일", "SBTR_DD_SC_NM": "해당없음"}]}]}
+        return {"RESULT": {"CODE": "INFO-200"}}
+    rows = neis.fetch("J10", "0", date(2026, 10, 13), date(2026, 10, 15), get=fake)
+    assert calls == ["20261013", "20261014", "20261015"]
+    assert rows == [{"date": "2026-10-14", "name": "개교기념일", "kind": "해당없음"}]
+
+
+def test_update_school_days_keeps_old_file_on_error(tmp_path, monkeypatch):
+    from mohyeon_eats import refresh
+
+    def boom(*a, **k):
+        raise OSError("down")
+    assert refresh.update_school_days(get=boom) == -1

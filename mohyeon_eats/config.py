@@ -3,6 +3,11 @@
 from dataclasses import dataclass, field
 from datetime import date
 
+# 학사일정(나이스 교육정보 개방 포털)을 볼 때 쓰는 교육청·학교 코드
+NEIS_OFFICE = "J10"
+NEIS_SCHOOL = "7531146"
+NEIS_DAYS_AHEAD = 180  # 오늘부터 이 기간의 학사일정을 봐요
+
 # 기준 학교 (경기 용인시 처인구 모현읍). 학교 이름은 밝히지 않아요.
 # 좌표 출처: 카카오맵 장소 정보, 2026-12-11 확인
 SCHOOL_NAME = "학교"

@@ -209,6 +209,8 @@ def page_payload(records: list[dict], report: dict | None = None) -> dict:
         "weights": config.Weights().__dict__,
         "food_types": config.FOOD_TYPES,
         "holidays": holidays_mod.load(),
+        "school_days": (json.loads((ROOT / "data" / "school_days.json").read_text(encoding="utf-8")).get("days", [])
+                        if (ROOT / "data" / "school_days.json").exists() else []),
         "group_types": list(config.GROUP_TYPES), "bab_types": list(config.BAB_TYPES),
         "restaurants": records,
     }

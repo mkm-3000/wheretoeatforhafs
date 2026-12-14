@@ -28,6 +28,7 @@ jobs:
       KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
       NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
       NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
+      NEIS_API_KEY: ${{ secrets.NEIS_API_KEY }}  # (선택) 나이스 교육정보 개방 포털 인증키. 없어도 하루씩 나눠 물어봐요
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

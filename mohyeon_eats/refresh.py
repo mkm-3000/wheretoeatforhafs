@@ -226,5 +226,26 @@ def main(localdata_paths: list[str], localdata_dir: str | None = None) -> Path:
     old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
     report = merge_with_previous(confirm_delisted(report, old), old)
     path.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    update_school_days()
     build_main()
     return path
+
+
+def update_school_days(today: date | None = None, get=None) -> int:
+    """나이스 학사일정에서 외출할 수 있는 날(개교기념일·재량휴업일·전원귀가일 등)을 data/school_days.json 에 적어요.
+    실패하면 예전 파일을 그대로 둬요."""
+    from datetime import timedelta
+    from .sources import neis
+    from . import config as cfg
+    today = today or date.today()
+    path = Path(__file__).resolve().parents[1] / "data" / "school_days.json"
+    try:
+        kw = {"get": get} if get else {}
+        rows = neis.fetch(cfg.NEIS_OFFICE, cfg.NEIS_SCHOOL, today, today + timedelta(days=cfg.NEIS_DAYS_AHEAD),
+                          key=os.environ.get("NEIS_API_KEY"), **kw)
+    except Exception as e:  # 한 번 실패로 점검 전체를 멈추지 않아요
+        print("학사일정을 가져오지 못했어요:", e)
+        return -1
+    days = neis.outing_days(rows)
+    path.write_text(json.dumps({"checked": today.isoformat(), "days": days}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return len(days)
