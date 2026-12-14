@@ -33,19 +33,18 @@ button,select,input{font:inherit;font-size:16px;color:var(--ink)}
 .top{background:var(--bg);border-bottom:1px solid var(--line);padding:14px max(5vw,16px);position:sticky;top:0;z-index:50}
 .top .bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .top .emblem{width:34px;height:34px;border-radius:50%;image-rendering:pixelated;flex:none}
-.top h1{font-size:22px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.top .home{display:flex;align-items:center;gap:14px;color:inherit;text-decoration:none}.top h1{font-size:22px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
 .top .sep{width:1px;height:18px;background:var(--line);flex:none}
 .top .meta{margin-left:auto;font-size:12px;color:var(--mute)}
 .mode{display:flex;align-items:center;gap:14px}
 .mode button{display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:4px 2px;cursor:pointer;font-size:15px;color:var(--mute);min-height:36px}
-.mode button+button::before{content:"";width:1px;height:18px;background:var(--line);margin-right:6px}
+.mode button{position:relative}.mode button+button::before{content:"";position:absolute;left:-8px;top:50%;width:1px;height:18px;margin-top:-9px;background:var(--line)}
 .mode button[aria-pressed=true]{color:var(--ink);font-weight:700}
 .mode button[aria-pressed=true]{color:light-dark(var(--navy),#fff);box-shadow:inset 0 -3px 0 var(--yel)}
 @media(max-width:700px){.top{position:static}.top .meta{display:none}.top .sep{display:none}.top .bar{gap:10px}.mode{width:100%}}
 </style>
 <header class="top"><div class="wrap bar">
-<img class="emblem" src="emblem-mosaic.png?v=20261214s" alt="" width="34" height="34">
-<h1>모현 맛집</h1>
+<a class="home" href="./" aria-label="모현 맛집 처음 화면"><img class="emblem" src="emblem-mosaic.png?v=20261214t" alt="" width="34" height="34"><h1>모현 맛집</h1></a>
 <i class="sep" aria-hidden="true"></i>
 <div class="mode" role="group" aria-label="모임 종류" id="mode">
 <button type="button" data-m="group" aria-pressed="true">동아리 회식</button>
@@ -202,9 +201,9 @@ select,input[type=number],input[type=time],input[type=month]{min-height:46px;bor
 
 
 
-<script src="data.js?v=20261214s"></script>
-<script src="score.js?v=20261214s"></script>
-<script src="config.js?v=20261214s"></script>
+<script src="data.js?v=20261214t"></script>
+<script src="score.js?v=20261214t"></script>
+<script src="config.js?v=20261214t"></script>
 <script>
 {
 const D = window.MOHYEON_DATA, S = window.MohyeonScore;

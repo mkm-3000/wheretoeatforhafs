@@ -388,6 +388,7 @@ def main() -> list[dict]:
         r.setdefault("map_url", r.get("kakao_url"))
         r["meat"] = assess.is_meat(r)
         r["food_type"] = assess.food_type(r)
+        r["solo_meal"] = assess.solo_meal(r)
         r["mood"] = assess.mood(r)
         if r.get("naver_blog") and r.get("match") not in ("not_found", "street_vendor"):
             r["capacity"] = assess.capacity(r)  # 블로그의 단체·좁다 언급까지 반영

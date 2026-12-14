@@ -163,6 +163,7 @@
     total = total / (w.capacity + w.budget + w.hours + w.distance + w.reputation + w.status) * 100;
     if (rec.same_building_adult && rec.same_building_adult.length) cautions.push("같은 건물에 유흥주점이 있어요 (다른 업소)");
     if (rec.alcohol.level === "common") { cautions.push(rec.alcohol.label); if (opt.mode === "bab") total *= 0.9; }
+    if (opt.mode !== "bab" && rec.solo_meal) total *= 0.88;  // config.SOLO_MEAL_FACTOR
     if (opt.mode === "bab" && rec.food_type === "meat") { total *= 0.85; cautions.push("밥약·동팅엔 고깃집을 잘 가지 않아요"); }
     var hj = null;
     if (opt.holiday) { hj = holidayJudge(rec, opt.holiday, opt.holidayName); total *= hj.factor; if (hj.reason) reasons.push(hj.reason); if (hj.caution) cautions.push(hj.caution); }

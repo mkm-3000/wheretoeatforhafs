@@ -187,6 +187,7 @@
   "map_url": "https://place.map.kakao.com/1338120588",
   "meat": false,
   "food_type": "cafe",
+  "solo_meal": false,
   "mood": [
    "아늑한",
    "조용한",
@@ -371,6 +372,7 @@
   "map_url": "https://place.map.kakao.com/1616651629",
   "meat": false,
   "food_type": "cafe",
+  "solo_meal": false,
   "mood": [
    "아늑한",
    "감성적인",
@@ -537,6 +539,7 @@
   "map_url": "https://place.map.kakao.com/10482410",
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -697,6 +700,7 @@
   "map_url": "https://place.map.kakao.com/1071176094",
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -879,6 +883,7 @@
   "map_url": "https://place.map.kakao.com/102959137",
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": [
    "후기 키워드 '분위기' 4회"
   ]
@@ -1053,6 +1058,7 @@
   "map_url": "https://place.map.kakao.com/1695382520",
   "meat": false,
   "food_type": "tteok",
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -1205,6 +1211,7 @@
   "map_url": "https://place.map.kakao.com/639520805",
   "meat": false,
   "food_type": "cafe",
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -1355,6 +1362,7 @@
   "map_url": "https://place.map.kakao.com/1104029609",
   "meat": false,
   "food_type": "cafe",
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -1523,6 +1531,7 @@
   "map_url": "https://place.map.kakao.com/938812683",
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -1702,6 +1711,7 @@
   "map_url": "https://place.map.kakao.com/1272117891",
   "meat": false,
   "food_type": "chicken",
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -1853,6 +1863,7 @@
   "map_url": "https://place.map.kakao.com/2079689863",
   "meat": false,
   "food_type": null,
+  "solo_meal": true,
   "mood": []
  },
  {
@@ -2017,6 +2028,7 @@
   "map_url": "https://place.map.kakao.com/15395115",
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -2173,6 +2185,7 @@
   "map_url": "https://place.map.kakao.com/621243441",
   "meat": false,
   "food_type": null,
+  "solo_meal": true,
   "mood": []
  },
  {
@@ -2370,6 +2383,7 @@
   "map_url": "https://place.map.kakao.com/1176635396",
   "meat": false,
   "food_type": "cafe",
+  "solo_meal": false,
   "mood": [
    "조용한"
   ]
@@ -2567,6 +2581,7 @@
   "map_url": "https://place.map.kakao.com/18108567",
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -2715,6 +2730,7 @@
   "map_url": "https://place.map.kakao.com/1484815076",
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -2870,6 +2886,7 @@
   "map_url": "https://place.map.kakao.com/521315598",
   "meat": true,
   "food_type": "meat",
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -3034,6 +3051,7 @@
   "map_url": "https://place.map.kakao.com/9481653",
   "meat": false,
   "food_type": "chicken",
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -3213,6 +3231,7 @@
   "map_url": "https://place.map.kakao.com/314529108",
   "meat": false,
   "food_type": "western",
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -3379,6 +3398,7 @@
   "map_url": "https://place.map.kakao.com/27524193",
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -3573,6 +3593,7 @@
   "map_url": "https://place.map.kakao.com/1830203327",
   "meat": false,
   "food_type": "western",
+  "solo_meal": false,
   "mood": [
    "아늑한",
    "감성적인",
@@ -3765,6 +3786,7 @@
   "map_url": "https://place.map.kakao.com/280711596",
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -3919,6 +3941,7 @@
   "map_url": "https://place.map.kakao.com/1145405679",
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -4080,6 +4103,7 @@
   "map_url": "https://place.map.kakao.com/266475046",
   "meat": false,
   "food_type": "chicken",
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -4282,6 +4306,7 @@
   "map_url": "https://place.map.kakao.com/841214258",
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -4433,6 +4458,7 @@
   "map_url": "https://place.map.kakao.com/810808309",
   "meat": false,
   "food_type": "chicken",
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -4577,6 +4603,7 @@
   "map_url": "https://place.map.kakao.com/109299133",
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -4777,6 +4804,7 @@
   "map_url": "https://place.map.kakao.com/2105618159",
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -4941,6 +4969,7 @@
   "map_url": "https://place.map.kakao.com/21274954",
   "meat": false,
   "food_type": "chicken",
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -5095,6 +5124,7 @@
   "map_url": "https://place.map.kakao.com/795195212",
   "meat": false,
   "food_type": null,
+  "solo_meal": true,
   "mood": []
  },
  {
@@ -5245,6 +5275,7 @@
   "map_url": "https://place.map.kakao.com/2027899874",
   "meat": false,
   "food_type": "cafe",
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -5426,6 +5457,7 @@
   "map_url": "https://place.map.kakao.com/944970560",
   "meat": false,
   "food_type": null,
+  "solo_meal": true,
   "mood": [
    "후기 키워드 '분위기' 4회"
   ]
@@ -5574,6 +5606,7 @@
   "map_url": "https://place.map.kakao.com/1085450321",
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -5728,6 +5761,7 @@
   "map_url": "https://place.map.kakao.com/745740604",
   "meat": false,
   "food_type": null,
+  "solo_meal": true,
   "mood": []
  },
  {
@@ -5876,6 +5910,7 @@
   "map_url": "https://place.map.kakao.com/414581987",
   "meat": false,
   "food_type": null,
+  "solo_meal": true,
   "mood": []
  },
  {
@@ -6049,6 +6084,7 @@
   "map_url": "https://place.map.kakao.com/968193146",
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": [
    "따뜻한",
    "아늑한"
@@ -6237,6 +6273,7 @@
   "map_url": "https://place.map.kakao.com/475295602",
   "meat": false,
   "food_type": null,
+  "solo_meal": true,
   "mood": []
  },
  {
@@ -6438,6 +6475,7 @@
   "map_url": "https://place.map.kakao.com/1247759772",
   "meat": false,
   "food_type": "cafe",
+  "solo_meal": false,
   "mood": [
    "후기 키워드 '분위기' 3회"
   ]
@@ -6630,6 +6668,7 @@
   "map_url": "https://place.map.kakao.com/1285676138",
   "meat": false,
   "food_type": null,
+  "solo_meal": true,
   "mood": [
    "따뜻한 분위기"
   ]
@@ -6794,6 +6833,7 @@
   "map_url": "https://place.map.kakao.com/1166203852",
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -6944,6 +6984,7 @@
   "map_url": "https://place.map.kakao.com/97665736",
   "meat": false,
   "food_type": "tteok",
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -7064,6 +7105,7 @@
   "map_url": "https://place.map.kakao.com/927011013",
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -7247,6 +7289,7 @@
   "map_url": "https://place.map.kakao.com/1827961879",
   "meat": false,
   "food_type": "cafe",
+  "solo_meal": false,
   "mood": [
    "아늑한",
    "감성적인",
@@ -7458,6 +7501,7 @@
   "map_url": "https://place.map.kakao.com/17465219",
   "meat": false,
   "food_type": null,
+  "solo_meal": true,
   "mood": []
  },
  {
@@ -7645,6 +7689,7 @@
   "map_url": "https://place.map.kakao.com/1518575461",
   "meat": true,
   "food_type": "meat",
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -7826,6 +7871,7 @@
   "map_url": "https://place.map.kakao.com/12088529",
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -7997,6 +8043,7 @@
   "map_url": "https://place.map.kakao.com/491622311",
   "meat": false,
   "food_type": null,
+  "solo_meal": true,
   "mood": []
  },
  {
@@ -8174,6 +8221,7 @@
   "map_url": "https://place.map.kakao.com/674463905",
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -8329,6 +8377,7 @@
   "map_url": "https://place.map.kakao.com/647795724",
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -8478,6 +8527,7 @@
   "map_url": "https://place.map.kakao.com/1677387588",
   "meat": false,
   "food_type": "cafe",
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -8672,6 +8722,7 @@
   "map_url": "https://place.map.kakao.com/1245898045",
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": [
    "후기 키워드 '분위기' 9회"
   ]
@@ -8836,6 +8887,7 @@
   "map_url": "https://place.map.kakao.com/248506532",
   "meat": false,
   "food_type": null,
+  "solo_meal": true,
   "mood": []
  },
  {
@@ -8987,6 +9039,7 @@
   "map_url": "https://place.map.kakao.com/134700958",
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -9165,6 +9218,7 @@
   "map_url": "https://place.map.kakao.com/1952523446",
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": [
    "후기 키워드 '분위기' 3회"
   ]
@@ -9326,6 +9380,7 @@
   "map_url": "https://place.map.kakao.com/389741177",
   "meat": true,
   "food_type": "meat",
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -9453,6 +9508,7 @@
   "map_url": "https://place.map.kakao.com/674424260",
   "meat": true,
   "food_type": "meat",
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -9634,6 +9690,7 @@
   "map_url": "https://place.map.kakao.com/194667477",
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": [
    "후기 키워드 '분위기' 4회"
   ]
@@ -9800,6 +9857,7 @@
   "map_url": "https://place.map.kakao.com/2128693370",
   "meat": false,
   "food_type": "chicken",
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -9963,6 +10021,7 @@
   "map_url": "https://place.map.kakao.com/597168241",
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -10151,6 +10210,7 @@
   "map_url": "https://place.map.kakao.com/190933309",
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -10303,6 +10363,7 @@
   "map_url": "https://place.map.kakao.com/1812563143",
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -10452,6 +10513,7 @@
   "map_url": "https://place.map.kakao.com/814055467",
   "meat": false,
   "food_type": "tteok",
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -10604,6 +10666,7 @@
   "map_url": "https://place.map.kakao.com/1064448282",
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -10761,6 +10824,7 @@
   "map_url": "https://place.map.kakao.com/52359577",
   "meat": false,
   "food_type": "tteok",
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -10956,6 +11020,7 @@
   "map_url": "https://place.map.kakao.com/955455327",
   "meat": true,
   "food_type": "meat",
+  "solo_meal": false,
   "mood": [
    "후기 키워드 '분위기' 3회"
   ]
@@ -11096,6 +11161,7 @@
   "map_url": "https://place.map.kakao.com/848203042",
   "meat": false,
   "food_type": "cafe",
+  "solo_meal": false,
   "mood": [
    "후기 키워드 '분위기' 4회"
   ]
@@ -11254,6 +11320,7 @@
   "map_url": "https://place.map.kakao.com/76043449",
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -11408,6 +11475,7 @@
   "map_url": "https://place.map.kakao.com/25133662",
   "meat": false,
   "food_type": null,
+  "solo_meal": true,
   "mood": []
  },
  {
@@ -11536,6 +11604,7 @@
   "map_url": "https://place.map.kakao.com/885835451",
   "meat": false,
   "food_type": "cafe",
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -11720,6 +11789,7 @@
   "map_url": "https://place.map.kakao.com/1841999263",
   "meat": false,
   "food_type": "western",
+  "solo_meal": false,
   "mood": [
    "아늑한",
    "따뜻한",
@@ -11888,6 +11958,7 @@
   "map_url": "https://place.map.kakao.com/611223485",
   "meat": false,
   "food_type": null,
+  "solo_meal": true,
   "mood": [
    "후기 키워드 '분위기' 3회"
   ]
@@ -12051,6 +12122,7 @@
   "map_url": "https://place.map.kakao.com/1597675461",
   "meat": false,
   "food_type": "chicken",
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -12209,6 +12281,7 @@
   "map_url": "https://place.map.kakao.com/9497718",
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -12392,6 +12465,7 @@
   "map_url": "https://place.map.kakao.com/134644364",
   "meat": false,
   "food_type": "cafe",
+  "solo_meal": false,
   "mood": [
    "조용한",
    "여유로운",
@@ -12551,6 +12625,7 @@
   "map_url": "https://place.map.kakao.com/1802381888",
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -12703,6 +12778,7 @@
   "map_url": "https://place.map.kakao.com/953201626",
   "meat": false,
   "food_type": null,
+  "solo_meal": true,
   "mood": []
  },
  {
@@ -12847,6 +12923,7 @@
   "map_url": "https://place.map.kakao.com/596856174",
   "meat": false,
   "food_type": "western",
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -13004,6 +13081,7 @@
   "map_url": "https://place.map.kakao.com/223510238",
   "meat": false,
   "food_type": null,
+  "solo_meal": true,
   "mood": []
  },
  {
@@ -13193,6 +13271,7 @@
   "map_url": "https://place.map.kakao.com/342894989",
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": [
    "세련된",
    "후기 키워드 '분위기' 3회"
@@ -13397,6 +13476,7 @@
   "map_url": "https://place.map.kakao.com/14102480",
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -13566,6 +13646,7 @@
   "map_url": "https://place.map.kakao.com/1988877449",
   "meat": false,
   "food_type": "cafe",
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -13746,6 +13827,7 @@
   "map_url": "https://place.map.kakao.com/260728463",
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": [
    "아늑한 분위기"
   ]
@@ -13941,6 +14023,7 @@
   "map_url": "https://place.map.kakao.com/9775541",
   "meat": true,
   "food_type": "meat",
+  "solo_meal": false,
   "mood": [
    "후기 키워드 '분위기' 3회"
   ]
@@ -14093,6 +14176,7 @@
   "map_url": "https://place.map.kakao.com/27503992",
   "meat": false,
   "food_type": null,
+  "solo_meal": true,
   "mood": []
  },
  {
@@ -14248,6 +14332,7 @@
   "map_url": "https://place.map.kakao.com/1561167153",
   "meat": false,
   "food_type": "western",
+  "solo_meal": false,
   "mood": [
    "후기 키워드 '분위기' 3회"
   ]
@@ -14412,6 +14497,7 @@
   "map_url": "https://place.map.kakao.com/1238827026",
   "meat": false,
   "food_type": "cafe",
+  "solo_meal": false,
   "mood": [
    "후기 키워드 '분위기' 14회"
   ]
@@ -14607,6 +14693,7 @@
   "map_url": "https://place.map.kakao.com/2106632463",
   "meat": false,
   "food_type": "cafe",
+  "solo_meal": false,
   "mood": [
    "여유로운 분위기",
    "조용한 분위기",
@@ -14764,6 +14851,7 @@
   "map_url": "https://place.map.kakao.com/1373141739",
   "meat": false,
   "food_type": "cafe",
+  "solo_meal": false,
   "mood": [
    "아늑한",
    "힐링되는",
@@ -14832,6 +14920,7 @@
   "map_url": null,
   "meat": true,
   "food_type": "meat",
+  "solo_meal": false,
   "mood": [],
   "rating_combined": null,
   "rating_count_combined": 0,
@@ -14949,6 +15038,7 @@
   "map_url": null,
   "meat": true,
   "food_type": "meat",
+  "solo_meal": false,
   "mood": [],
   "rating_combined": null,
   "rating_count_combined": 0,
@@ -15057,6 +15147,7 @@
   "map_url": null,
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": [],
   "rating_combined": null,
   "rating_count_combined": 0,
@@ -15159,6 +15250,7 @@
   "map_url": null,
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": [],
   "rating_combined": null,
   "rating_count_combined": 0,
@@ -15257,6 +15349,7 @@
   "map_url": null,
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": [],
   "rating_combined": null,
   "rating_count_combined": 0,
@@ -15336,6 +15429,7 @@
   "map_url": null,
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": [],
   "rating_combined": null,
   "rating_count_combined": 0,
@@ -15465,6 +15559,7 @@
   "map_url": null,
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": [],
   "rating_combined": null,
   "rating_count_combined": 0,
@@ -15582,6 +15677,7 @@
   "map_url": null,
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": [],
   "rating_combined": null,
   "rating_count_combined": 0,
@@ -15699,6 +15795,7 @@
   "map_url": null,
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": [],
   "rating_combined": null,
   "rating_count_combined": 0,
@@ -15778,6 +15875,7 @@
   "map_url": null,
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": [],
   "rating_combined": null,
   "rating_count_combined": 0,
@@ -15884,6 +15982,7 @@
   "map_url": null,
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": [],
   "rating_combined": 4.4,
   "rating_count_combined": 3.0,
@@ -16004,6 +16103,7 @@
   "map_url": null,
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": [],
   "rating_combined": null,
   "rating_count_combined": 0,
@@ -16122,6 +16222,7 @@
   "map_url": null,
   "meat": false,
   "food_type": "chicken",
+  "solo_meal": false,
   "mood": [],
   "rating_combined": null,
   "rating_count_combined": 0,
@@ -16244,6 +16345,7 @@
   "map_url": null,
   "meat": true,
   "food_type": "meat",
+  "solo_meal": false,
   "mood": [],
   "rating_combined": null,
   "rating_count_combined": 0,
@@ -16367,6 +16469,7 @@
   "map_url": null,
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": [],
   "rating_combined": null,
   "rating_count_combined": 0,
@@ -16485,6 +16588,7 @@
   "map_url": null,
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": [],
   "rating_combined": 3.6,
   "rating_count_combined": 5.5,
@@ -16545,6 +16649,7 @@
   "map_url": null,
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": [],
   "rating_combined": null,
   "rating_count_combined": 0,
@@ -16705,6 +16810,7 @@
   "holiday_rule": {},
   "meat": true,
   "food_type": "meat",
+  "solo_meal": false,
   "mood": []
  },
  {
@@ -16759,6 +16865,7 @@
   "map_url": null,
   "meat": false,
   "food_type": null,
+  "solo_meal": false,
   "mood": [],
   "rating_combined": null,
   "rating_count_combined": 0,

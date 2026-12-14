@@ -306,6 +306,14 @@ def meat_priority(rec: dict) -> bool:
     return type_priority(rec, ("meat",))
 
 
+def solo_meal(rec: dict) -> bool:
+    """혼자 한 그릇 먹는 식사 위주 업종인지 (우동·칼국수·국밥·패스트푸드 등). 떡볶이 분식은 나눠 먹으니 빼요."""
+    cat = rec.get("category") or ""
+    if rec.get("food_type", food_type(rec)) in ("meat", "chicken", "tteok", "western", "cafe"):
+        return False
+    return any(k in cat for k in config.SOLO_MEAL_CATEGORIES) or cat == "분식"
+
+
 def caution_capacity(people: int) -> float:
     """좁다는 후기가 많은 곳의 자리 점수: 6명 이하는 나누어 앉으면 되니 가볍게, 많을수록 크게 깎아요."""
     return 0.6 if people <= 6 else 0.3 if people <= 11 else 0.1
@@ -410,6 +418,8 @@ def score(rec: dict, people: int, day: str, start: str, duration_min: int | None
         cautions.append(rec["alcohol"]["label"])
         if mode == "bab":
             total *= config.BAB_ALCOHOL_PENALTY  # 1:1 식사는 대화가 중요해서 조금 감점
+    if mode == "group" and rec.get("solo_meal", solo_meal(rec)):
+        total *= config.SOLO_MEAL_FACTOR  # 여럿이 나눠 먹는 회식엔 한 그릇 식사집이 덜 어울려요
     if mode == "bab" and rec.get("food_type", food_type(rec)) == "meat":
         total *= config.BAB_MEAT_PENALTY  # 밥약은 고깃집을 잘 가지 않아요
         cautions.append("밥약·동팅엔 고깃집을 잘 가지 않아요")
