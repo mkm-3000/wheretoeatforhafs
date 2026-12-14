@@ -37,20 +37,19 @@ button,select,input{font:inherit;font-size:16px;color:var(--ink)}
 .top .sep{width:1px;height:18px;background:var(--line);flex:none}
 .top .meta{margin-left:auto;font-size:12px;color:var(--mute)}
 .mode{display:flex;align-items:center;gap:14px}
-.mode button{display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:4px 0;cursor:pointer;font-size:15px;color:var(--mute);min-height:36px}
+.mode button{display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:4px 2px;cursor:pointer;font-size:15px;color:var(--mute);min-height:36px}
 .mode button+button::before{content:"";width:1px;height:18px;background:var(--line);margin-right:6px}
-.mode b{display:inline-grid;place-items:center;width:26px;height:26px;background:light-dark(#c9cbd1,#3a3c42);color:#fff;font-size:13px;font-weight:800}
 .mode button[aria-pressed=true]{color:var(--ink);font-weight:700}
-.mode button[aria-pressed=true] b{background:var(--navy);color:var(--yel)}
+.mode button[aria-pressed=true]{color:light-dark(var(--navy),#fff);box-shadow:inset 0 -3px 0 var(--yel)}
 @media(max-width:700px){.top{position:static}.top .meta{display:none}.top .sep{display:none}.top .bar{gap:10px}.mode{width:100%}}
 </style>
 <header class="top"><div class="wrap bar">
-<img class="emblem" src="emblem-mosaic.png?v=20261214h" alt="" width="34" height="34">
+<img class="emblem" src="emblem-mosaic.png?v=20261214i" alt="" width="34" height="34">
 <h1>모현 맛집</h1>
 <i class="sep" aria-hidden="true"></i>
 <div class="mode" role="group" aria-label="모임 종류" id="mode">
-<button type="button" data-m="group" aria-pressed="true"><b aria-hidden="true">회</b>동아리 회식</button>
-<button type="button" data-m="bab" aria-pressed="false"><b aria-hidden="true">밥</b>밥약·동팅</button>
+<button type="button" data-m="group" aria-pressed="true">동아리 회식</button>
+<button type="button" data-m="bab" aria-pressed="false">밥약·동팅</button>
 </div>
 <span class="meta" id="meta"></span>
 </div></header>
@@ -204,9 +203,9 @@ select,input[type=number],input[type=time],input[type=month]{min-height:46px;bor
 
 
 
-<script src="data.js?v=20261214h"></script>
-<script src="score.js?v=20261214h"></script>
-<script src="config.js?v=20261214h"></script>
+<script src="data.js?v=20261214i"></script>
+<script src="score.js?v=20261214i"></script>
+<script src="config.js?v=20261214i"></script>
 <script>
 {
 const D = window.MOHYEON_DATA, S = window.MohyeonScore;
