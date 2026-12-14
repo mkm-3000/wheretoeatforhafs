@@ -44,7 +44,7 @@ button,select,input{font:inherit;font-size:16px;color:var(--ink)}
 @media(max-width:700px){.top{position:static}.top .meta{display:none}.top .sep{display:none}.top .bar{gap:10px}.mode{width:100%}}
 </style>
 <header class="top"><div class="wrap bar">
-<img class="emblem" src="emblem-mosaic.png?v=20261214j" alt="" width="34" height="34">
+<img class="emblem" src="emblem-mosaic.png?v=20261214k" alt="" width="34" height="34">
 <h1>모현 맛집</h1>
 <i class="sep" aria-hidden="true"></i>
 <div class="mode" role="group" aria-label="모임 종류" id="mode">
@@ -105,8 +105,6 @@ select,input[type=number],input[type=time],input[type=month]{min-height:46px;bor
 
 <style>
 .res{border-top:1px solid var(--line)}
-.sum{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-bottom:14px}
-.sum b{font-size:17px;font-weight:800;color:var(--navy)}
 .list{display:grid;gap:14px}
 .card{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:6px 16px;padding:18px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);scroll-margin-top:16px}
 .card.hit{border-color:var(--blue)}
@@ -133,7 +131,6 @@ select,input[type=number],input[type=time],input[type=month]{min-height:46px;bor
 </style>
 <section class="band res"><div class="wrap">
 <h2 id="resTitle">추천 순위</h2>
-<div class="sum" id="sum"></div>
 <div class="list" id="list"></div>
 </div></section>
 
@@ -189,10 +186,6 @@ select,input[type=number],input[type=time],input[type=month]{min-height:46px;bor
 <label>1인 실제 비용(원)<input type="number" id="rvCost" min="1000" max="200000" step="500" inputmode="numeric" placeholder="12000"></label>
 <label>방문 시기<input type="month" id="rvVisited"></label>
 </div>
-<div class="row">
-<label>여럿이 앉기<select id="rvSeat"><option>모름</option><option>편했다</option><option>보통</option><option>어려웠다</option></select></label>
-<label>저녁 분위기<select id="rvVibe"><option>모름</option><option>조용했다</option><option>보통</option><option>술손님 많았다</option></select></label>
-</div>
 <label>한 줄 후기<textarea id="rvText" maxlength="300" placeholder="동아리 여섯 명이 갔는데 자리가 넉넉했어요."></textarea><span class="note" id="rvCount">0 / 300</span></label>
 <div class="hp" aria-hidden="true"><label>홈페이지<input id="rvHp" tabindex="-1" autocomplete="off"></label></div>
 <button class="send" id="rvSend" type="submit">후기 보내기</button>
@@ -202,9 +195,9 @@ select,input[type=number],input[type=time],input[type=month]{min-height:46px;bor
 
 
 
-<script src="data.js?v=20261214j"></script>
-<script src="score.js?v=20261214j"></script>
-<script src="config.js?v=20261214j"></script>
+<script src="data.js?v=20261214k"></script>
+<script src="score.js?v=20261214k"></script>
+<script src="config.js?v=20261214k"></script>
 <script>
 {
 const D = window.MOHYEON_DATA, S = window.MohyeonScore;
@@ -304,7 +297,6 @@ function run() {
   ranked = scoredAll.filter(x => x.s.eligible && (x.r.walk_min || 99) <= o.walk && !(o.mode === "group" && x.r.capacity.level === "unlikely"))
                     .sort((a, b) => (S.typePriority(b.r, o.types) - S.typePriority(a.r, o.types)) || b.s.score - a.s.score || a.r.walk_min - b.r.walk_min);
   const excluded = scoredAll.length - ranked.length;
-  $("sum").innerHTML = `<span><b>${ranked.length}</b>곳</span><span class="note">${esc(o.dayLabel)} ${esc(o.start)}${o.types.length ? " · " + o.types.map(t => D.food_types[t]).join("·") + " 먼저" : ""}${o.holiday ? " · 공휴일 영업은 근거가 있는 곳만 표시했어요" : ""}</span>`;
   $("list").innerHTML = ranked.length ? ranked.slice(0, 15).map((x, i) => card(x, i + 1)).join("") :
     `<div class="empty">조건에 맞는 곳이 없어요. 시간을 앞당기거나 걷는 거리를 늘려 보세요.</div>`;
   if (!ranked.some(x => x.r.map_id === pickId)) pickId = null;
@@ -510,8 +502,6 @@ $("rvForm").addEventListener("submit", async e => {
     if (place) { q.set("place", place.name); q.set("title", "[후기] " + place.name); }
     if (rating) q.set("rating", `${"★".repeat(+rating)} (${rating})`);
     for (const [k, id] of [["people", "rvPeople"], ["cost", "rvCost"], ["visited", "rvVisited"], ["text", "rvText"]]) if ($(id).value) q.set(k, $(id).value);
-    if ($("rvSeat").value !== "모름") q.set("seating", $("rvSeat").value);
-    if ($("rvVibe").value !== "모름") q.set("vibe", $("rvVibe").value);
     const url = `https://github.com/${CFG.repo || "mkm-3000/wheretoeatforhafs"}/issues/new?${q}`;
     window.open(url, "_blank", "noopener");
     msg.innerHTML = `적은 내용을 채운 GitHub 양식을 새 창으로 열었어요. 안 열리면 <a href="${esc(url)}" target="_blank" rel="noopener">여기</a>를 눌러 주세요.`;
@@ -525,7 +515,7 @@ $("rvForm").addEventListener("submit", async e => {
   try {
     const res = await fetch(CFG.reviewEndpoint, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({
       kakao_id: place.map_id, name: place.name, rating: +rating, people: $("rvPeople").value, cost: $("rvCost").value,
-      seating: $("rvSeat").value, vibe: $("rvVibe").value, visited: $("rvVisited").value, text, hp: $("rvHp").value, elapsed: Date.now() - rvShown})});
+      visited: $("rvVisited").value, text, hp: $("rvHp").value, elapsed: Date.now() - rvShown})});
     const out = await res.json().catch(() => ({}));
     if (res.ok && out.ok) {
       msg.className = "msg ok"; msg.textContent = "고마워요! 관리자가 확인한 뒤 반영돼요.";
