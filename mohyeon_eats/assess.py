@@ -323,7 +323,7 @@ def estimate_for(rec: dict, people: int, start: str | None = None) -> int | None
 
 def score(rec: dict, people: int, day: str, start: str, duration_min: int | None = None,
           budget: int | None = None, weights: config.Weights | None = None, mode: str = "group",
-          holiday: str | None = None) -> dict:
+          holiday: str | None = None, holiday_name: str | None = None) -> dict:
     """회식 조건에 맞는 정도를 0~100점으로 계산하고 이유를 돌려줍니다. budget은 1인 예상 지출액(원).
     mode="bab"(밥약·동팅)이면 매장 크기는 거의 보지 않고, 술 손님이 많은 곳은 조금 감점해요."""
     import dataclasses
@@ -410,7 +410,7 @@ def score(rec: dict, people: int, day: str, start: str, duration_min: int | None
         cautions.append("밥약·동팅엔 고깃집을 잘 가지 않아요")
     if holiday:  # 공휴일이면 예년 후기로 영업 여부를 판단해요 (mohyeon_eats/holidays.py)
         from . import holidays as holidays_mod
-        hj = holidays_mod.judge(rec, holiday)
+        hj = holidays_mod.judge(rec, holiday, holiday_name)
         total *= hj["factor"]
         if hj["reason"]:
             reasons.append(hj["reason"])

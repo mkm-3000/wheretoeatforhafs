@@ -43,9 +43,12 @@ TAG = re.compile(r"<[^>]+>")
 LOCAL = re.compile(r"모현|외대|왕산|처인")
 
 
+CAFE_URL = "https://naverapihub.apigw.ntruss.com/search/v1/cafearticle"  # 네이버 카페글 검색 (지역 카페의 공휴일 영업 이야기)
+
+
 def search(client_id: str, secret: str, query: str, display: int = 100,
-           fetch: Callable[..., dict] = get_json) -> list[dict]:
-    data = fetch(URL, {"query": query, "display": display, "sort": "date"},
+           fetch: Callable[..., dict] = get_json, url: str = URL) -> list[dict]:
+    data = fetch(url, {"query": query, "display": display, "sort": "date"},
                  {"X-NCP-APIGW-API-KEY-ID": client_id, "X-NCP-APIGW-API-KEY": secret})
     return data.get("items", [])
 

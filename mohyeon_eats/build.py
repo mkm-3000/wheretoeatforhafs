@@ -306,6 +306,26 @@ def place_unmapped(records: list[dict], path: Path, report: dict | None = None, 
     return n
 
 
+def apply_holiday_sources(records: list[dict], kakao_path: Path, naver_place_path: Path) -> None:
+    """공휴일 영업 근거를 모아요: 네이버 블로그·카페글(월간 점검), 카카오맵 후기(작성일이 예년 공휴일인 방문 후기와
+    '휴무' 언급, data/kakao_holiday.json), 영업 안내(카카오맵 영업정보 문구, 직접 확인한 네이버 플레이스 안내)."""
+    kakao = json.loads(kakao_path.read_text(encoding="utf-8")) if kakao_path.exists() else {}
+    naver_notes = {}
+    if naver_place_path.exists():
+        for row in load_guide(naver_place_path):
+            if (row.get("holiday_note") or "").strip():
+                naver_notes[row["name"]] = row["holiday_note"]
+    kakao.pop("_about", None)
+    for r in records:
+        k = kakao.get(r.get("kakao_id") or "", {})
+        r["holiday_open"] = holidays_mod.merge_evidence(("블로그·카페", r.get("holiday_open_blog")),
+                                                        ("카카오 후기", {kk: v for kk, v in k.items() if kk in holidays_mod.KIND_LABELS}))
+        notes = [("카카오맵", n) for n in holidays_mod.kakao_notes(k.get("kakao_info") or {})]
+        if r["name"] in naver_notes:
+            notes.append(("네이버 플레이스", naver_notes[r["name"]]))
+        r["holiday_rule"] = holidays_mod.rules_from(notes)
+
+
 def apply_naver_place(records: list[dict], path: Path) -> int:
     """사람이 네이버 플레이스에서 직접 확인한 별점(data/naver_place.csv)을 붙입니다."""
     if not path.exists():
@@ -343,6 +363,7 @@ def main() -> list[dict]:
     apply_manual(records, ROOT / "data" / "manual_status.csv")
     place_unmapped(records, ROOT / "data" / "manual_places.csv", report, community=community, walks=walk_mod.load())
     apply_naver_place(records, ROOT / "data" / "naver_place.csv")
+    apply_holiday_sources(records, ROOT / "data" / "kakao_holiday.json", ROOT / "data" / "naver_place.csv")
     stats = assess.blog_stats(records)
     for r in records:
         r.setdefault("map_id", r.get("kakao_id"))

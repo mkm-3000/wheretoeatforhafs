@@ -72,11 +72,32 @@
 
   // 공휴일 영업 여부를 예년 후기로 판단 (holidays.py 의 judge 와 같음)
   var KIND_LABELS = { seollal: "설 연휴", chuseok: "추석 연휴", christmas: "성탄절", holiday: "공휴일" };
-  function holidayJudge(rec, kind) {
-    var label = KIND_LABELS[kind] || "공휴일", ev = (rec.holiday_open || {})[kind] || {}, op = ev.open || 0, cl = ev.closed || 0;
+  function srcText(ev, key) {  // holidays.py 의 _src_text
+    var parts = [], src = ev.src || {};
+    for (var name in src) if (src[name][key]) parts.push(name + " " + src[name][key]);
+    return parts.length > 1 ? "(" + parts.join(" · ") + ")" : (parts.length ? "(" + parts[0].split(" ")[0] + ")" : "");
+  }
+  // 공휴일 이름을 하나로 맞춰요 (holidays.py 의 canon)
+  var NAMED = { "신정": ["신정", "1월1일", "새해"], "삼일절": ["삼일절", "3·1절", "3.1절"], "노동절": ["노동절", "근로자의날"],
+    "어린이날": ["어린이날"], "부처님오신날": ["부처님오신날", "석가탄신일"], "현충일": ["현충일"], "제헌절": ["제헌절"],
+    "광복절": ["광복절"], "개천절": ["개천절"], "한글날": ["한글날"] };
+  function canon(name) {
+    var n = (name || "").replace(/ /g, "");
+    if (n.indexOf("대체") >= 0) return null;
+    for (var k in NAMED) for (var i = 0; i < NAMED[k].length; i++) if (n.indexOf(NAMED[k][i].replace(/ /g, "")) >= 0) return k;
+    return null;
+  }
+  function holidayJudge(rec, kind, name) {
+    var label = KIND_LABELS[kind] || "공휴일", rules = rec.holiday_rule || {}, c = name ? canon(name) : null;
+    var rule = (c && rules["name:" + c]) || rules[kind];
+    if (rule) {  // 가게가 직접 밝힌 영업 안내가 후기보다 우선
+      if (rule.state === "closed") return { factor: 0.3, reason: null, caution: "⚠ 영업 안내(" + rule.src + ")에 '" + rule.note + "'라고 나와 있어요" };
+      return { factor: 1, reason: "영업 안내(" + rule.src + "): " + rule.note, caution: null };
+    }
+    var ev = (rec.holiday_open || {})[kind] || {}, op = ev.open || 0, cl = ev.closed || 0;
     if (cl && cl === op) return { factor: 0.8, reason: null, caution: "⚠ 예년 " + label + " 영업 후기가 엇갈려요(영업 " + op + "건 · 휴무 " + cl + "건). 전화로 확인하세요" };
-    if (cl && cl > op) return { factor: 0.5, reason: null, caution: "⚠ 예년 " + label + "에 쉬었다는 후기가 " + cl + "건 있어요. 꼭 전화로 확인하세요" };
-    if (op) return { factor: 1, reason: "예년 " + label + "에도 영업한 후기 " + op + "건", caution: null };
+    if (cl && cl > op) return { factor: 0.5, reason: null, caution: "⚠ 예년 " + label + "에 쉬었다는 후기가 " + cl + "건" + srcText(ev, "closed") + " 있어요. 꼭 전화로 확인하세요" };
+    if (op) return { factor: 1, reason: "예년 " + label + "에도 영업한 후기 " + op + "건" + srcText(ev, "open"), caution: null };
     return { factor: 1, reason: null, caution: null };  // 예년 후기가 없으면 카드에 적지 않아요
   }
 
@@ -143,7 +164,7 @@
     if (rec.same_building_adult && rec.same_building_adult.length) cautions.push("같은 건물에 유흥주점이 있어요 (다른 업소)");
     if (rec.alcohol.level === "common") { cautions.push(rec.alcohol.label); if (opt.mode === "bab") total *= 0.9; }
     if (opt.mode === "bab" && rec.food_type === "meat") { total *= 0.85; cautions.push("밥약·동팅엔 고깃집을 잘 가지 않아요"); }
-    if (opt.holiday) { var hj = holidayJudge(rec, opt.holiday); total *= hj.factor; if (hj.reason) reasons.push(hj.reason); if (hj.caution) cautions.push(hj.caution); }
+    if (opt.holiday) { var hj = holidayJudge(rec, opt.holiday, opt.holidayName); total *= hj.factor; if (hj.reason) reasons.push(hj.reason); if (hj.caution) cautions.push(hj.caution); }
     if (opt.mode === "bab" && rec.mood && rec.mood.length) reasons.push("분위기: " + rec.mood.slice(0, 3).join(", "));
     return { score: Math.round(total * 10) / 10, eligible: true, reasons: reasons, cautions: cautions };
   }

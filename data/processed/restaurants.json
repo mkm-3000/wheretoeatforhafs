@@ -88,7 +88,7 @@
   ],
   "closed_days": "",
   "weekday_close": "20:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 1
@@ -140,6 +140,49 @@
     }
    ]
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 1,
+    "src": {
+     "블로그·카페": {
+      "open": 0,
+      "closed": 1
+     }
+    }
+   },
+   "chuseok": {
+    "open": 3,
+    "closed": 4,
+    "src": {
+     "블로그·카페": {
+      "open": 3,
+      "closed": 4
+     }
+    }
+   },
+   "christmas": {
+    "open": 4,
+    "closed": 0,
+    "src": {
+     "블로그·카페": {
+      "open": 4,
+      "closed": 0
+     }
+    }
+   },
+   "holiday": {
+    "open": 2,
+    "closed": 1,
+    "src": {
+     "블로그·카페": {
+      "open": 2,
+      "closed": 1
+     }
+    }
+   }
+  },
+  "holiday_rule": {},
   "map_id": "1338120588",
   "map_url": "https://place.map.kakao.com/1338120588",
   "meat": false,
@@ -244,7 +287,7 @@
   ],
   "closed_days": "토",
   "weekday_close": "20:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -296,6 +339,34 @@
     }
    ]
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 1,
+    "closed": 2,
+    "src": {
+     "블로그·카페": {
+      "open": 1,
+      "closed": 2
+     }
+    }
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "1616651629",
   "map_url": "https://place.map.kakao.com/1616651629",
   "meat": false,
@@ -381,7 +452,7 @@
   "rating_sources": [],
   "closed_days": "일",
   "weekday_close": "20:30",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -413,6 +484,34 @@
    "polarity_sum": 1,
    "polarity_posts": 1
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 2,
+    "closed": 0,
+    "src": {
+     "카카오 후기": {
+      "open": 2,
+      "closed": 0
+     }
+    }
+   }
+  },
+  "holiday_rule": {},
   "map_id": "10482410",
   "map_url": "https://place.map.kakao.com/10482410",
   "meat": false,
@@ -492,7 +591,7 @@
   "rating_sources": [],
   "closed_days": "일",
   "weekday_close": "24:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -524,6 +623,34 @@
    "polarity_sum": 2,
    "polarity_posts": 1
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 1,
+    "closed": 0,
+    "src": {
+     "블로그·카페": {
+      "open": 1,
+      "closed": 0
+     }
+    }
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "1071176094",
   "map_url": "https://place.map.kakao.com/1071176094",
   "meat": false,
@@ -625,7 +752,7 @@
   "rating_sources": [],
   "closed_days": "일",
   "weekday_close": "21:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -657,6 +784,34 @@
    "polarity_sum": 0,
    "polarity_posts": 0
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 1,
+    "closed": 0,
+    "src": {
+     "카카오 후기": {
+      "open": 1,
+      "closed": 0
+     }
+    }
+   }
+  },
+  "holiday_rule": {},
   "map_id": "102959137",
   "map_url": "https://place.map.kakao.com/102959137",
   "meat": false,
@@ -755,7 +910,7 @@
   ],
   "closed_days": "화일",
   "weekday_close": "19:30",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -787,6 +942,29 @@
    "polarity_sum": 6,
    "polarity_posts": 4
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "1695382520",
   "map_url": "https://place.map.kakao.com/1695382520",
   "meat": false,
@@ -864,7 +1042,7 @@
   ],
   "closed_days": "",
   "weekday_close": "21:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -916,6 +1094,29 @@
     }
    ]
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "639520805",
   "map_url": "https://place.map.kakao.com/639520805",
   "meat": false,
@@ -991,7 +1192,7 @@
   "rating_sources": [],
   "closed_days": "",
   "weekday_close": "23:50",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -1043,6 +1244,29 @@
     }
    ]
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "1104029609",
   "map_url": "https://place.map.kakao.com/1104029609",
   "meat": false,
@@ -1130,7 +1354,7 @@
   ],
   "closed_days": "",
   "weekday_close": "21:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -1162,6 +1386,34 @@
    "polarity_sum": 11,
    "polarity_posts": 12
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 1,
+    "closed": 0,
+    "src": {
+     "카카오 후기": {
+      "open": 1,
+      "closed": 0
+     }
+    }
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "938812683",
   "map_url": "https://place.map.kakao.com/938812683",
   "meat": false,
@@ -1244,7 +1496,7 @@
   "rating_sources": [],
   "closed_days": "",
   "weekday_close": "24:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -1275,6 +1527,50 @@
    "ad_posts": 0,
    "polarity_sum": 0,
    "polarity_posts": 0
+  },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {
+   "seollal": {
+    "state": "open",
+    "src": "카카오맵",
+    "note": "연중무휴"
+   },
+   "chuseok": {
+    "state": "open",
+    "src": "카카오맵",
+    "note": "연중무휴"
+   },
+   "christmas": {
+    "state": "open",
+    "src": "카카오맵",
+    "note": "연중무휴"
+   },
+   "holiday": {
+    "state": "open",
+    "src": "카카오맵",
+    "note": "연중무휴"
+   }
   },
   "map_id": "1272117891",
   "map_url": "https://place.map.kakao.com/1272117891",
@@ -1346,7 +1642,7 @@
   "rating_sources": [],
   "closed_days": "금",
   "weekday_close": "21:30",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 1,
     "closed": 0
@@ -1378,6 +1674,34 @@
    "polarity_sum": 0,
    "polarity_posts": 0
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 1,
+    "closed": 0,
+    "src": {
+     "블로그·카페": {
+      "open": 1,
+      "closed": 0
+     }
+    }
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "2079689863",
   "map_url": "https://place.map.kakao.com/2079689863",
   "meat": false,
@@ -1452,7 +1776,7 @@
   "rating_sources": [],
   "closed_days": "",
   "weekday_close": null,
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -1484,6 +1808,43 @@
    "polarity_sum": 1,
    "polarity_posts": 1
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 1,
+    "closed": 0,
+    "src": {
+     "블로그·카페": {
+      "open": 1,
+      "closed": 0
+     }
+    }
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 2,
+    "closed": 0,
+    "src": {
+     "블로그·카페": {
+      "open": 1,
+      "closed": 0
+     },
+     "카카오 후기": {
+      "open": 1,
+      "closed": 0
+     }
+    }
+   }
+  },
+  "holiday_rule": {},
   "map_id": "15395115",
   "map_url": "https://place.map.kakao.com/15395115",
   "meat": false,
@@ -1554,7 +1915,7 @@
   ],
   "closed_days": "",
   "weekday_close": "다음 날 03:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -1586,6 +1947,39 @@
    "polarity_sum": 25,
    "polarity_posts": 19
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 1,
+    "closed": 0,
+    "src": {
+     "블로그·카페": {
+      "open": 1,
+      "closed": 0
+     }
+    }
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 1,
+    "closed": 0,
+    "src": {
+     "블로그·카페": {
+      "open": 1,
+      "closed": 0
+     }
+    }
+   }
+  },
+  "holiday_rule": {},
   "map_id": "621243441",
   "map_url": "https://place.map.kakao.com/621243441",
   "meat": false,
@@ -1682,7 +2076,7 @@
   ],
   "closed_days": "",
   "weekday_close": "24:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -1733,6 +2127,55 @@
      "lon": 127.2535667
     }
    ]
+  },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 1,
+    "closed": 0,
+    "src": {
+     "블로그·카페": {
+      "open": 1,
+      "closed": 0
+     }
+    }
+   },
+   "holiday": {
+    "open": 1,
+    "closed": 0,
+    "src": {
+     "블로그·카페": {
+      "open": 1,
+      "closed": 0
+     }
+    }
+   }
+  },
+  "holiday_rule": {
+   "holiday": {
+    "state": "open",
+    "src": "카카오맵",
+    "note": "공휴일 12:00 - 24:00 정상 영업"
+   },
+   "seollal": {
+    "state": "closed",
+    "src": "카카오맵",
+    "note": "설전날·설당일·설다음날 휴무"
+   },
+   "chuseok": {
+    "state": "closed",
+    "src": "카카오맵",
+    "note": "추석전날·추석당일·추석다음날 휴무"
+   }
   },
   "map_id": "1176635396",
   "map_url": "https://place.map.kakao.com/1176635396",
@@ -1836,7 +2279,7 @@
   ],
   "closed_days": "",
   "weekday_close": "22:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -1868,6 +2311,48 @@
    "polarity_sum": 2,
    "polarity_posts": 5
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 2,
+    "closed": 0,
+    "src": {
+     "블로그·카페": {
+      "open": 2,
+      "closed": 0
+     }
+    }
+   },
+   "christmas": {
+    "open": 3,
+    "closed": 0,
+    "src": {
+     "블로그·카페": {
+      "open": 3,
+      "closed": 0
+     }
+    }
+   },
+   "holiday": {
+    "open": 6,
+    "closed": 0,
+    "src": {
+     "블로그·카페": {
+      "open": 5,
+      "closed": 0
+     },
+     "카카오 후기": {
+      "open": 1,
+      "closed": 0
+     }
+    }
+   }
+  },
+  "holiday_rule": {},
   "map_id": "18108567",
   "map_url": "https://place.map.kakao.com/18108567",
   "meat": false,
@@ -1941,7 +2426,7 @@
   "rating_sources": [],
   "closed_days": "",
   "weekday_close": "21:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -1973,6 +2458,29 @@
    "polarity_sum": 0,
    "polarity_posts": 0
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "1484815076",
   "map_url": "https://place.map.kakao.com/1484815076",
   "meat": false,
@@ -2051,7 +2559,7 @@
   ],
   "closed_days": "",
   "weekday_close": null,
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -2083,6 +2591,29 @@
    "polarity_sum": 11,
    "polarity_posts": 8
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "521315598",
   "map_url": "https://place.map.kakao.com/521315598",
   "meat": true,
@@ -2166,7 +2697,7 @@
   ],
   "closed_days": "",
   "weekday_close": null,
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 1,
     "closed": 0
@@ -2198,6 +2729,34 @@
    "polarity_sum": 4,
    "polarity_posts": 3
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 1,
+    "closed": 0,
+    "src": {
+     "블로그·카페": {
+      "open": 1,
+      "closed": 0
+     }
+    }
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "9481653",
   "map_url": "https://place.map.kakao.com/9481653",
   "meat": false,
@@ -2281,7 +2840,7 @@
   ],
   "closed_days": "",
   "weekday_close": "21:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 1,
     "closed": 2
@@ -2313,6 +2872,49 @@
    "polarity_sum": 3,
    "polarity_posts": 3
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 1,
+    "closed": 2,
+    "src": {
+     "블로그·카페": {
+      "open": 1,
+      "closed": 2
+     }
+    }
+   },
+   "chuseok": {
+    "open": 2,
+    "closed": 1,
+    "src": {
+     "블로그·카페": {
+      "open": 2,
+      "closed": 1
+     }
+    }
+   },
+   "christmas": {
+    "open": 2,
+    "closed": 2,
+    "src": {
+     "블로그·카페": {
+      "open": 2,
+      "closed": 2
+     }
+    }
+   },
+   "holiday": {
+    "open": 3,
+    "closed": 0,
+    "src": {
+     "블로그·카페": {
+      "open": 3,
+      "closed": 0
+     }
+    }
+   }
+  },
+  "holiday_rule": {},
   "map_id": "314529108",
   "map_url": "https://place.map.kakao.com/314529108",
   "meat": false,
@@ -2398,7 +3000,7 @@
   ],
   "closed_days": "일",
   "weekday_close": "20:30",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -2430,6 +3032,34 @@
    "polarity_sum": 12,
    "polarity_posts": 11
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 1,
+    "closed": 0,
+    "src": {
+     "카카오 후기": {
+      "open": 1,
+      "closed": 0
+     }
+    }
+   }
+  },
+  "holiday_rule": {},
   "map_id": "27524193",
   "map_url": "https://place.map.kakao.com/27524193",
   "meat": false,
@@ -2528,7 +3158,7 @@
   ],
   "closed_days": "",
   "weekday_close": null,
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 2,
     "closed": 5
@@ -2560,6 +3190,49 @@
    "polarity_sum": 14,
    "polarity_posts": 10
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 2,
+    "closed": 5,
+    "src": {
+     "블로그·카페": {
+      "open": 2,
+      "closed": 5
+     }
+    }
+   },
+   "chuseok": {
+    "open": 6,
+    "closed": 5,
+    "src": {
+     "블로그·카페": {
+      "open": 6,
+      "closed": 5
+     }
+    }
+   },
+   "christmas": {
+    "open": 6,
+    "closed": 0,
+    "src": {
+     "블로그·카페": {
+      "open": 6,
+      "closed": 0
+     }
+    }
+   },
+   "holiday": {
+    "open": 11,
+    "closed": 16,
+    "src": {
+     "블로그·카페": {
+      "open": 11,
+      "closed": 16
+     }
+    }
+   }
+  },
+  "holiday_rule": {},
   "map_id": "1830203327",
   "map_url": "https://place.map.kakao.com/1830203327",
   "meat": false,
@@ -2677,7 +3350,7 @@
   ],
   "closed_days": "",
   "weekday_close": "23:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -2709,6 +3382,29 @@
    "polarity_sum": 15,
    "polarity_posts": 15
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "280711596",
   "map_url": "https://place.map.kakao.com/280711596",
   "meat": false,
@@ -2787,7 +3483,7 @@
   ],
   "closed_days": "",
   "weekday_close": null,
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -2819,6 +3515,29 @@
    "polarity_sum": 5,
    "polarity_posts": 5
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "1145405679",
   "map_url": "https://place.map.kakao.com/1145405679",
   "meat": false,
@@ -2899,7 +3618,7 @@
   "rating_sources": [],
   "closed_days": "",
   "weekday_close": "24:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -2931,6 +3650,34 @@
    "polarity_sum": 0,
    "polarity_posts": 0
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 1,
+    "closed": 0,
+    "src": {
+     "카카오 후기": {
+      "open": 1,
+      "closed": 0
+     }
+    }
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "266475046",
   "map_url": "https://place.map.kakao.com/266475046",
   "meat": false,
@@ -3037,7 +3784,7 @@
   ],
   "closed_days": "일",
   "weekday_close": "22:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 1,
     "closed": 0
@@ -3069,6 +3816,49 @@
    "polarity_sum": 27,
    "polarity_posts": 19
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 1,
+    "closed": 0,
+    "src": {
+     "블로그·카페": {
+      "open": 1,
+      "closed": 0
+     }
+    }
+   },
+   "chuseok": {
+    "open": 6,
+    "closed": 1,
+    "src": {
+     "블로그·카페": {
+      "open": 6,
+      "closed": 1
+     }
+    }
+   },
+   "christmas": {
+    "open": 2,
+    "closed": 0,
+    "src": {
+     "블로그·카페": {
+      "open": 2,
+      "closed": 0
+     }
+    }
+   },
+   "holiday": {
+    "open": 4,
+    "closed": 0,
+    "src": {
+     "블로그·카페": {
+      "open": 4,
+      "closed": 0
+     }
+    }
+   }
+  },
+  "holiday_rule": {},
   "map_id": "841214258",
   "map_url": "https://place.map.kakao.com/841214258",
   "meat": false,
@@ -3144,7 +3934,7 @@
   ],
   "closed_days": "",
   "weekday_close": "24:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -3176,6 +3966,29 @@
    "polarity_sum": 5,
    "polarity_posts": 4
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "810808309",
   "map_url": "https://place.map.kakao.com/810808309",
   "meat": false,
@@ -3245,7 +4058,7 @@
   "rating_sources": [],
   "closed_days": "",
   "weekday_close": "24:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -3277,6 +4090,29 @@
    "polarity_sum": 0,
    "polarity_posts": 0
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "109299133",
   "map_url": "https://place.map.kakao.com/109299133",
   "meat": false,
@@ -3386,7 +4222,7 @@
   ],
   "closed_days": "토",
   "weekday_close": "23:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -3418,6 +4254,44 @@
    "polarity_sum": 22,
    "polarity_posts": 22
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 4,
+    "closed": 0,
+    "src": {
+     "블로그·카페": {
+      "open": 4,
+      "closed": 0
+     }
+    }
+   },
+   "christmas": {
+    "open": 4,
+    "closed": 1,
+    "src": {
+     "블로그·카페": {
+      "open": 4,
+      "closed": 1
+     }
+    }
+   },
+   "holiday": {
+    "open": 3,
+    "closed": 2,
+    "src": {
+     "블로그·카페": {
+      "open": 3,
+      "closed": 2
+     }
+    }
+   }
+  },
+  "holiday_rule": {},
   "map_id": "2105618159",
   "map_url": "https://place.map.kakao.com/2105618159",
   "meat": false,
@@ -3501,7 +4375,7 @@
   ],
   "closed_days": "일",
   "weekday_close": "23:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -3533,6 +4407,34 @@
    "polarity_sum": 22,
    "polarity_posts": 18
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 2,
+    "closed": 0,
+    "src": {
+     "블로그·카페": {
+      "open": 2,
+      "closed": 0
+     }
+    }
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "21274954",
   "map_url": "https://place.map.kakao.com/21274954",
   "meat": false,
@@ -3612,7 +4514,7 @@
   "rating_sources": [],
   "closed_days": "",
   "weekday_close": "22:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -3664,6 +4566,29 @@
     }
    ]
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "795195212",
   "map_url": "https://place.map.kakao.com/795195212",
   "meat": false,
@@ -3739,7 +4664,7 @@
   "rating_sources": [],
   "closed_days": "목",
   "weekday_close": "21:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -3791,6 +4716,29 @@
     }
    ]
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "2027899874",
   "map_url": "https://place.map.kakao.com/2027899874",
   "meat": false,
@@ -3891,7 +4839,7 @@
   ],
   "closed_days": "일",
   "weekday_close": "21:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -3923,6 +4871,34 @@
    "polarity_sum": 20,
    "polarity_posts": 20
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 1,
+    "closed": 0,
+    "src": {
+     "블로그·카페": {
+      "open": 1,
+      "closed": 0
+     }
+    }
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "944970560",
   "map_url": "https://place.map.kakao.com/944970560",
   "meat": false,
@@ -3995,7 +4971,7 @@
   "rating_sources": [],
   "closed_days": "",
   "weekday_close": "21:30",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -4027,6 +5003,29 @@
    "polarity_sum": 0,
    "polarity_posts": 0
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "1085450321",
   "map_url": "https://place.map.kakao.com/1085450321",
   "meat": false,
@@ -4105,7 +5104,7 @@
   "rating_sources": [],
   "closed_days": "월",
   "weekday_close": "21:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -4137,6 +5136,29 @@
    "polarity_sum": 0,
    "polarity_posts": 0
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "745740604",
   "map_url": "https://place.map.kakao.com/745740604",
   "meat": false,
@@ -4210,7 +5232,7 @@
   ],
   "closed_days": "일",
   "weekday_close": "20:30",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -4262,6 +5284,29 @@
     }
    ]
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "414581987",
   "map_url": "https://place.map.kakao.com/414581987",
   "meat": false,
@@ -4360,7 +5405,7 @@
   "rating_sources": [],
   "closed_days": "",
   "weekday_close": "23:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -4392,6 +5437,29 @@
    "polarity_sum": 0,
    "polarity_posts": 0
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "968193146",
   "map_url": "https://place.map.kakao.com/968193146",
   "meat": false,
@@ -4499,7 +5567,7 @@
   ],
   "closed_days": "",
   "weekday_close": "21:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -4531,6 +5599,34 @@
    "polarity_sum": 10,
    "polarity_posts": 11
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 1,
+    "closed": 2,
+    "src": {
+     "블로그·카페": {
+      "open": 1,
+      "closed": 2
+     }
+    }
+   }
+  },
+  "holiday_rule": {},
   "map_id": "475295602",
   "map_url": "https://place.map.kakao.com/475295602",
   "meat": false,
@@ -4633,7 +5729,7 @@
   ],
   "closed_days": "",
   "weekday_close": "22:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 4,
     "closed": 0
@@ -4685,6 +5781,53 @@
     }
    ]
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 5,
+    "closed": 0,
+    "src": {
+     "블로그·카페": {
+      "open": 4,
+      "closed": 0
+     },
+     "카카오 후기": {
+      "open": 1,
+      "closed": 0
+     }
+    }
+   },
+   "chuseok": {
+    "open": 8,
+    "closed": 0,
+    "src": {
+     "블로그·카페": {
+      "open": 8,
+      "closed": 0
+     }
+    }
+   },
+   "christmas": {
+    "open": 8,
+    "closed": 0,
+    "src": {
+     "블로그·카페": {
+      "open": 8,
+      "closed": 0
+     }
+    }
+   },
+   "holiday": {
+    "open": 15,
+    "closed": 2,
+    "src": {
+     "블로그·카페": {
+      "open": 15,
+      "closed": 2
+     }
+    }
+   }
+  },
+  "holiday_rule": {},
   "map_id": "1247759772",
   "map_url": "https://place.map.kakao.com/1247759772",
   "meat": false,
@@ -4781,7 +5924,7 @@
   ],
   "closed_days": "",
   "weekday_close": "22:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 1,
     "closed": 1
@@ -4813,6 +5956,49 @@
    "polarity_sum": 9,
    "polarity_posts": 7
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 1,
+    "closed": 1,
+    "src": {
+     "블로그·카페": {
+      "open": 1,
+      "closed": 1
+     }
+    }
+   },
+   "chuseok": {
+    "open": 1,
+    "closed": 0,
+    "src": {
+     "블로그·카페": {
+      "open": 1,
+      "closed": 0
+     }
+    }
+   },
+   "christmas": {
+    "open": 2,
+    "closed": 0,
+    "src": {
+     "블로그·카페": {
+      "open": 2,
+      "closed": 0
+     }
+    }
+   },
+   "holiday": {
+    "open": 1,
+    "closed": 0,
+    "src": {
+     "블로그·카페": {
+      "open": 1,
+      "closed": 0
+     }
+    }
+   }
+  },
+  "holiday_rule": {},
   "map_id": "1285676138",
   "map_url": "https://place.map.kakao.com/1285676138",
   "meat": false,
@@ -4902,7 +6088,7 @@
   ],
   "closed_days": "일",
   "weekday_close": "23:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -4934,6 +6120,29 @@
    "polarity_sum": 4,
    "polarity_posts": 3
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "1166203852",
   "map_url": "https://place.map.kakao.com/1166203852",
   "meat": false,
@@ -5008,7 +6217,7 @@
   "rating_sources": [],
   "closed_days": "",
   "weekday_close": "21:15",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -5040,6 +6249,29 @@
    "polarity_sum": 0,
    "polarity_posts": 0
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "97665736",
   "map_url": "https://place.map.kakao.com/97665736",
   "meat": false,
@@ -5124,7 +6356,7 @@
   ],
   "closed_days": "",
   "weekday_close": "23:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -5175,6 +6407,29 @@
     }
    ]
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "927011013",
   "map_url": "https://place.map.kakao.com/927011013",
   "meat": false,
@@ -5277,7 +6532,7 @@
   ],
   "closed_days": "일",
   "weekday_close": "22:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -5309,6 +6564,34 @@
    "polarity_sum": 28,
    "polarity_posts": 26
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 1,
+    "closed": 0,
+    "src": {
+     "블로그·카페": {
+      "open": 1,
+      "closed": 0
+     }
+    }
+   }
+  },
+  "holiday_rule": {},
   "map_id": "1827961879",
   "map_url": "https://place.map.kakao.com/1827961879",
   "meat": false,
@@ -5414,7 +6697,7 @@
   ],
   "closed_days": "일",
   "weekday_close": "19:30",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -5465,6 +6748,60 @@
      "lon": 127.2490781
     }
    ]
+  },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {
+   "name:신정": {
+    "state": "closed",
+    "src": "카카오맵",
+    "note": "신정 휴무"
+   },
+   "seollal": {
+    "state": "closed",
+    "src": "카카오맵",
+    "note": "설전날·설당일·설다음날 휴무"
+   },
+   "name:어린이날": {
+    "state": "closed",
+    "src": "카카오맵",
+    "note": "어린이날 휴무"
+   },
+   "chuseok": {
+    "state": "closed",
+    "src": "카카오맵",
+    "note": "추석전날·추석당일·추석다음날 휴무"
+   },
+   "name:개천절": {
+    "state": "closed",
+    "src": "카카오맵",
+    "note": "개천절 휴무"
+   },
+   "christmas": {
+    "state": "closed",
+    "src": "카카오맵",
+    "note": "성탄절 휴무"
+   }
   },
   "map_id": "17465219",
   "map_url": "https://place.map.kakao.com/17465219",
@@ -5572,7 +6909,7 @@
   ],
   "closed_days": "",
   "weekday_close": "22:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -5604,6 +6941,34 @@
    "polarity_sum": 31,
    "polarity_posts": 25
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 1,
+    "closed": 0,
+    "src": {
+     "블로그·카페": {
+      "open": 1,
+      "closed": 0
+     }
+    }
+   }
+  },
+  "holiday_rule": {},
   "map_id": "1518575461",
   "map_url": "https://place.map.kakao.com/1518575461",
   "meat": true,
@@ -5683,7 +7048,7 @@
   "rating_sources": [],
   "closed_days": "",
   "weekday_close": "22:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -5714,6 +7079,55 @@
    "ad_posts": 0,
    "polarity_sum": 0,
    "polarity_posts": 0
+  },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 1,
+    "closed": 0,
+    "src": {
+     "카카오 후기": {
+      "open": 1,
+      "closed": 0
+     }
+    }
+   }
+  },
+  "holiday_rule": {
+   "seollal": {
+    "state": "open",
+    "src": "카카오맵",
+    "note": "연중무휴"
+   },
+   "chuseok": {
+    "state": "open",
+    "src": "카카오맵",
+    "note": "연중무휴"
+   },
+   "christmas": {
+    "state": "open",
+    "src": "카카오맵",
+    "note": "연중무휴"
+   },
+   "holiday": {
+    "state": "open",
+    "src": "카카오맵",
+    "note": "연중무휴"
+   }
   },
   "map_id": "12088529",
   "map_url": "https://place.map.kakao.com/12088529",
@@ -5790,7 +7204,7 @@
   ],
   "closed_days": "",
   "weekday_close": "22:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 1,
     "closed": 0
@@ -5822,6 +7236,49 @@
    "polarity_sum": 44,
    "polarity_posts": 35
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 1,
+    "closed": 0,
+    "src": {
+     "블로그·카페": {
+      "open": 1,
+      "closed": 0
+     }
+    }
+   },
+   "chuseok": {
+    "open": 6,
+    "closed": 1,
+    "src": {
+     "블로그·카페": {
+      "open": 6,
+      "closed": 1
+     }
+    }
+   },
+   "christmas": {
+    "open": 3,
+    "closed": 0,
+    "src": {
+     "블로그·카페": {
+      "open": 3,
+      "closed": 0
+     }
+    }
+   },
+   "holiday": {
+    "open": 2,
+    "closed": 1,
+    "src": {
+     "블로그·카페": {
+      "open": 2,
+      "closed": 1
+     }
+    }
+   }
+  },
+  "holiday_rule": {},
   "map_id": "491622311",
   "map_url": "https://place.map.kakao.com/491622311",
   "meat": false,
@@ -5924,7 +7381,7 @@
   ],
   "closed_days": "일",
   "weekday_close": "23:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 2,
     "closed": 1
@@ -5956,6 +7413,49 @@
    "polarity_sum": 95,
    "polarity_posts": 86
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 2,
+    "closed": 1,
+    "src": {
+     "블로그·카페": {
+      "open": 2,
+      "closed": 1
+     }
+    }
+   },
+   "chuseok": {
+    "open": 5,
+    "closed": 2,
+    "src": {
+     "블로그·카페": {
+      "open": 5,
+      "closed": 2
+     }
+    }
+   },
+   "christmas": {
+    "open": 11,
+    "closed": 0,
+    "src": {
+     "블로그·카페": {
+      "open": 11,
+      "closed": 0
+     }
+    }
+   },
+   "holiday": {
+    "open": 15,
+    "closed": 6,
+    "src": {
+     "블로그·카페": {
+      "open": 15,
+      "closed": 6
+     }
+    }
+   }
+  },
+  "holiday_rule": {},
   "map_id": "674463905",
   "map_url": "https://place.map.kakao.com/674463905",
   "meat": false,
@@ -6035,7 +7535,7 @@
   "rating_sources": [],
   "closed_days": "일",
   "weekday_close": "21:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -6067,6 +7567,29 @@
    "polarity_sum": 0,
    "polarity_posts": 0
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "647795724",
   "map_url": "https://place.map.kakao.com/647795724",
   "meat": false,
@@ -6141,7 +7664,7 @@
   "rating_sources": [],
   "closed_days": "",
   "weekday_close": "다음 날 03:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -6173,6 +7696,29 @@
    "polarity_sum": 3,
    "polarity_posts": 2
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "1677387588",
   "map_url": "https://place.map.kakao.com/1677387588",
   "meat": false,
@@ -6274,7 +7820,7 @@
   ],
   "closed_days": "토",
   "weekday_close": "19:30",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -6313,6 +7859,39 @@
     "address": "경기도 용인시 처인구 모현읍 외대로 20, 지층 경기도 용인시 처인구 모현읍 왕산리 945-3 지층"
    }
   ],
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 2,
+    "closed": 0,
+    "src": {
+     "블로그·카페": {
+      "open": 2,
+      "closed": 0
+     }
+    }
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 2,
+    "src": {
+     "블로그·카페": {
+      "open": 0,
+      "closed": 2
+     }
+    }
+   }
+  },
+  "holiday_rule": {},
   "map_id": "1245898045",
   "map_url": "https://place.map.kakao.com/1245898045",
   "meat": false,
@@ -6394,7 +7973,7 @@
   "rating_sources": [],
   "closed_days": "일",
   "weekday_close": "20:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -6433,6 +8012,29 @@
     "address": "경기도 용인시 처인구 모현읍 외대로 20, 지층 경기도 용인시 처인구 모현읍 왕산리 945-3 지층"
    }
   ],
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "248506532",
   "map_url": "https://place.map.kakao.com/248506532",
   "meat": false,
@@ -6509,7 +8111,7 @@
   ],
   "closed_days": "",
   "weekday_close": "11:50",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 6,
     "closed": 9
@@ -6541,6 +8143,49 @@
    "polarity_sum": 48,
    "polarity_posts": 40
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 6,
+    "closed": 9,
+    "src": {
+     "블로그·카페": {
+      "open": 6,
+      "closed": 9
+     }
+    }
+   },
+   "chuseok": {
+    "open": 28,
+    "closed": 6,
+    "src": {
+     "블로그·카페": {
+      "open": 28,
+      "closed": 6
+     }
+    }
+   },
+   "christmas": {
+    "open": 11,
+    "closed": 1,
+    "src": {
+     "블로그·카페": {
+      "open": 11,
+      "closed": 1
+     }
+    }
+   },
+   "holiday": {
+    "open": 30,
+    "closed": 5,
+    "src": {
+     "블로그·카페": {
+      "open": 30,
+      "closed": 5
+     }
+    }
+   }
+  },
+  "holiday_rule": {},
   "map_id": "134700958",
   "map_url": "https://place.map.kakao.com/134700958",
   "meat": false,
@@ -6643,7 +8288,7 @@
   "rating_sources": [],
   "closed_days": "",
   "weekday_close": "23:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -6675,6 +8320,29 @@
    "polarity_sum": 0,
    "polarity_posts": 0
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "1952523446",
   "map_url": "https://place.map.kakao.com/1952523446",
   "meat": false,
@@ -6760,7 +8428,7 @@
   ],
   "closed_days": "",
   "weekday_close": "24:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -6792,6 +8460,29 @@
    "polarity_sum": 4,
    "polarity_posts": 3
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "389741177",
   "map_url": "https://place.map.kakao.com/389741177",
   "meat": true,
@@ -6864,7 +8555,7 @@
   "rating_sources": [],
   "closed_days": "일",
   "weekday_close": "21:30",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -6896,6 +8587,29 @@
    "polarity_sum": 1,
    "polarity_posts": 1
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "674424260",
   "map_url": "https://place.map.kakao.com/674424260",
   "meat": true,
@@ -6996,7 +8710,7 @@
   "rating_sources": [],
   "closed_days": "",
   "weekday_close": "다음 날 01:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -7028,6 +8742,34 @@
    "polarity_sum": 0,
    "polarity_posts": 0
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 1,
+    "closed": 0,
+    "src": {
+     "카카오 후기": {
+      "open": 1,
+      "closed": 0
+     }
+    }
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "194667477",
   "map_url": "https://place.map.kakao.com/194667477",
   "meat": false,
@@ -7113,7 +8855,7 @@
   ],
   "closed_days": "",
   "weekday_close": "24:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -7145,6 +8887,34 @@
    "polarity_sum": 12,
    "polarity_posts": 11
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 1,
+    "closed": 0,
+    "src": {
+     "카카오 후기": {
+      "open": 1,
+      "closed": 0
+     }
+    }
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "2128693370",
   "map_url": "https://place.map.kakao.com/2128693370",
   "meat": false,
@@ -7227,7 +8997,7 @@
   ],
   "closed_days": "",
   "weekday_close": "20:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -7259,6 +9029,34 @@
    "polarity_sum": 12,
    "polarity_posts": 8
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 1,
+    "closed": 0,
+    "src": {
+     "카카오 후기": {
+      "open": 1,
+      "closed": 0
+     }
+    }
+   }
+  },
+  "holiday_rule": {},
   "map_id": "597168241",
   "map_url": "https://place.map.kakao.com/597168241",
   "meat": false,
@@ -7366,7 +9164,7 @@
   ],
   "closed_days": "",
   "weekday_close": "다음 날 01:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -7398,6 +9196,34 @@
    "polarity_sum": 26,
    "polarity_posts": 23
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 1,
+    "closed": 0,
+    "src": {
+     "블로그·카페": {
+      "open": 1,
+      "closed": 0
+     }
+    }
+   }
+  },
+  "holiday_rule": {},
   "map_id": "190933309",
   "map_url": "https://place.map.kakao.com/190933309",
   "meat": false,
@@ -7474,7 +9300,7 @@
   "rating_sources": [],
   "closed_days": "일",
   "weekday_close": "21:30",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -7506,6 +9332,29 @@
    "polarity_sum": 0,
    "polarity_posts": 0
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "1812563143",
   "map_url": "https://place.map.kakao.com/1812563143",
   "meat": false,
@@ -7579,7 +9428,7 @@
   ],
   "closed_days": "",
   "weekday_close": "21:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -7611,6 +9460,29 @@
    "polarity_sum": 20,
    "polarity_posts": 16
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "814055467",
   "map_url": "https://place.map.kakao.com/814055467",
   "meat": false,
@@ -7687,7 +9559,7 @@
   "rating_sources": [],
   "closed_days": "",
   "weekday_close": "다음 날 03:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -7719,6 +9591,29 @@
    "polarity_sum": 1,
    "polarity_posts": 1
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "1064448282",
   "map_url": "https://place.map.kakao.com/1064448282",
   "meat": false,
@@ -7800,7 +9695,7 @@
   "rating_sources": [],
   "closed_days": "",
   "weekday_close": "21:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -7832,6 +9727,29 @@
    "polarity_sum": 0,
    "polarity_posts": 0
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "52359577",
   "map_url": "https://place.map.kakao.com/52359577",
   "meat": false,
@@ -7936,7 +9854,7 @@
   ],
   "closed_days": "토",
   "weekday_close": "22:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 1
@@ -7968,6 +9886,44 @@
    "polarity_sum": 15,
    "polarity_posts": 14
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 1,
+    "src": {
+     "블로그·카페": {
+      "open": 0,
+      "closed": 1
+     }
+    }
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 1,
+    "src": {
+     "블로그·카페": {
+      "open": 0,
+      "closed": 1
+     }
+    }
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 1,
+    "src": {
+     "블로그·카페": {
+      "open": 0,
+      "closed": 1
+     }
+    }
+   }
+  },
+  "holiday_rule": {},
   "map_id": "955455327",
   "map_url": "https://place.map.kakao.com/955455327",
   "meat": true,
@@ -8043,7 +9999,7 @@
   "rating_sources": [],
   "closed_days": "일",
   "weekday_close": "21:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -8075,6 +10031,39 @@
    "polarity_sum": 0,
    "polarity_posts": 2
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 1,
+    "closed": 0,
+    "src": {
+     "카카오 후기": {
+      "open": 1,
+      "closed": 0
+     }
+    }
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 1,
+    "src": {
+     "블로그·카페": {
+      "open": 0,
+      "closed": 1
+     }
+    }
+   }
+  },
+  "holiday_rule": {},
   "map_id": "848203042",
   "map_url": "https://place.map.kakao.com/848203042",
   "meat": false,
@@ -8157,7 +10146,7 @@
   ],
   "closed_days": "",
   "weekday_close": "19:30",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -8189,6 +10178,29 @@
    "polarity_sum": 5,
    "polarity_posts": 4
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "76043449",
   "map_url": "https://place.map.kakao.com/76043449",
   "meat": false,
@@ -8268,7 +10280,7 @@
   "rating_sources": [],
   "closed_days": "토",
   "weekday_close": "19:10",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -8320,6 +10332,29 @@
     }
    ]
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "25133662",
   "map_url": "https://place.map.kakao.com/25133662",
   "meat": false,
@@ -8393,7 +10428,7 @@
   "rating_sources": [],
   "closed_days": "",
   "weekday_close": "21:55",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -8425,6 +10460,29 @@
    "polarity_sum": 0,
    "polarity_posts": 0
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "885835451",
   "map_url": "https://place.map.kakao.com/885835451",
   "meat": false,
@@ -8528,7 +10586,7 @@
   ],
   "closed_days": "화",
   "weekday_close": "21:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -8560,6 +10618,34 @@
    "polarity_sum": 18,
    "polarity_posts": 15
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 1,
+    "closed": 0,
+    "src": {
+     "카카오 후기": {
+      "open": 1,
+      "closed": 0
+     }
+    }
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "1841999263",
   "map_url": "https://place.map.kakao.com/1841999263",
   "meat": false,
@@ -8647,7 +10733,7 @@
   "rating_sources": [],
   "closed_days": "",
   "weekday_close": "21:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -8679,6 +10765,34 @@
    "polarity_sum": 0,
    "polarity_posts": 0
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 1,
+    "closed": 0,
+    "src": {
+     "카카오 후기": {
+      "open": 1,
+      "closed": 0
+     }
+    }
+   }
+  },
+  "holiday_rule": {},
   "map_id": "611223485",
   "map_url": "https://place.map.kakao.com/611223485",
   "meat": false,
@@ -8761,7 +10875,7 @@
   ],
   "closed_days": "",
   "weekday_close": "23:30",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -8793,6 +10907,34 @@
    "polarity_sum": 5,
    "polarity_posts": 5
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 1,
+    "closed": 0,
+    "src": {
+     "카카오 후기": {
+      "open": 1,
+      "closed": 0
+     }
+    }
+   }
+  },
+  "holiday_rule": {},
   "map_id": "1597675461",
   "map_url": "https://place.map.kakao.com/1597675461",
   "meat": false,
@@ -8876,7 +11018,7 @@
   ],
   "closed_days": "일",
   "weekday_close": "22:30",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -8928,6 +11070,29 @@
     }
    ]
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "9497718",
   "map_url": "https://place.map.kakao.com/9497718",
   "meat": false,
@@ -9027,7 +11192,7 @@
   ],
   "closed_days": "",
   "weekday_close": "20:30",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -9079,6 +11244,38 @@
     }
    ]
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 2,
+    "closed": 0,
+    "src": {
+     "블로그·카페": {
+      "open": 1,
+      "closed": 0
+     },
+     "카카오 후기": {
+      "open": 1,
+      "closed": 0
+     }
+    }
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "134644364",
   "map_url": "https://place.map.kakao.com/134644364",
   "meat": false,
@@ -9162,7 +11359,7 @@
   ],
   "closed_days": "화",
   "weekday_close": "23:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -9194,6 +11391,29 @@
    "polarity_sum": 4,
    "polarity_posts": 5
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "1802381888",
   "map_url": "https://place.map.kakao.com/1802381888",
   "meat": false,
@@ -9270,7 +11490,7 @@
   ],
   "closed_days": "",
   "weekday_close": "21:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -9302,6 +11522,29 @@
    "polarity_sum": 4,
    "polarity_posts": 4
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "953201626",
   "map_url": "https://place.map.kakao.com/953201626",
   "meat": false,
@@ -9371,7 +11614,7 @@
   "rating_sources": [],
   "closed_days": "월",
   "weekday_close": "21:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -9403,6 +11646,29 @@
    "polarity_sum": 0,
    "polarity_posts": 0
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "596856174",
   "map_url": "https://place.map.kakao.com/596856174",
   "meat": false,
@@ -9479,7 +11745,7 @@
   "rating_sources": [],
   "closed_days": "",
   "weekday_close": "20:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -9511,6 +11777,34 @@
    "polarity_sum": 1,
    "polarity_posts": 1
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 1,
+    "closed": 0,
+    "src": {
+     "카카오 후기": {
+      "open": 1,
+      "closed": 0
+     }
+    }
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "223510238",
   "map_url": "https://place.map.kakao.com/223510238",
   "meat": false,
@@ -9619,7 +11913,7 @@
   ],
   "closed_days": "일",
   "weekday_close": "14:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -9651,6 +11945,34 @@
    "polarity_sum": 36,
    "polarity_posts": 33
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 1,
+    "closed": 0,
+    "src": {
+     "카카오 후기": {
+      "open": 1,
+      "closed": 0
+     }
+    }
+   }
+  },
+  "holiday_rule": {},
   "map_id": "342894989",
   "map_url": "https://place.map.kakao.com/342894989",
   "meat": false,
@@ -9764,7 +12086,7 @@
   ],
   "closed_days": "월",
   "weekday_close": "22:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 1,
     "closed": 0
@@ -9796,6 +12118,44 @@
    "polarity_sum": 35,
    "polarity_posts": 30
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 1,
+    "closed": 0,
+    "src": {
+     "블로그·카페": {
+      "open": 1,
+      "closed": 0
+     }
+    }
+   },
+   "chuseok": {
+    "open": 1,
+    "closed": 1,
+    "src": {
+     "블로그·카페": {
+      "open": 1,
+      "closed": 1
+     }
+    }
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 1,
+    "closed": 0,
+    "src": {
+     "카카오 후기": {
+      "open": 1,
+      "closed": 0
+     }
+    }
+   }
+  },
+  "holiday_rule": {},
   "map_id": "14102480",
   "map_url": "https://place.map.kakao.com/14102480",
   "meat": false,
@@ -9874,7 +12234,7 @@
   ],
   "closed_days": "토일",
   "weekday_close": "14:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -9925,6 +12285,45 @@
      "lon": 127.2617379
     }
    ]
+  },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 1,
+    "closed": 0,
+    "src": {
+     "블로그·카페": {
+      "open": 1,
+      "closed": 0
+     }
+    }
+   },
+   "christmas": {
+    "open": 4,
+    "closed": 1,
+    "src": {
+     "블로그·카페": {
+      "open": 4,
+      "closed": 1
+     }
+    }
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {
+   "holiday": {
+    "state": "closed",
+    "src": "카카오맵",
+    "note": "공휴일 휴무"
+   }
   },
   "map_id": "1988877449",
   "map_url": "https://place.map.kakao.com/1988877449",
@@ -10030,7 +12429,7 @@
   ],
   "closed_days": "일",
   "weekday_close": "24:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -10062,6 +12461,29 @@
    "polarity_sum": 17,
    "polarity_posts": 12
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "260728463",
   "map_url": "https://place.map.kakao.com/260728463",
   "meat": false,
@@ -10171,7 +12593,7 @@
   ],
   "closed_days": "",
   "weekday_close": "21:30",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -10203,6 +12625,39 @@
    "polarity_sum": 12,
    "polarity_posts": 9
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 1,
+    "closed": 0,
+    "src": {
+     "카카오 후기": {
+      "open": 1,
+      "closed": 0
+     }
+    }
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 1,
+    "closed": 0,
+    "src": {
+     "블로그·카페": {
+      "open": 1,
+      "closed": 0
+     }
+    }
+   }
+  },
+  "holiday_rule": {},
   "map_id": "9775541",
   "map_url": "https://place.map.kakao.com/9775541",
   "meat": true,
@@ -10280,7 +12735,7 @@
   ],
   "closed_days": "",
   "weekday_close": "19:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -10332,6 +12787,29 @@
     }
    ]
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "27503992",
   "map_url": "https://place.map.kakao.com/27503992",
   "meat": false,
@@ -10422,7 +12900,7 @@
   "rating_sources": [],
   "closed_days": "화",
   "weekday_close": "22:30",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -10454,6 +12932,39 @@
    "polarity_sum": 1,
    "polarity_posts": 1
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 1,
+    "closed": 0,
+    "src": {
+     "카카오 후기": {
+      "open": 1,
+      "closed": 0
+     }
+    }
+   },
+   "christmas": {
+    "open": 1,
+    "closed": 0,
+    "src": {
+     "블로그·카페": {
+      "open": 1,
+      "closed": 0
+     }
+    }
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "1561167153",
   "map_url": "https://place.map.kakao.com/1561167153",
   "meat": false,
@@ -10533,7 +13044,7 @@
   ],
   "closed_days": "",
   "weekday_close": "22:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -10585,6 +13096,39 @@
     }
    ]
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 1,
+    "closed": 0,
+    "src": {
+     "카카오 후기": {
+      "open": 1,
+      "closed": 0
+     }
+    }
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 3,
+    "closed": 0,
+    "src": {
+     "카카오 후기": {
+      "open": 3,
+      "closed": 0
+     }
+    }
+   }
+  },
+  "holiday_rule": {},
   "map_id": "1238827026",
   "map_url": "https://place.map.kakao.com/1238827026",
   "meat": false,
@@ -10685,7 +13229,7 @@
   ],
   "closed_days": "",
   "weekday_close": "22:00",
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 10,
     "closed": 2
@@ -10737,6 +13281,49 @@
     }
    ]
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 10,
+    "closed": 2,
+    "src": {
+     "블로그·카페": {
+      "open": 10,
+      "closed": 2
+     }
+    }
+   },
+   "chuseok": {
+    "open": 14,
+    "closed": 3,
+    "src": {
+     "블로그·카페": {
+      "open": 14,
+      "closed": 3
+     }
+    }
+   },
+   "christmas": {
+    "open": 16,
+    "closed": 0,
+    "src": {
+     "블로그·카페": {
+      "open": 16,
+      "closed": 0
+     }
+    }
+   },
+   "holiday": {
+    "open": 17,
+    "closed": 10,
+    "src": {
+     "블로그·카페": {
+      "open": 17,
+      "closed": 10
+     }
+    }
+   }
+  },
+  "holiday_rule": {},
   "map_id": "2106632463",
   "map_url": "https://place.map.kakao.com/2106632463",
   "meat": false,
@@ -10839,7 +13426,7 @@
   "rating_sources": [],
   "closed_days": "",
   "weekday_close": null,
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -10871,6 +13458,29 @@
    "polarity_sum": 0,
    "polarity_posts": 0
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": "1373141739",
   "map_url": "https://place.map.kakao.com/1373141739",
   "meat": false,
@@ -10937,6 +13547,8 @@
    "source": "제보",
    "note": "저장소 관리자(mkm-3000)가 폐업을 직접 확인해 알려 줌"
   },
+  "holiday_open": {},
+  "holiday_rule": {},
   "map_id": null,
   "map_url": null,
   "meat": true,
@@ -10993,6 +13605,8 @@
    "polarity_sum": 0,
    "polarity_posts": 0
   },
+  "holiday_open": {},
+  "holiday_rule": {},
   "map_id": null,
   "map_url": null,
   "meat": true,
@@ -11035,7 +13649,7 @@
    "method": "정보 없음",
    "band": "가격 정보 부족"
   },
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -11068,6 +13682,39 @@
    "polarity_posts": 2
   },
   "last_blog": "2026-11-11",
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 1,
+    "closed": 0,
+    "src": {
+     "블로그·카페": {
+      "open": 1,
+      "closed": 0
+     }
+    }
+   },
+   "holiday": {
+    "open": 2,
+    "closed": 1,
+    "src": {
+     "블로그·카페": {
+      "open": 2,
+      "closed": 1
+     }
+    }
+   }
+  },
+  "holiday_rule": {},
   "map_id": null,
   "map_url": null,
   "meat": false,
@@ -11110,7 +13757,7 @@
    "method": "정보 없음",
    "band": "가격 정보 부족"
   },
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -11142,6 +13789,34 @@
    "polarity_sum": 0,
    "polarity_posts": 0
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 1,
+    "src": {
+     "블로그·카페": {
+      "open": 0,
+      "closed": 1
+     }
+    }
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": null,
   "map_url": null,
   "meat": false,
@@ -11184,7 +13859,7 @@
    "method": "정보 없음",
    "band": "가격 정보 부족"
   },
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -11217,6 +13892,29 @@
    "polarity_posts": 1
   },
   "last_blog": "2022-10-26",
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": null,
   "map_url": null,
   "meat": false,
@@ -11294,6 +13992,8 @@
     }
    ]
   },
+  "holiday_open": {},
+  "holiday_rule": {},
   "map_id": null,
   "map_url": null,
   "meat": false,
@@ -11352,6 +14052,8 @@
    "polarity_sum": 0,
    "polarity_posts": 0
   },
+  "holiday_open": {},
+  "holiday_rule": {},
   "map_id": null,
   "map_url": null,
   "meat": false,
@@ -11408,6 +14110,8 @@
    "polarity_sum": 0,
    "polarity_posts": 0
   },
+  "holiday_open": {},
+  "holiday_rule": {},
   "map_id": null,
   "map_url": null,
   "meat": false,
@@ -11464,6 +14168,8 @@
    "polarity_sum": 0,
    "polarity_posts": 0
   },
+  "holiday_open": {},
+  "holiday_rule": {},
   "map_id": null,
   "map_url": null,
   "meat": false,
@@ -11541,6 +14247,8 @@
     }
    ]
   },
+  "holiday_open": {},
+  "holiday_rule": {},
   "map_id": null,
   "map_url": null,
   "meat": false,
@@ -11583,7 +14291,7 @@
    "method": "정보 없음",
    "band": "가격 정보 부족"
   },
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -11619,6 +14327,34 @@
   "mentions": {
    "closed": 1
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 1,
+    "src": {
+     "블로그·카페": {
+      "open": 0,
+      "closed": 1
+     }
+    }
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": null,
   "map_url": null,
   "meat": false,
@@ -11663,7 +14399,7 @@
    "method": "정보 없음",
    "band": "가격 정보 부족"
   },
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -11695,6 +14431,29 @@
    "polarity_sum": 0,
    "polarity_posts": 0
   },
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "map_id": null,
   "map_url": null,
   "meat": false,
@@ -11752,6 +14511,8 @@
    "polarity_posts": 1
   },
   "last_blog": "2025-08-01",
+  "holiday_open": {},
+  "holiday_rule": {},
   "map_id": null,
   "map_url": null,
   "meat": false,
@@ -11808,6 +14569,8 @@
    "polarity_sum": 0,
    "polarity_posts": 0
   },
+  "holiday_open": {},
+  "holiday_rule": {},
   "map_id": null,
   "map_url": null,
   "meat": true,
@@ -11865,6 +14628,8 @@
    "polarity_posts": 1
   },
   "last_blog": "2026-11-15",
+  "holiday_open": {},
+  "holiday_rule": {},
   "map_id": null,
   "map_url": null,
   "meat": false,
@@ -11907,7 +14672,7 @@
    "method": "정보 없음",
    "band": "가격 정보 부족"
   },
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 5,
     "closed": 2
@@ -11940,6 +14705,49 @@
    "polarity_posts": 11
   },
   "last_blog": "2026-12-14",
+  "holiday_open": {
+   "seollal": {
+    "open": 5,
+    "closed": 2,
+    "src": {
+     "블로그·카페": {
+      "open": 5,
+      "closed": 2
+     }
+    }
+   },
+   "chuseok": {
+    "open": 11,
+    "closed": 3,
+    "src": {
+     "블로그·카페": {
+      "open": 11,
+      "closed": 3
+     }
+    }
+   },
+   "christmas": {
+    "open": 8,
+    "closed": 1,
+    "src": {
+     "블로그·카페": {
+      "open": 8,
+      "closed": 1
+     }
+    }
+   },
+   "holiday": {
+    "open": 7,
+    "closed": 16,
+    "src": {
+     "블로그·카페": {
+      "open": 7,
+      "closed": 16
+     }
+    }
+   }
+  },
+  "holiday_rule": {},
   "map_id": null,
   "map_url": null,
   "meat": false,
@@ -11998,6 +14806,8 @@
    "polarity_posts": 4
   },
   "last_blog": "2026-10-13",
+  "holiday_open": {},
+  "holiday_rule": {},
   "map_id": null,
   "map_url": null,
   "meat": false,
@@ -12019,7 +14829,7 @@
    "section": "고깃집",
    "note": "삼겹살, 밑반찬이 매우 맛있으며 가성비는 적당하다."
   },
-  "holiday_open": {
+  "holiday_open_blog": {
    "seollal": {
     "open": 0,
     "closed": 0
@@ -12117,6 +14927,29 @@
   "location_source": "인허가 주소를 카카오맵 주소 검색으로 좌표 변환 (2026-12-12)",
   "map_id": "n70f1bc1d73",
   "map_url": "https://map.naver.com/p/search/%ED%98%B8%EA%B0%80%EA%B7%B8%EB%A6%B4%20%EB%AA%A8%ED%98%84",
+  "holiday_open": {
+   "seollal": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "chuseok": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "christmas": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   },
+   "holiday": {
+    "open": 0,
+    "closed": 0,
+    "src": {}
+   }
+  },
+  "holiday_rule": {},
   "meat": true,
   "food_type": "meat",
   "mood": []
@@ -12167,6 +15000,8 @@
    "polarity_sum": 0,
    "polarity_posts": 0
   },
+  "holiday_open": {},
+  "holiday_rule": {},
   "map_id": null,
   "map_url": null,
   "meat": false,

@@ -201,6 +201,23 @@ class AssessTest(unittest.TestCase):
         self.assertFalse(any("추석" in c for c in unknown["cautions"] + unknown["reasons"]))
         self.assertTrue(len(holidays.load()) >= 20)
 
+    def test_holiday_rules_from_notices(self):
+        from mohyeon_eats import holidays
+        notes = holidays.kakao_notes({"off": "매주 일요일, 1월1일, 설전날, 설당일, 설다음날, 어린이날, 성탄절",
+                                      "holiday_hours": "공휴일 12:00 ~ 24:00"})
+        rules = holidays.rules_from([("카카오맵", n) for n in notes] + [("네이버 플레이스", "추석 당일 휴무")])
+        self.assertEqual(rules["seollal"]["state"], "closed")
+        self.assertEqual(rules["seollal"]["note"], "설전날·설당일·설다음날 휴무")
+        self.assertEqual(rules["holiday"]["state"], "open")
+        self.assertEqual(rules["chuseok"]["src"], "네이버 플레이스")
+        r = {**_rec(), "holiday_rule": rules}
+        base = assess.score(_rec(), 6, "금", "18:00")["score"]
+        kids = assess.score(r, 6, "금", "18:00", holiday="holiday", holiday_name="어린이날")
+        self.assertLess(kids["score"], base * 0.4)  # 어린이날은 휴무 목록에 있어요
+        other = assess.score(r, 6, "금", "18:00", holiday="holiday", holiday_name="한글날")
+        self.assertIn("영업 안내(카카오맵): 공휴일 12:00 - 24:00 정상 영업", other["reasons"])
+        self.assertEqual(holidays.parse_note("월요일 휴무, 공휴일 정상영업"), {"holiday": "open"})
+
     def test_lunch_price(self):
         r = _rec(category="육류,고기", menu="냉동삼겹살=11000;점심메뉴-숯불돼지불백=9000")
         self.assertEqual(assess.estimate_for(r, 2, "12:00"), 10000)
@@ -454,7 +471,7 @@ class WebParityTest(unittest.TestCase):
             "const t=fs.readFileSync(process.argv[2],'utf8');const D=JSON.parse(t.slice(t.indexOf('=')+1).replace(/;\\s*$/,''));"
             "console.log(JSON.stringify(D.restaurants.filter(r=>r.kakao_id).map(r=>[r.kakao_id,S.score(r,"
             "{people:6,day:'토',start:'19:00',duration:120,budget:0},D.weights).score,S.meatPriority(r),"
-            "S.score(r,{people:2,day:'금',start:'12:00',duration:90,budget:12000,mode:'bab',holiday:'seollal'},D.weights).score])))"
+            "S.score(r,{people:2,day:'금',start:'12:00',duration:90,budget:12000,mode:'bab',holiday:'holiday',holidayName:'어린이날'},D.weights).score])))"
         )
         out = subprocess.run(["node", "-e", script, str(root / "docs" / "score.js"), str(root / "docs" / "data.js")],
                              capture_output=True, text=True, check=True).stdout
@@ -465,7 +482,7 @@ class WebParityTest(unittest.TestCase):
                 py = assess.score(r, 6, "토", "19:00", 120)["score"]
                 self.assertAlmostEqual(py, js[r["kakao_id"]][0], delta=0.11, msg=r["name"])
                 self.assertEqual(assess.meat_priority(r), js[r["kakao_id"]][1], msg=r["name"])
-                pb = assess.score(r, 2, "금", "12:00", 90, 12000, mode="bab", holiday="seollal")["score"]
+                pb = assess.score(r, 2, "금", "12:00", 90, 12000, mode="bab", holiday="holiday", holiday_name="어린이날")["score"]
                 self.assertAlmostEqual(pb, js[r["kakao_id"]][2], delta=0.11, msg=r["name"] + " (밥약)")
 
 

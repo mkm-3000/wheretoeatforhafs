@@ -53,11 +53,16 @@ def run(records: list[dict], localdata_paths: list[Path] | None = None, as_of: d
                 continue
             ev = {}
             for kind, word in holidays_mod.KIND_QUERIES.items():
+                q = f"{r['name'].split(' ')[0]} 모현 {word}"
                 try:
-                    items = naver_blog.search(naver_id, naver_secret, f"{r['name'].split(' ')[0]} 모현 {word}")
-                    ev[kind] = naver_blog.holiday_evidence(items, r["name"], kind)
+                    items = naver_blog.search(naver_id, naver_secret, q)
                 except Exception:
-                    continue
+                    items = []
+                try:  # 네이버 카페글(동네 카페의 '오늘 OO 열었나요?' 같은 글)도 함께 봐요
+                    items += naver_blog.search(naver_id, naver_secret, q, display=50, url=naver_blog.CAFE_URL)
+                except Exception:
+                    pass
+                ev[kind] = naver_blog.holiday_evidence(items, r["name"], kind)
             report["naver_holiday"][r.get("kakao_id") or r["name"]] = ev
         # 카카오맵에 없는 가게는 네이버 지역 검색으로 위치를 찾아 둡니다 (지도·추천 후보에 넣기 위해)
         from .sources import naver_local
@@ -126,7 +131,7 @@ def apply_report(records: list[dict], report: dict) -> None:
         key = r.get("kakao_id") or r["name"]
         hol = (report.get("naver_holiday") or {}).get(key)
         if hol:
-            r["holiday_open"] = hol
+            r["holiday_open_blog"] = hol
         nv = (report.get("naver") or {}).get(key)
         if nv:
             r["naver_blog"] = nv
