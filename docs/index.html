@@ -9,18 +9,18 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap">
 <style>
 /* VOICE: 친구가 써 준 동네 가이드처럼 다정하지만, 숫자와 근거는 정확하게
-   IDEA: 학교 게시판에 붙은 '회식 장소 쪽지' — 남색 제목 띠와 노란 줄 아래 조건표와 학교 중심 거리 지도
+   IDEA: 제목과 장식은 한 줄로 작게, 조건·추천 본문에 집중 — 교표의 남색·노랑은 포인트로만
    PICTURE: 학교를 중심으로 도보 5·10·15·20분 원을 그리고, 조건에 맞는 가게를 순위 번호로 찍은 지도
    COLOUR and TYPE: 흰 바탕, 먹색 글자, 남색·파랑 주색과 노랑 강조; 제목 Black Han Sans, 본문 Noto Sans KR
-   LAYOUT: 남색 제목 띠 → 왼쪽 조건, 오른쪽 지도 → 추천 카드 목록 → 지도에 없는 가게 */
+   LAYOUT: 얇은 제목 줄(엠블럼·이름·모드 전환) → 왼쪽 조건, 오른쪽 지도 → 추천 카드 목록 → 지도에 없는 가게 */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#141416);--ink:light-dark(#18191d,#ecebe8);--mute:light-dark(#5d6068,#a3a5ab);--line:light-dark(#e6e4df,#2c2d31);--navy:#0d2b6b;--blue:light-dark(#1b4fb5,#7fa6ff);--btn:#1b4fb5;--yel:light-dark(#f5b800,#f2c230);--card:light-dark(#fafaf8,#1c1d20);--ok:light-dark(#1d7a4a,#5cc98d);--warn:light-dark(#b05a00,#f0a33e);--bad:light-dark(#b3261e,#ff7a70)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.band{padding:clamp(18px,2.6vw,32px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 h1,h2,h3{margin:0;text-wrap:balance;line-height:1.1}
-h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin-bottom:14px}
+h2{font-size:19px;font-weight:800;margin-bottom:12px;padding-left:10px;border-left:4px solid var(--yel);line-height:1.2}
 button,select,input{font:inherit;font-size:16px;color:var(--ink)}
 :focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .note{font-size:13px;color:var(--mute)}
@@ -30,23 +30,29 @@ button,select,input{font:inherit;font-size:16px;color:var(--ink)}
 <body>
 
 <style>
-.top{position:relative;overflow:hidden;background:var(--navy);color:#fff;border-bottom:8px solid var(--yel);padding-block:clamp(32px,5vw,68px)}
-.top .emblem{position:absolute;right:max(32px,calc((100vw - 1240px) / 2 + 32px));top:calc(50% - 90px);width:180px;height:180px;border-radius:50%;
-  image-rendering:pixelated;border:4px solid rgba(255,255,255,.9);box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:1}
-.top .wrap{position:relative;z-index:2}
-.top .kicker{display:inline-block;background:var(--yel);color:var(--navy);font-weight:800;font-size:14px;letter-spacing:.02em;padding:4px 12px;border-radius:999px;margin-bottom:14px}
-.top h1{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-size:clamp(38px,6.4vw,64px);letter-spacing:.01em}
-.top h1 em{font-style:normal;color:var(--yel)}
-.top p{margin:14px 0 0;max-width:58ch;color:#dfe7fb}
-.top .meta{display:inline-block;font-size:13px;color:#fff;margin-top:16px;padding:6px 12px;border:1px solid rgba(255,255,255,.28);border-radius:8px;background:rgba(255,255,255,.06)}
-@media(max-width:900px){.top .emblem{width:120px;height:120px;top:calc(50% - 60px)}}
-@media(max-width:700px){.top .emblem{right:16px;top:20px;width:64px;height:64px;border-width:3px}.top .kicker,.top h1{margin-right:76px}}
+.top{background:var(--bg);border-bottom:1px solid var(--line);padding:14px max(5vw,16px);position:sticky;top:0;z-index:50}
+.top .bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top .emblem{width:34px;height:34px;border-radius:50%;image-rendering:pixelated;flex:none}
+.top h1{font-size:22px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.top .sep{width:1px;height:18px;background:var(--line);flex:none}
+.top .meta{margin-left:auto;font-size:12px;color:var(--mute)}
+.mode{display:flex;align-items:center;gap:14px}
+.mode button{display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:4px 0;cursor:pointer;font-size:15px;color:var(--mute);min-height:36px}
+.mode button+button::before{content:"";width:1px;height:18px;background:var(--line);margin-right:6px}
+.mode b{display:inline-grid;place-items:center;width:26px;height:26px;background:light-dark(#c9cbd1,#3a3c42);color:#fff;font-size:13px;font-weight:800}
+.mode button[aria-pressed=true]{color:var(--ink);font-weight:700}
+.mode button[aria-pressed=true] b{background:var(--navy);color:var(--yel)}
+@media(max-width:700px){.top{position:static}.top .meta{display:none}.top .sep{display:none}.top .bar{gap:10px}.mode{width:100%}}
 </style>
-<header class="band top"><img class="emblem" src="emblem-mosaic.png?v=20261214g" alt="" width="180" height="180"><div class="wrap">
-<span class="kicker" id="kicker">동아리 회식 · 밥약 장소 추천</span>
-<h1>모현 <em>회식</em> 맛집 찾기</h1>
-<p id="intro">학교 주변 회식·밥약 장소를 골라 드려요.</p>
-<div class="meta" id="meta"></div>
+<header class="top"><div class="wrap bar">
+<img class="emblem" src="emblem-mosaic.png?v=20261214h" alt="" width="34" height="34">
+<h1>모현 맛집</h1>
+<i class="sep" aria-hidden="true"></i>
+<div class="mode" role="group" aria-label="모임 종류" id="mode">
+<button type="button" data-m="group" aria-pressed="true"><b aria-hidden="true">회</b>동아리 회식</button>
+<button type="button" data-m="bab" aria-pressed="false"><b aria-hidden="true">밥</b>밥약·동팅</button>
+</div>
+<span class="meta" id="meta"></span>
 </div></header>
 
 <style>
@@ -60,11 +66,6 @@ button,select,input{font:inherit;font-size:16px;color:var(--ink)}
 select,input[type=number],input[type=time],input[type=month]{min-height:46px;border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg);width:100%}
 .chk{display:flex!important;align-items:center;gap:10px;font-weight:400!important;font-size:15px!important;min-height:44px}
 .chk input{width:20px;height:20px;accent-color:var(--blue)}
-.mode{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--navy);border-radius:12px;overflow:hidden}
-.mode button{min-height:50px;border:0;background:var(--bg);cursor:pointer;font-size:16px;font-weight:600}
-.mode button+button{border-left:1.5px solid var(--navy)}
-.mode button[aria-pressed=true]{background:var(--navy);color:#fff}
-.mode small{font-weight:400;opacity:.8}
 .modenote{margin:-6px 0 0}
 .types{border:0;padding:0;margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -90,10 +91,6 @@ select,input[type=number],input[type=time],input[type=month]{min-height:46px;bor
 </style>
 <section class="band"><div class="wrap plan">
 <form class="ctl" id="ctl" onsubmit="return false">
-<div class="mode" role="group" aria-label="모임 종류" id="mode">
-<button type="button" data-m="group" aria-pressed="true">동아리 회식</button>
-<button type="button" data-m="bab" aria-pressed="false">밥약·동팅 <small>(1:1)</small></button>
-</div>
 <div class="row3">
 <label>인원<input type="number" id="people" min="2" max="30" value="6" inputmode="numeric"></label>
 <label>날짜<select id="day"></select></label>
@@ -110,8 +107,8 @@ select,input[type=number],input[type=time],input[type=month]{min-height:46px;bor
 
 <style>
 .res{border-top:1px solid var(--line)}
-.sum{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline;margin-bottom:18px}
-.sum b{font-size:clamp(30px,4vw,44px);font-weight:800;color:var(--blue);line-height:1}
+.sum{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-bottom:14px}
+.sum b{font-size:17px;font-weight:800;color:var(--navy)}
 .list{display:grid;gap:14px}
 .card{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:6px 16px;padding:18px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);scroll-margin-top:16px}
 .card.hit{border-color:var(--blue)}
@@ -207,9 +204,9 @@ select,input[type=number],input[type=time],input[type=month]{min-height:46px;bor
 
 
 
-<script src="data.js?v=20261214g"></script>
-<script src="score.js?v=20261214g"></script>
-<script src="config.js?v=20261214g"></script>
+<script src="data.js?v=20261214h"></script>
+<script src="score.js?v=20261214h"></script>
+<script src="config.js?v=20261214h"></script>
 <script>
 {
 const D = window.MOHYEON_DATA, S = window.MohyeonScore;
@@ -220,7 +217,7 @@ const DAYS = "월화수목금토일";
 const state = {};
 try { Object.assign(state, JSON.parse(localStorage.getItem("mohyeon-opt") || "{}")); } catch (e) {}
 
-$("meta").textContent = `데이터 확인일 ${D.generated} · ${D.restaurants.length}곳 · 학교에서 걷는 거리 기준`;
+$("meta").textContent = `${D.generated} 확인 · ${D.restaurants.length}곳`;
 // 기숙사 학교라 외출할 수 있는 금·토·일만 고르고, 가까운 법정공휴일(오늘부터 60일 안)은 따로 보여 줘요
 const today = new Date(); today.setHours(0, 0, 0, 0);
 const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
