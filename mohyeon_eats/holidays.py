@@ -16,6 +16,7 @@ KIND_QUERIES = {"seollal": "설날", "chuseok": "추석", "christmas": "크리�
 # 근거가 없을 때: 설·추석 연휴엔 쉬는 가게가 많아 조금 낮추고, 다른 공휴일은 안내만 해요
 NO_EVIDENCE_PENALTY = {"seollal": 0.85, "chuseok": 0.85, "christmas": 1.0, "holiday": 1.0}
 CLOSED_PENALTY = 0.5
+MIXED_PENALTY = 0.8
 
 
 def load(path: Path = ROOT / "data" / "holidays.csv") -> list[dict]:
@@ -30,7 +31,10 @@ def judge(rec: dict, kind: str) -> dict:
     label = KIND_LABELS.get(kind, "공휴일")
     ev = (rec.get("holiday_open") or {}).get(kind) or {}
     op, cl = ev.get("open", 0), ev.get("closed", 0)
-    if cl and cl >= op:
+    if cl and cl == op:  # 쉬었다·열었다 후기가 같은 수면 엇갈린다고 알리고 조금만 낮춰요
+        return {"factor": MIXED_PENALTY, "reason": None,
+                "caution": f"⚠ 예년 {label} 영업 후기가 엇갈려요(영업 {op}건 · 휴무 {cl}건). 전화로 확인하세요"}
+    if cl and cl > op:
         return {"factor": CLOSED_PENALTY, "reason": None, "caution": f"⚠ 예년 {label}에 쉬었다는 후기가 {cl}건 있어요. 꼭 전화로 확인하세요"}
     if op:
         return {"factor": 1.0, "reason": f"예년 {label}에도 영업한 후기 {op}건", "caution": None}

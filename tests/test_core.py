@@ -194,6 +194,8 @@ class AssessTest(unittest.TestCase):
         self.assertIn("예년 성탄절에도 영업한 후기 2건", opened["reasons"])
         shut = assess.score({**r, "holiday_open": {"christmas": {"open": 0, "closed": 1}}}, 6, "금", "18:00", holiday="christmas")
         self.assertLess(shut["score"], base * 0.6)
+        mixed = assess.score({**r, "holiday_open": {"christmas": {"open": 2, "closed": 2}}}, 6, "금", "18:00", holiday="christmas")
+        self.assertTrue(any("엇갈려요" in c for c in mixed["cautions"]) and shut["score"] < mixed["score"] < base)
         unknown = assess.score(r, 6, "금", "18:00", holiday="chuseok")
         self.assertLess(unknown["score"], base)  # 추석엔 근거가 없으면 조금 낮춰요
         self.assertTrue(len(holidays.load()) >= 20)
