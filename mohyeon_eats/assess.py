@@ -389,7 +389,7 @@ def score(rec: dict, people: int, day: str, start: str, duration_min: int | None
             cautions.append(f"주문 마감이 {hours.fmt(lo)}이에요. 도착하면 바로 주문하세요")
 
     walk = rec.get("walk_min") or 99
-    dist = 1.0 if walk <= 10 else 0.8 if walk <= 15 else 0.5 if walk <= 20 else 0.2
+    dist = 1.0 if walk <= 5 else 0.85 if walk <= 10 else 0.65 if walk <= 15 else 0.4 if walk <= 20 else 0.15
     if rec.get("walk_source") == "kakao":
         reasons.append(f"학교에서 걸어서 {walk}분 (카카오 도보 길찾기, {rec.get('walk_route_m', 0):,}m)")
     else:
@@ -424,6 +424,6 @@ def score(rec: dict, people: int, day: str, start: str, duration_min: int | None
     mw = rec.get("mood", mood(rec)) if mode == "bab" else []
     if mw:
         reasons.append("분위기: " + ", ".join(mw[:3]))
-    fit = (hrs == 1.0 and bud >= 0.5 and (not holiday or hj["factor"] >= 1)
+    fit = (hrs == 1.0 and (not holiday or hj["factor"] >= 1)
            and not (mode == "group" and people > 6 and rec["capacity"]["level"] == "caution"))
     return {"score": round(total, 1), "eligible": True, "reasons": reasons, "cautions": cautions, "fit": fit}

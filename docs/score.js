@@ -127,7 +127,7 @@
 
   // opt.mode === "bab"(밥약·동팅): 매장 크기는 거의 보지 않고, 술 손님이 많은 곳은 조금 감점 (config.py 의 BAB_*)
   function score(rec, opt, weights) {
-    var budget = Math.max(opt.budget || 25000, 20000), w = weights;
+    var budget = Math.max(opt.budget || 15000, 10000), w = weights;
     var duration = opt.duration || (opt.mode === "bab" ? 60 : 120);
     if (opt.mode === "bab") { w = Object.assign({}, weights, { capacity: 3 }); }
     var reasons = [], cautions = [], st = rec.status.code;
@@ -152,7 +152,7 @@
       if (rm.last_order !== null && rm.last_order - t0 <= 60) cautions.push("주문 마감이 " + fmtTime(rm.last_order) + "이에요. 도착하면 바로 주문하세요");
     }
     var walk = rec.walk_min || 99;
-    var dist = walk <= 10 ? 1 : walk <= 15 ? 0.8 : walk <= 20 ? 0.5 : 0.2;
+    var dist = walk <= 5 ? 1 : walk <= 10 ? 0.85 : walk <= 15 ? 0.65 : walk <= 20 ? 0.4 : 0.15;
     if (rec.walk_source === "kakao") reasons.push("학교에서 걸어서 " + walk + "분 (카카오 도보 길찾기, " + fmtWon(rec.walk_route_m || 0) + "m)");
     else reasons.push("학교에서 걸어서 약 " + walk + "분 (직선거리 " + fmtWon(rec.distance_m || 0) + "m 기준 추정)");
     var r = rec.rating_combined, rep;  // 이미 근거 수만큼 기준 별점으로 끌어당긴 값 (assess.py 의 rate)
@@ -167,7 +167,7 @@
     var hj = null;
     if (opt.holiday) { hj = holidayJudge(rec, opt.holiday, opt.holidayName); total *= hj.factor; if (hj.reason) reasons.push(hj.reason); if (hj.caution) cautions.push(hj.caution); }
     if (opt.mode === "bab" && rec.mood && rec.mood.length) reasons.push("분위기: " + rec.mood.slice(0, 3).join(", "));
-    var fit = hrs === 1 && bud >= 0.5 && (!hj || hj.factor >= 1) && !(opt.mode !== "bab" && opt.people > 6 && rec.capacity.level === "caution");
+    var fit = hrs === 1 && (!hj || hj.factor >= 1) && !(opt.mode !== "bab" && opt.people > 6 && rec.capacity.level === "caution");
     return { score: Math.round(total * 10) / 10, eligible: true, reasons: reasons, cautions: cautions, fit: fit };
   }
 

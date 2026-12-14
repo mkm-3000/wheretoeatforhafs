@@ -279,7 +279,7 @@ class AssessTest(unittest.TestCase):
         n = sum(flags)
         self.assertTrue(all(flags[:n]) and not any(flags[n:]))  # 고깃집 묶음이 맨 위에 모여 있음
         top = ranked[:n]
-        self.assertEqual([x["score"] for x in top], sorted([x["score"] for x in top], reverse=True))
+        self.assertEqual([x["walk_min"] for x in top], sorted(x["walk_min"] for x in top))  # 묶음 안은 가까운 순
         plain = recommend.rank(recs, 6, "금", "18:00", meat_first=False)
         self.assertEqual([x["score"] for x in plain], sorted([x["score"] for x in plain], reverse=True))
         self.assertEqual(sorted(x["name"] for x in ranked), sorted(x["name"] for x in plain))

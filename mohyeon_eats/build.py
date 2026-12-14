@@ -253,6 +253,20 @@ def apply_manual(records: list[dict], path: Path) -> int:
     return n
 
 
+def apply_manual_hours(records: list[dict], path: Path) -> int:
+    """사람이 직접 확인한 영업시간(data/manual_hours.csv)으로 덮어써요. 형식은 hours.parse 와 같아요."""
+    if not path.exists():
+        return 0
+    n = 0
+    for row in load_guide(path):
+        for r in records:
+            if row["name"] in (r["name"], (r.get("guide") or {}).get("name")):
+                r["hours"] = row["hours"]
+                r["hours_source"] = f"{row['source']}, {row['date']}"
+                n += 1
+    return n
+
+
 def place_unmapped(records: list[dict], path: Path, report: dict | None = None, as_of=config.DATA_AS_OF,
                    community: dict | None = None, walks: dict | None = None) -> int:
     """카카오맵에 없지만 영업 중인 가게를 지도·추천 후보에 넣습니다.
@@ -364,6 +378,7 @@ def main() -> list[dict]:
         report = json.loads(refresh_path.read_text(encoding="utf-8"))
         apply_report(records, report)
     apply_manual(records, ROOT / "data" / "manual_status.csv")
+    apply_manual_hours(records, ROOT / "data" / "manual_hours.csv")
     place_unmapped(records, ROOT / "data" / "manual_places.csv", report, community=community, walks=walk_mod.load())
     apply_naver_place(records, ROOT / "data" / "naver_place.csv")
     apply_holiday_sources(records, ROOT / "data" / "kakao_holiday.json", ROOT / "data" / "naver_place.csv")

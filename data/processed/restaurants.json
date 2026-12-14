@@ -2721,7 +2721,7 @@
   "kakao_id": "521315598",
   "name": "외대갈매기 용인모현본점",
   "category": "육류,고기",
-  "hours": null,
+  "hours": "월화수목금 11:30-23:00; 토 휴무; 일 17:00-22:00; BT 15:00-17:00",
   "facilities": [],
   "parking": null,
   "good_price_shop": false,
@@ -2842,6 +2842,7 @@
     }
    ]
   },
+  "hours_source": "네이버 지도 영업시간(저장소 관리자 확인), 2026-12-14",
   "holiday_open": {
    "seollal": {
     "open": 0,

@@ -33,7 +33,9 @@ def rank(records: list[dict], people: int = 6, day: str = "금", start: str = "1
                     "meat": assess.is_meat(r), "food_type": r.get("food_type", assess.food_type(r)),
                     "meat_priority": assess.meat_priority(r), "type_priority": assess.type_priority(r, first_types)})
     # '우선' 종류라도 영업시간이 확인돼 넉넉히 머물 수 있고 예산에 맞을 때만 맨 위로 올려요 (fit)
-    out.sort(key=lambda x: (-(x["type_priority"] and x["fit"]), -x["score"], x["walk_min"] or 99))
+    # 묶음 안에서는 가까운 순서, 나머지는 점수(거리 비중이 가장 큼) 순서
+    out.sort(key=lambda x: (-(x["type_priority"] and x["fit"]),
+                            (x["walk_min"] or 99) if (x["type_priority"] and x["fit"]) else 0, -x["score"], x["walk_min"] or 99))
     return out
 
 

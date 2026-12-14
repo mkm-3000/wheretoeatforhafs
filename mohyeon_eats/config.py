@@ -23,8 +23,8 @@ WALK_M_PER_MIN = 70
 
 
 # 1인 예상 지출액 기본값(원). 웹페이지·명령줄에서 바꿀 수 있어요.
-DEFAULT_BUDGET_PER_PERSON = 25000  # 고깃집 1인 약 300g + 식사·음료 기준
-MIN_BUDGET_PER_PERSON = 20000      # 예상 지출은 2만 원 아래로 잡지 않아요
+DEFAULT_BUDGET_PER_PERSON = 15000
+MIN_BUDGET_PER_PERSON = 10000      # 너무 낮게 적어도 1만 원으로 봐요
 
 # 밥약·동팅(선후배 1:1 식사) 모드: 2명, 1시간 30분, 1인 1만 2천 원 안팎.
 # 2명이라 매장 크기는 거의 보지 않고, 대화가 중요하니 저녁에 술 손님이 많은 곳은 조금 감점해요.
@@ -92,9 +92,9 @@ ALCOHOL_COMMON_CATEGORIES = ("곱창", "막창", "양꼬치", "육류", "고기"
 @dataclass
 class Weights:
     capacity: float = 15   # 매장이 너무 좁지 않은지 (나누어 앉아도 되므로 비중을 낮춤)
-    budget: float = 25
+    budget: float = 20
     hours: float = 15
-    distance: float = 20
+    distance: float = 30  # 가까운 곳을 우선해요
     reputation: float = 15
     status: float = 5
 
