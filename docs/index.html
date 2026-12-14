@@ -31,19 +31,18 @@ button,select,input{font:inherit;font-size:16px;color:var(--ink)}
 
 <style>
 .top{position:relative;overflow:hidden;background:var(--navy);color:#fff;border-bottom:8px solid var(--yel);padding-block:clamp(32px,5vw,68px)}
-.top::after{content:"";position:absolute;right:max(-120px,-8vw);top:50%;width:min(520px,70vw);aspect-ratio:1;transform:translateY(-50%);border-radius:50%;
-  background:repeating-radial-gradient(circle,transparent 0 46px,rgba(245,184,0,.32) 46px 48px);pointer-events:none}
-.top .emblem{position:absolute;right:calc(max(-120px,-8vw) + min(260px,35vw) - 56px);top:calc(50% - 56px);width:112px;height:112px;border-radius:50%;
-  image-rendering:pixelated;box-shadow:0 0 0 6px rgba(245,184,0,.55),0 0 0 14px rgba(245,184,0,.18);z-index:1}
+.top .emblem{position:absolute;right:max(32px,calc((100vw - 1240px) / 2 + 32px));top:calc(50% - 90px);width:180px;height:180px;border-radius:50%;
+  image-rendering:pixelated;border:4px solid rgba(255,255,255,.9);box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:1}
 .top .wrap{position:relative;z-index:2}
 .top .kicker{display:inline-block;background:var(--yel);color:var(--navy);font-weight:800;font-size:14px;letter-spacing:.02em;padding:4px 12px;border-radius:999px;margin-bottom:14px}
 .top h1{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-size:clamp(38px,6.4vw,64px);letter-spacing:.01em}
 .top h1 em{font-style:normal;color:var(--yel)}
 .top p{margin:14px 0 0;max-width:58ch;color:#dfe7fb}
 .top .meta{display:inline-block;font-size:13px;color:#fff;margin-top:16px;padding:6px 12px;border:1px solid rgba(255,255,255,.28);border-radius:8px;background:rgba(255,255,255,.06)}
-@media(max-width:700px){.top::after{display:none}.top .emblem{right:16px;top:16px;width:52px;height:52px;box-shadow:0 0 0 3px rgba(245,184,0,.55)}}
+@media(max-width:900px){.top .emblem{width:120px;height:120px;top:calc(50% - 60px)}}
+@media(max-width:700px){.top .emblem{right:16px;top:20px;width:64px;height:64px;border-width:3px}.top .kicker,.top h1{margin-right:76px}}
 </style>
-<header class="band top"><img class="emblem" src="emblem-mosaic.png" alt="" width="112" height="112"><div class="wrap">
+<header class="band top"><img class="emblem" src="emblem-mosaic.png?v=20261214a" alt="" width="180" height="180"><div class="wrap">
 <span class="kicker" id="kicker">동아리 회식 · 밥약 장소 추천</span>
 <h1>모현 <em>회식</em> 맛집 찾기</h1>
 <p id="intro">학교 주변 식당을 동아리 회식과 선후배 밥약 조건으로 골라 드려요. 몇 명인지, 언제 가는지, 1인에 얼마쯤 쓸지 정하면 영업 여부와 매장, 가격, 거리를 따져 순위를 매기고, 밥 먹고 갈 카페까지 이어 드려요.</p>
@@ -235,9 +234,9 @@ select,input[type=number],input[type=time],input[type=month]{min-height:46px;bor
 </div></section>
 
 
-<script src="data.js?v=20261212k"></script>
-<script src="score.js?v=20261212k"></script>
-<script src="config.js?v=20261212k"></script>
+<script src="data.js?v=20261214a"></script>
+<script src="score.js?v=20261214a"></script>
+<script src="config.js?v=20261214a"></script>
 <script>
 {
 const D = window.MOHYEON_DATA, S = window.MohyeonScore;
