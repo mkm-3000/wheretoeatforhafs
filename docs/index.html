@@ -44,7 +44,7 @@ button,select,input{font:inherit;font-size:16px;color:var(--ink)}
 @media(max-width:700px){.top{position:static}.top .meta{display:none}.top .sep{display:none}.top .bar{gap:10px}.mode{width:100%}}
 </style>
 <header class="top"><div class="wrap bar">
-<img class="emblem" src="emblem-mosaic.png?v=20261214i" alt="" width="34" height="34">
+<img class="emblem" src="emblem-mosaic.png?v=20261214j" alt="" width="34" height="34">
 <h1>모현 맛집</h1>
 <i class="sep" aria-hidden="true"></i>
 <div class="mode" role="group" aria-label="모임 종류" id="mode">
@@ -95,10 +95,9 @@ select,input[type=number],input[type=time],input[type=month]{min-height:46px;bor
 <label>날짜<select id="day"></select></label>
 <label>시작<input type="time" id="start" value="18:00" step="900"></label>
 </div>
-<label style="max-width:260px">1인 예상 지출(원)<input type="number" id="budget" min="3000" step="1000" inputmode="numeric"></label>
+<label style="max-width:260px">1인 예상 지출<input type="number" id="budget" min="3000" step="1000" inputmode="numeric"></label>
 <fieldset class="types" id="types"><legend id="typesLegend">먼저 볼 종류</legend><div class="chips" id="chips"></div></fieldset>
 <p class="holinote" id="holiNote" hidden></p>
-<label class="chk" id="needSeatRow"><input type="checkbox" id="needSeat"> 좁다는 후기가 있는 곳은 빼기</label>
 </form>
 <div class="mapbox"><div class="fig" id="map" aria-label="학교 기준 식당 위치 지도"><svg role="img" aria-label="학교 기준 식당 위치 지도"></svg><div class="kmap" id="kmap" hidden></div></div>
 <div class="legend"><span><i style="background:var(--blue)"></i>추천 순위</span><span><i style="background:var(--yel)"></i>조건에 맞음</span><span><i style="background:var(--line)"></i>조건 밖</span><span><i style="background:#8a5a2b"></i>식사 후 갈 수 있는 카페</span><span>원: 도보 약 5·10·15·20분</span></div></div>
@@ -203,9 +202,9 @@ select,input[type=number],input[type=time],input[type=month]{min-height:46px;bor
 
 
 
-<script src="data.js?v=20261214i"></script>
-<script src="score.js?v=20261214i"></script>
-<script src="config.js?v=20261214i"></script>
+<script src="data.js?v=20261214j"></script>
+<script src="score.js?v=20261214j"></script>
+<script src="config.js?v=20261214j"></script>
 <script>
 {
 const D = window.MOHYEON_DATA, S = window.MohyeonScore;
@@ -253,10 +252,9 @@ if (nextSpecial) {
   $("holiNote").innerHTML = `<b>${esc(nextSpecial.label)}</b> <button type="button" id="holiPick">이 날로 보기</button>`;
 }
 for (const k of ["people", "start"]) if (state[k] != null) $(k).value = state[k];
-$("needSeat").checked = !!state.needSeat;
 let typeBoxes = [];
 const MODES = {
-  group: {people: 6, dur: 120, budget: D.default_budget, types: D.group_types, first: ["meat"], legend: "먼저 볼 회식 종류",
+  group: {people: 6, dur: 120, budget: D.default_budget, types: ["meat"], labels: {meat: "고깃집 우선"}, first: ["meat"], legend: "",
           title: "추천 순위", cafeTitle: "2차로 가기 좋은 카페",
           note: "여럿이 가는 동아리 회식이에요. 나누어 앉아도 되니 매장이 너무 좁지만 않으면 돼요."},
   bab: {people: 2, dur: 60, budget: D.bab_budget, types: D.bab_types, first: ["western"], legend: "먼저 볼 곳",
@@ -264,8 +262,8 @@ const MODES = {
         note: "선후배가 둘이서 먹는 밥약·동팅이에요. 보통 선배가 사니 1인 2만 원 안팎의 양식집까지 넉넉히 보고, 고깃집과 술 손님 많은 곳은 낮춰요. 아래에 밥 먹고 갈 카페도 골라 드려요."},
 };
 function renderChips(m, selected) {
-  $("typesLegend").textContent = MODES[m].legend;
-  $("chips").innerHTML = MODES[m].types.map(t => `<label><input type="checkbox" value="${t}"${selected.includes(t) ? " checked" : ""}><span>${esc(D.food_types[t])}</span></label>`).join("");
+  $("typesLegend").textContent = MODES[m].legend; $("typesLegend").hidden = !MODES[m].legend;
+  $("chips").innerHTML = MODES[m].types.map(t => `<label><input type="checkbox" value="${t}"${selected.includes(t) ? " checked" : ""}><span>${esc((MODES[m].labels || {})[t] || D.food_types[t])}</span></label>`).join("");
   typeBoxes = [...document.querySelectorAll("#chips input")];
   typeBoxes.forEach(b => b.addEventListener("change", run));
 }
@@ -279,7 +277,6 @@ function setMode(m, reset) {
   // 고른 종류는 모드마다 따로 기억해요 (예전 버전의 'types'는 쓰지 않음)
   const saved = state["types_" + m];
   renderChips(m, Array.isArray(saved) ? saved.filter(t => MODES[m].types.includes(t)) : MODES[m].first);
-  $("needSeatRow").hidden = m === "bab";  // 둘이 가는 밥약엔 매장 크기가 의미 없어요
   $("resTitle").textContent = MODES[m].title; $("cafeTitle").textContent = MODES[m].cafeTitle;
   $("budget").placeholder = MODES[m].budget.toLocaleString("ko-KR") + " (기본)";
 }
@@ -291,7 +288,7 @@ function opts() {
   return {people: Math.max(2, +$("people").value || 6), day: dsel.day, dayValue: dsel.value, holiday: dsel.holiday, holidayName: dsel.name,
           dayLabel: dsel.holiday ? `${md(dsel.date)}(${dsel.day}) ${dsel.name}` : dsel.school ? `${md(dsel.date)}(${dsel.day}) ${dsel.school}` : `${dsel.day}요일(${md(dsel.date)})`, start: $("start").value || "18:00",
           duration: MODES[state.mode].dur, budget: +$("budget").value || MODES[state.mode].budget, walk: 30, mode: state.mode,
-          needSeat: state.mode === "group" && $("needSeat").checked, types: typeBoxes.filter(b => b.checked).map(b => b.value)};
+          types: typeBoxes.filter(b => b.checked).map(b => b.value)};
 }
 
 function badge(level, label, map) { return `<span class="bd ${map[level] || "n"}">${esc(label)}</span>`; }
@@ -301,10 +298,10 @@ let ranked = [], scoredAll = [];
 function run() {
   const o = opts();
   state["types_" + o.mode] = o.types;
-  try { localStorage.setItem("mohyeon-opt", JSON.stringify({...state, mode: o.mode, ["types_" + o.mode]: o.types, people: o.people, day: o.dayValue, start: o.start, needSeat: o.needSeat, budget: $("budget").value})); } catch (e) {}
+  try { localStorage.setItem("mohyeon-opt", JSON.stringify({...state, mode: o.mode, ["types_" + o.mode]: o.types, people: o.people, day: o.dayValue, start: o.start, budget: $("budget").value})); } catch (e) {}
   scoredAll = D.restaurants.filter(r => r.map_id && r.food_type !== "cafe").map(r => ({r, s: S.score(r, o, D.weights)}));
   cafesOpen = cafeCandidates(o); cafeSet = new Set(cafesOpen.map(x => x.r.map_id));
-  ranked = scoredAll.filter(x => x.s.eligible && (x.r.walk_min || 99) <= o.walk && (!o.needSeat || !["caution", "unlikely"].includes(x.r.capacity.level)))
+  ranked = scoredAll.filter(x => x.s.eligible && (x.r.walk_min || 99) <= o.walk && !(o.mode === "group" && x.r.capacity.level === "unlikely"))
                     .sort((a, b) => (S.typePriority(b.r, o.types) - S.typePriority(a.r, o.types)) || b.s.score - a.s.score || a.r.walk_min - b.r.walk_min);
   const excluded = scoredAll.length - ranked.length;
   $("sum").innerHTML = `<span><b>${ranked.length}</b>곳</span><span class="note">${esc(o.dayLabel)} ${esc(o.start)}${o.types.length ? " · " + o.types.map(t => D.food_types[t]).join("·") + " 먼저" : ""}${o.holiday ? " · 공휴일 영업은 근거가 있는 곳만 표시했어요" : ""}</span>`;
@@ -365,9 +362,9 @@ function card({r, s}, n) {
 <div class="rank">${n}</div>
 <div><h3>${esc(r.name)}<span class="cat">${esc(r.category)}</span></h3></div>
 <div class="facts"><span${(S.estimateFor(r, opts().people, opts().start) || 0) > opts().budget ? ' class="w"' : ""}>1인 약 <strong>${won(S.estimateFor(r, opts().people, opts().start))}</strong></span><span>도보 ${r.walk_source === "kakao" ? "" : "약 "}${r.walk_min}분 · ${r.walk_source === "kakao" && r.walk_route_m ? (r.walk_route_m / 1000).toFixed(1) + "km" : "약 " + (r.distance_m * 1.35 / 1000).toFixed(1) + "km"}</span>${rating}</div>
-<div class="badges">${r.food_type ? `<span class="bd g">${esc(D.food_types[r.food_type])}</span>` : ""}${r.status.code !== "active" ? badge(r.status.code, r.status.label, ST) : ""}${opts().mode === "group" && ["caution", "unlikely", "confirmed"].includes(r.capacity.level) ? badge(r.capacity.level, r.capacity.label, CAP) : ""}${r.alcohol.level === "focused" || (opts().mode === "bab" && r.alcohol.level !== "low") ? badge(r.alcohol.level, r.alcohol.label, AL) : ""}${r.good_price_shop ? '<span class="bd g">착한가격업소</span>' : ""}</div>
+<div class="badges">${r.food_type ? `<span class="bd g">${esc(D.food_types[r.food_type])}</span>` : ""}${r.status.code !== "active" ? badge(r.status.code, r.status.label, ST) : ""}${opts().mode === "group" && r.capacity.level === "confirmed" ? badge(r.capacity.level, r.capacity.label, CAP) : ""}${r.alcohol.level === "focused" || (opts().mode === "bab" && r.alcohol.level !== "low") ? badge(r.alcohol.level, r.alcohol.label, AL) : ""}${r.good_price_shop ? '<span class="bd g">착한가격업소</span>' : ""}</div>
 ${r.community ? `<p class="cm">승인된 후기 <b>${r.community.count}건</b>${r.community.rating_avg ? ` · ★ ${r.community.rating_avg}` : ""}${r.community.cost_median ? ` · 실제 1인 약 ${won(r.community.cost_median)}` : ""}</p>` : ""}
-<ul class="why">${reasons.map(x => `<li>${esc(x)}</li>`).join("")}${s.cautions.filter(x => x !== r.status.label && x !== r.alcohol.label).filter(x => !/^1인/.test(x)).map(x => `<li class="c">${esc(x)}</li>`).join("")}</ul>
+<ul class="why">${reasons.map(x => `<li>${esc(x)}</li>`).join("")}${s.cautions.filter(x => x !== r.status.label && x !== r.alcohol.label).filter(x => !/^1인/.test(x)).map(x => `<li class="c">${esc(x)}</li>`).join("")}${opts().mode === "group" && opts().people > 6 && r.capacity.level === "caution" ? `<li class="c">⚠ ${opts().people}명이면 매장이 좁을 수 있어요. 미리 전화해 보세요</li>` : ""}</ul>
 ${g}
 ${r.lat && cafesOpen.length ? `<p class="near">${opts().mode === "bab" ? "밥 먹고 갈 카페" : "2차 카페"}: ${nearCafes(r, 2).map(x => `<b>${esc(x.r.name)}</b> 약 ${x.w.min}분`).join(" · ")} <button type="button" class="pickcafe" data-pick="${esc(r.map_id)}">이 식당 근처 카페 보기</button></p>` : ""}
 <details class="more"><summary>메뉴·영업시간 더 보기</summary>
@@ -539,7 +536,7 @@ $("rvForm").addEventListener("submit", async e => {
 });
 if (location.hash === "#review") setTimeout(() => $("review").scrollIntoView(), 300);
 
-for (const id of ["people", "day", "start", "budget", "needSeat"]) $(id).addEventListener("input", run);
+for (const id of ["people", "day", "start", "budget"]) $(id).addEventListener("input", run);
 if ($("holiPick")) $("holiPick").addEventListener("click", () => { $("day").value = nextSpecial.value; run(); });
 $("list").addEventListener("click", async e => {
   const p = e.target.closest(".pickcafe");
