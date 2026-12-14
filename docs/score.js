@@ -133,7 +133,7 @@
     var reasons = [], cautions = [], st = rec.status.code;
     if (["missing", "street", "closed", "paused"].indexOf(st) >= 0) return { score: 0, eligible: false, reasons: [], cautions: [rec.status.label] };
     if (rec.alcohol.level === "focused") return { score: 0, eligible: false, reasons: [], cautions: [rec.alcohol.label] };
-    var cap = { confirmed: 1, likely: 0.9, unknown: 0.75, caution: 0.3, unlikely: 0 }[rec.capacity.level];
+    var cap = { confirmed: 1, likely: 0.9, unknown: 0.75, caution: opt.people <= 6 ? 0.6 : opt.people <= 11 ? 0.3 : 0.1, unlikely: 0 }[rec.capacity.level];
     reasons.push(rec.capacity.label.replace(/^\d+명/, opt.people + "명"));
     var est = estimateFor(rec, opt.people, opt.start), bud;
     if (est == null) { bud = 0.4; cautions.push("1인 비용을 어림할 수 없어요"); }
@@ -164,9 +164,11 @@
     if (rec.same_building_adult && rec.same_building_adult.length) cautions.push("같은 건물에 유흥주점이 있어요 (다른 업소)");
     if (rec.alcohol.level === "common") { cautions.push(rec.alcohol.label); if (opt.mode === "bab") total *= 0.9; }
     if (opt.mode === "bab" && rec.food_type === "meat") { total *= 0.85; cautions.push("밥약·동팅엔 고깃집을 잘 가지 않아요"); }
-    if (opt.holiday) { var hj = holidayJudge(rec, opt.holiday, opt.holidayName); total *= hj.factor; if (hj.reason) reasons.push(hj.reason); if (hj.caution) cautions.push(hj.caution); }
+    var hj = null;
+    if (opt.holiday) { hj = holidayJudge(rec, opt.holiday, opt.holidayName); total *= hj.factor; if (hj.reason) reasons.push(hj.reason); if (hj.caution) cautions.push(hj.caution); }
     if (opt.mode === "bab" && rec.mood && rec.mood.length) reasons.push("분위기: " + rec.mood.slice(0, 3).join(", "));
-    return { score: Math.round(total * 10) / 10, eligible: true, reasons: reasons, cautions: cautions };
+    var fit = hrs === 1 && bud >= 0.5 && (!hj || hj.factor >= 1) && !(opt.mode !== "bab" && opt.people > 6 && rec.capacity.level === "caution");
+    return { score: Math.round(total * 10) / 10, eligible: true, reasons: reasons, cautions: cautions, fit: fit };
   }
 
   var api = { holidayJudge: holidayJudge, parseHours: parseHours, openDuring: openDuring, room: room, fmtTime: fmtTime, dur: dur, score: score, mins: mins, isMeat: isMeat, meatPriority: meatPriority, typePriority: typePriority, estimateFor: estimateFor };

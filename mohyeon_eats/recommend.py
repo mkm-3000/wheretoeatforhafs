@@ -32,7 +32,8 @@ def rank(records: list[dict], people: int = 6, day: str = "금", start: str = "1
                     "capacity": r["capacity"]["label"], "kakao_url": r.get("map_url") or r.get("kakao_url"),
                     "meat": assess.is_meat(r), "food_type": r.get("food_type", assess.food_type(r)),
                     "meat_priority": assess.meat_priority(r), "type_priority": assess.type_priority(r, first_types)})
-    out.sort(key=lambda x: (-x["type_priority"], -x["score"], x["walk_min"] or 99))
+    # '우선' 종류라도 영업시간이 확인돼 넉넉히 머물 수 있고 예산에 맞을 때만 맨 위로 올려요 (fit)
+    out.sort(key=lambda x: (-(x["type_priority"] and x["fit"]), -x["score"], x["walk_min"] or 99))
     return out
 
 

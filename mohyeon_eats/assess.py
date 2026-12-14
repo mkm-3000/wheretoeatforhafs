@@ -306,6 +306,11 @@ def meat_priority(rec: dict) -> bool:
     return type_priority(rec, ("meat",))
 
 
+def caution_capacity(people: int) -> float:
+    """좁다는 후기가 많은 곳의 자리 점수: 6명 이하는 나누어 앉으면 되니 가볍게, 많을수록 크게 깎아요."""
+    return 0.6 if people <= 6 else 0.3 if people <= 11 else 0.1
+
+
 def _dur(m: int) -> str:
     """분을 '1시간 30분' 꼴로."""
     h, mm = divmod(int(m), 60)
@@ -341,7 +346,7 @@ def score(rec: dict, people: int, day: str, start: str, duration_min: int | None
     if rec["alcohol"]["level"] == "focused":
         return {"score": 0, "eligible": False, "reasons": [], "cautions": [rec["alcohol"]["label"]]}
 
-    cap = {"confirmed": 1.0, "likely": 0.9, "unknown": 0.75, "caution": 0.3, "unlikely": 0.0}[rec["capacity"]["level"]]
+    cap = {"confirmed": 1.0, "likely": 0.9, "unknown": 0.75, "caution": caution_capacity(people), "unlikely": 0.0}[rec["capacity"]["level"]]
     reasons.append(rec["capacity"]["label"])
 
     est = estimate_for(rec, people, start)
@@ -419,4 +424,6 @@ def score(rec: dict, people: int, day: str, start: str, duration_min: int | None
     mw = rec.get("mood", mood(rec)) if mode == "bab" else []
     if mw:
         reasons.append("분위기: " + ", ".join(mw[:3]))
-    return {"score": round(total, 1), "eligible": True, "reasons": reasons, "cautions": cautions}
+    fit = (hrs == 1.0 and bud >= 0.5 and (not holiday or hj["factor"] >= 1)
+           and not (mode == "group" and people > 6 and rec["capacity"]["level"] == "caution"))
+    return {"score": round(total, 1), "eligible": True, "reasons": reasons, "cautions": cautions, "fit": fit}

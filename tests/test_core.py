@@ -155,7 +155,7 @@ class AssessTest(unittest.TestCase):
         self.assertEqual(next(r for r in recs if r["name"] == "보나리체타")["food_type"], "western")
         bab = recommend.rank(recs, 2, "금", "18:00", 90, 20000, max_walk=20, mode="bab")
         self.assertTrue(all(x["food_type"] != "cafe" for x in bab))
-        n = sum(x["type_priority"] for x in bab)
+        n = sum(x["type_priority"] and x["fit"] for x in bab)
         self.assertTrue(n and all(x["food_type"] == "western" for x in bab[:n]))
         cafes = recommend.rank(recs, 2, "금", "19:30", 60, 10000, max_walk=20, mode="bab", cafes=True)
         self.assertTrue(cafes and all(x["food_type"] == "cafe" for x in cafes))
@@ -274,7 +274,7 @@ class AssessTest(unittest.TestCase):
         from mohyeon_eats import recommend
         recs = json.loads((build.ROOT / "data" / "processed" / "restaurants.json").read_text(encoding="utf-8"))
         ranked = recommend.rank(recs, 6, "금", "18:00")
-        flags = [x["type_priority"] for x in ranked]
+        flags = [x["type_priority"] and x["fit"] for x in ranked]
         self.assertTrue(any(flags))
         n = sum(flags)
         self.assertTrue(all(flags[:n]) and not any(flags[n:]))  # 고깃집 묶음이 맨 위에 모여 있음
@@ -297,7 +297,7 @@ class PlacementTest(unittest.TestCase):
         ranked = recommend.rank(recs, 6, "금", "18:00", max_walk=20)
         self.assertIn("호가그릴", [x["name"] for x in ranked if x["type_priority"]])
         both = recommend.rank(recs, 6, "금", "18:00", max_walk=20, first_types=("meat", "chicken"))
-        n = sum(x["type_priority"] for x in both)
+        n = sum(x["type_priority"] and x["fit"] for x in both)
         self.assertTrue({x["food_type"] for x in both[:n]} <= {"meat", "chicken"} and "chicken" in {x["food_type"] for x in both[:n]})
 
     def test_naver_local_pick(self):
@@ -820,3 +820,19 @@ def test_budget_never_below_minimum():
     low = assess.score(r, 6, "금", "18:00", budget=10000)
     floor = assess.score(r, 6, "금", "18:00", budget=config.MIN_BUDGET_PER_PERSON)
     assert low["score"] == floor["score"]
+
+
+def test_priority_needs_known_hours_and_budget():
+    """'우선' 종류라도 영업시간을 모르거나 곧 마감이면 맨 위로 올리지 않아요."""
+    from mohyeon_eats import assess
+    r = _rec(category="육류,고기", menu="삼겹살 (200g)=12000")
+    unk = assess.score({**r, "hours": None}, 6, "금", "18:00")
+    assert unk["eligible"] and not unk["fit"]
+
+
+def test_cramped_penalty_grows_with_people():
+    from mohyeon_eats import assess
+    r = _rec()
+    r = {**r, "capacity": {**r["capacity"], "level": "caution"}}
+    s6, s8, s14 = (assess.score(r, n, "금", "18:00")["score"] for n in (6, 8, 14))
+    assert s6 > s8 > s14

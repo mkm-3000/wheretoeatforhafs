@@ -44,7 +44,7 @@ button,select,input{font:inherit;font-size:16px;color:var(--ink)}
 @media(max-width:700px){.top{position:static}.top .meta{display:none}.top .sep{display:none}.top .bar{gap:10px}.mode{width:100%}}
 </style>
 <header class="top"><div class="wrap bar">
-<img class="emblem" src="emblem-mosaic.png?v=20261214q" alt="" width="34" height="34">
+<img class="emblem" src="emblem-mosaic.png?v=20261214r" alt="" width="34" height="34">
 <h1>모현 맛집</h1>
 <i class="sep" aria-hidden="true"></i>
 <div class="mode" role="group" aria-label="모임 종류" id="mode">
@@ -202,9 +202,9 @@ select,input[type=number],input[type=time],input[type=month]{min-height:46px;bor
 
 
 
-<script src="data.js?v=20261214q"></script>
-<script src="score.js?v=20261214q"></script>
-<script src="config.js?v=20261214q"></script>
+<script src="data.js?v=20261214r"></script>
+<script src="score.js?v=20261214r"></script>
+<script src="config.js?v=20261214r"></script>
 <script>
 {
 const D = window.MOHYEON_DATA, S = window.MohyeonScore;
@@ -303,7 +303,7 @@ function run() {
   scoredAll = D.restaurants.filter(r => r.map_id && r.food_type !== "cafe").map(r => ({r, s: S.score(r, o, D.weights)}));
   cafesOpen = o.mode === "bab" ? cafeCandidates(o) : []; cafeSet = new Set(cafesOpen.map(x => x.r.map_id));
   ranked = scoredAll.filter(x => x.s.eligible && (x.r.walk_min || 99) <= o.walk && !(o.mode === "group" && x.r.capacity.level === "unlikely"))
-                    .sort((a, b) => (S.typePriority(b.r, o.types) - S.typePriority(a.r, o.types)) || b.s.score - a.s.score || a.r.walk_min - b.r.walk_min);
+                    .sort((a, b) => ((S.typePriority(b.r, o.types) && b.s.fit) - (S.typePriority(a.r, o.types) && a.s.fit)) || b.s.score - a.s.score || a.r.walk_min - b.r.walk_min);
   const excluded = scoredAll.length - ranked.length;
   $("list").innerHTML = ranked.length ? ranked.slice(0, 10).map((x, i) => card(x, i + 1)).join("") :
     `<div class="empty">조건에 맞는 곳이 없어요. 시간을 앞당기거나 걷는 거리를 늘려 보세요.</div>`;
