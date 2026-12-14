@@ -42,7 +42,7 @@ button,select,input{font:inherit;font-size:16px;color:var(--ink)}
 @media(max-width:900px){.top .emblem{width:120px;height:120px;top:calc(50% - 60px)}}
 @media(max-width:700px){.top .emblem{right:16px;top:20px;width:64px;height:64px;border-width:3px}.top .kicker,.top h1{margin-right:76px}}
 </style>
-<header class="band top"><img class="emblem" src="emblem-mosaic.png?v=20261214e" alt="" width="180" height="180"><div class="wrap">
+<header class="band top"><img class="emblem" src="emblem-mosaic.png?v=20261214f" alt="" width="180" height="180"><div class="wrap">
 <span class="kicker" id="kicker">동아리 회식 · 밥약 장소 추천</span>
 <h1>모현 <em>회식</em> 맛집 찾기</h1>
 <p id="intro">학교 주변 회식·밥약 장소를 골라 드려요.</p>
@@ -99,10 +99,7 @@ select,input[type=number],input[type=time],input[type=month]{min-height:46px;bor
 <label>날짜<select id="day"></select></label>
 <label>시작<input type="time" id="start" value="18:00" step="900"></label>
 </div>
-<div class="row">
-<label>1인 예상 지출(원)<input type="number" id="budget" min="3000" step="1000" inputmode="numeric"></label>
-<label>학교에서 걸어서 최대<select id="walk"><option value="15">15분</option><option value="20" selected>20분</option><option value="30">30분</option><option value="99">상관없음</option></select></label>
-</div>
+<label style="max-width:260px">1인 예상 지출(원)<input type="number" id="budget" min="3000" step="1000" inputmode="numeric"></label>
 <fieldset class="types" id="types"><legend id="typesLegend">먼저 볼 종류</legend><div class="chips" id="chips"></div></fieldset>
 <p class="holinote" id="holiNote" hidden></p>
 <label class="chk" id="needSeatRow"><input type="checkbox" id="needSeat"> 좁다는 후기가 있는 곳은 빼기</label>
@@ -210,9 +207,9 @@ select,input[type=number],input[type=time],input[type=month]{min-height:46px;bor
 
 
 
-<script src="data.js?v=20261214e"></script>
-<script src="score.js?v=20261214e"></script>
-<script src="config.js?v=20261214e"></script>
+<script src="data.js?v=20261214f"></script>
+<script src="score.js?v=20261214f"></script>
+<script src="config.js?v=20261214f"></script>
 <script>
 {
 const D = window.MOHYEON_DATA, S = window.MohyeonScore;
@@ -248,7 +245,7 @@ if (upcomingHolidays.length) {
   $("holiNote").hidden = false;
   $("holiNote").innerHTML = `${holiIcon(h)} <b>${md(h.d)}(${dowOf(h.d)}) ${esc(h.name)}</b> <button type="button" id="holiPick">이 날로 보기</button>`;
 }
-for (const k of ["people", "start", "walk"]) if (state[k] != null) $(k).value = state[k];
+for (const k of ["people", "start"]) if (state[k] != null) $(k).value = state[k];
 $("needSeat").checked = !!state.needSeat;
 let typeBoxes = [];
 const MODES = {
@@ -286,7 +283,7 @@ function opts() {
   const dsel = DAY_OPTS.find(x => x.value === $("day").value) || DAY_OPTS[0];
   return {people: Math.max(2, +$("people").value || 6), day: dsel.day, dayValue: dsel.value, holiday: dsel.holiday, holidayName: dsel.name,
           dayLabel: dsel.holiday ? `${md(dsel.date)}(${dsel.day}) ${dsel.name}` : `${dsel.day}요일(${md(dsel.date)})`, start: $("start").value || "18:00",
-          duration: MODES[state.mode].dur, budget: +$("budget").value || MODES[state.mode].budget, walk: +$("walk").value, mode: state.mode,
+          duration: MODES[state.mode].dur, budget: +$("budget").value || MODES[state.mode].budget, walk: 30, mode: state.mode,
           needSeat: state.mode === "group" && $("needSeat").checked, types: typeBoxes.filter(b => b.checked).map(b => b.value)};
 }
 
@@ -297,7 +294,7 @@ let ranked = [], scoredAll = [];
 function run() {
   const o = opts();
   state["types_" + o.mode] = o.types;
-  try { localStorage.setItem("mohyeon-opt", JSON.stringify({...state, mode: o.mode, ["types_" + o.mode]: o.types, people: o.people, day: o.dayValue, start: o.start, walk: o.walk, needSeat: o.needSeat, budget: $("budget").value})); } catch (e) {}
+  try { localStorage.setItem("mohyeon-opt", JSON.stringify({...state, mode: o.mode, ["types_" + o.mode]: o.types, people: o.people, day: o.dayValue, start: o.start, needSeat: o.needSeat, budget: $("budget").value})); } catch (e) {}
   scoredAll = D.restaurants.filter(r => r.map_id && r.food_type !== "cafe").map(r => ({r, s: S.score(r, o, D.weights)}));
   cafesOpen = cafeCandidates(o); cafeSet = new Set(cafesOpen.map(x => x.r.map_id));
   ranked = scoredAll.filter(x => x.s.eligible && (x.r.walk_min || 99) <= o.walk && (!o.needSeat || !["caution", "unlikely"].includes(x.r.capacity.level)))
@@ -535,7 +532,7 @@ $("rvForm").addEventListener("submit", async e => {
 });
 if (location.hash === "#review") setTimeout(() => $("review").scrollIntoView(), 300);
 
-for (const id of ["people", "day", "start", "budget", "walk", "needSeat"]) $(id).addEventListener("input", run);
+for (const id of ["people", "day", "start", "budget", "needSeat"]) $(id).addEventListener("input", run);
 if ($("holiPick")) $("holiPick").addEventListener("click", () => { $("day").value = "H" + upcomingHolidays[0].date; run(); });
 $("list").addEventListener("click", async e => {
   const p = e.target.closest(".pickcafe");
