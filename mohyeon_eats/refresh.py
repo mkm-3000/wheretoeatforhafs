@@ -45,6 +45,20 @@ def run(records: list[dict], localdata_paths: list[Path] | None = None, as_of: d
             q = f"{r['name'].split(' ')[0]} 모현"
             items = naver_blog.search(naver_id, naver_secret, q)
             report["naver"][r.get("kakao_id") or r["name"]] = naver_blog.activity(items, r["name"], as_of)
+        # 공휴일 영업 여부를 예년 후기로 판단하려고 설날·추석·크리스마스·공휴일 글을 따로 찾아요
+        from . import holidays as holidays_mod
+        report["naver_holiday"] = {}
+        for r in records:
+            if r["status"]["code"] in ("closed", "street"):
+                continue
+            ev = {}
+            for kind, word in holidays_mod.KIND_QUERIES.items():
+                try:
+                    items = naver_blog.search(naver_id, naver_secret, f"{r['name'].split(' ')[0]} 모현 {word}")
+                    ev[kind] = naver_blog.holiday_evidence(items, r["name"], kind)
+                except Exception:
+                    continue
+            report["naver_holiday"][r.get("kakao_id") or r["name"]] = ev
         # 카카오맵에 없는 가게는 네이버 지역 검색으로 위치를 찾아 둡니다 (지도·추천 후보에 넣기 위해)
         from .sources import naver_local
         report["naver_local"] = {}
@@ -110,6 +124,9 @@ def apply_report(records: list[dict], report: dict) -> None:
     delisted = set((report.get("kakao") or {}).get("delisted") or [])
     for r in records:
         key = r.get("kakao_id") or r["name"]
+        hol = (report.get("naver_holiday") or {}).get(key)
+        if hol:
+            r["holiday_open"] = hol
         nv = (report.get("naver") or {}).get(key)
         if nv:
             r["naver_blog"] = nv
@@ -178,6 +195,8 @@ def merge_with_previous(new: dict, old: dict | None) -> dict:
         out["kakao"] = old["kakao"]
     if not new.get("naver") and old.get("naver"):
         out["naver"] = old["naver"]
+    if not new.get("naver_holiday") and old.get("naver_holiday"):
+        out["naver_holiday"] = old["naver_holiday"]
     if not new.get("naver_local") and old.get("naver_local"):
         out["naver_local"] = old["naver_local"]
     return out

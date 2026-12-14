@@ -79,3 +79,27 @@ def activity(items: list[dict], name: str, as_of: date) -> dict:
         "polarity_sum": sum(polarity(t) for _, t, _ in rel if not AD.search(t)),
         "polarity_posts": sum(1 for _, t, _ in rel if not AD.search(t) and polarity(t) != 0),
     }
+
+
+# 공휴일 영업 여부: '가게 이름 + 모현 + 설날/추석/크리스마스/공휴일'로 찾은 글에서 예년 사례를 셉니다.
+HOLIDAY_WORDS = {"seollal": r"설날|설 ?연휴|구정|명절", "chuseok": r"추석|한가위|명절",
+                 "christmas": r"크리스마스|성탄|이브", "holiday": r"공휴일|빨간 ?날|연휴|휴일"}
+HOLIDAY_CLOSED = re.compile(r"휴무|쉽니다|쉬어요|쉬는 ?날|쉰다|쉬더|문을? 닫|휴업|안 ?열|영업 ?안|영업하지 않")
+HOLIDAY_OPEN = re.compile(r"영업|문 ?열|오픈|정상|먹었|먹고 ?왔|다녀|방문|갔어|갔다|웨이팅")
+
+
+def holiday_evidence(items: list[dict], name: str, kind: str) -> dict:
+    """가게 이름과 공휴일 말이 함께 나온 글에서 '쉬었다'와 '열었다(먹었다)' 사례를 셉니다."""
+    key = re.sub(r"\s+", "", name.split(" ")[0])
+    branch = len(name.split(" ")) > 1 and name.split(" ")[-1].endswith("점")
+    word = re.compile(HOLIDAY_WORDS[kind])
+    op = cl = 0
+    for it in items:
+        text = TAG.sub("", it.get("title", "") + " " + it.get("description", ""))
+        if key not in re.sub(r"\s+", "", text) or not word.search(text) or (branch and not LOCAL.search(text)):
+            continue
+        if HOLIDAY_CLOSED.search(text):
+            cl += 1
+        elif HOLIDAY_OPEN.search(text):
+            op += 1
+    return {"open": op, "closed": cl}

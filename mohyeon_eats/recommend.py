@@ -8,7 +8,8 @@ from . import assess, config
 def rank(records: list[dict], people: int = 6, day: str = "금", start: str = "18:00",
          duration_min: int | None = None, budget: int | None = None, max_walk: int | None = None,
          include_alcohol_focused: bool = False, meat_first: bool = True,
-         first_types: tuple[str, ...] | None = None, mode: str = "group", cafes: bool = False) -> list[dict]:
+         first_types: tuple[str, ...] | None = None, mode: str = "group", cafes: bool = False,
+         holiday: str | None = None) -> list[dict]:
     """budget은 1인 예상 지출액(원). first_types(기본: 고깃집)에 든 종류 중 영업 중·영업 추정인 곳을 맨 위에 둡니다.
     meat_first=False 이고 first_types 를 주지 않으면 점수 순서로만 봐요."""
     if first_types is None:
@@ -21,7 +22,7 @@ def rank(records: list[dict], people: int = 6, day: str = "금", start: str = "1
             continue
         if r["alcohol"]["level"] == "focused" and not include_alcohol_focused:
             continue
-        s = assess.score(r, people, day, start, duration_min, budget, mode=mode)
+        s = assess.score(r, people, day, start, duration_min, budget, mode=mode, holiday=holiday)
         if not s["eligible"]:
             continue
         if max_walk is not None and (r.get("walk_min") or 99) > max_walk:

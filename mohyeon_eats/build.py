@@ -7,6 +7,7 @@ import json
 import sqlite3
 from pathlib import Path
 
+from . import holidays as holidays_mod
 from . import assess, config, geo
 from . import walk as walk_mod
 
@@ -207,6 +208,7 @@ def page_payload(records: list[dict], report: dict | None = None) -> dict:
         "bab_budget": config.BAB_BUDGET_PER_PERSON,
         "weights": config.Weights().__dict__,
         "food_types": config.FOOD_TYPES,
+        "holidays": holidays_mod.load(),
         "group_types": list(config.GROUP_TYPES), "bab_types": list(config.BAB_TYPES),
         "restaurants": records,
     }

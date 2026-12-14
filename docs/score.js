@@ -70,6 +70,16 @@
     return (h ? h + "시간" : "") + (h && mm ? " " : "") + (mm || !h ? mm + "분" : "");
   }
 
+  // 공휴일 영업 여부를 예년 후기로 판단 (holidays.py 의 judge 와 같음)
+  var KIND_LABELS = { seollal: "설 연휴", chuseok: "추석 연휴", christmas: "성탄절", holiday: "공휴일" };
+  function holidayJudge(rec, kind) {
+    var label = KIND_LABELS[kind] || "공휴일", ev = (rec.holiday_open || {})[kind] || {}, op = ev.open || 0, cl = ev.closed || 0;
+    if (cl && cl >= op) return { factor: 0.5, reason: null, caution: "⚠ 예년 " + label + "에 쉬었다는 후기가 " + cl + "건 있어요. 꼭 전화로 확인하세요" };
+    if (op) return { factor: 1, reason: "예년 " + label + "에도 영업한 후기 " + op + "건", caution: null };
+    if (kind === "seollal" || kind === "chuseok") return { factor: 0.85, reason: null, caution: label + "엔 쉬는 가게가 많은데 예년 후기가 없어요. 전화로 확인하세요" };
+    return { factor: 1, reason: null, caution: label + " 영업은 예년 후기가 없어 전화로 확인하세요" };
+  }
+
   function fmtWon(n) { return n.toLocaleString("ko-KR"); }
 
   // 고깃집(소고기·돼지고기 구이집) 여부는 데이터를 만들 때 mohyeon_eats/assess.py 의 is_meat 로 정해 rec.meat 에 넣어 둬요.
@@ -133,11 +143,12 @@
     if (rec.same_building_adult && rec.same_building_adult.length) cautions.push("같은 건물에 유흥주점이 있어요 (다른 업소)");
     if (rec.alcohol.level === "common") { cautions.push(rec.alcohol.label); if (opt.mode === "bab") total *= 0.9; }
     if (opt.mode === "bab" && rec.food_type === "meat") { total *= 0.85; cautions.push("밥약·동팅엔 고깃집을 잘 가지 않아요"); }
+    if (opt.holiday) { var hj = holidayJudge(rec, opt.holiday); total *= hj.factor; if (hj.reason) reasons.push(hj.reason); if (hj.caution) cautions.push(hj.caution); }
     if (opt.mode === "bab" && rec.mood && rec.mood.length) reasons.push("분위기: " + rec.mood.slice(0, 3).join(", "));
     return { score: Math.round(total * 10) / 10, eligible: true, reasons: reasons, cautions: cautions };
   }
 
-  var api = { parseHours: parseHours, openDuring: openDuring, room: room, fmtTime: fmtTime, dur: dur, score: score, mins: mins, isMeat: isMeat, meatPriority: meatPriority, typePriority: typePriority, estimateFor: estimateFor };
+  var api = { holidayJudge: holidayJudge, parseHours: parseHours, openDuring: openDuring, room: room, fmtTime: fmtTime, dur: dur, score: score, mins: mins, isMeat: isMeat, meatPriority: meatPriority, typePriority: typePriority, estimateFor: estimateFor };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.MohyeonScore = api;
 })(this);
