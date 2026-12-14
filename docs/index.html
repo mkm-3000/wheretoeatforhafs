@@ -42,10 +42,10 @@ button,select,input{font:inherit;font-size:16px;color:var(--ink)}
 @media(max-width:900px){.top .emblem{width:120px;height:120px;top:calc(50% - 60px)}}
 @media(max-width:700px){.top .emblem{right:16px;top:20px;width:64px;height:64px;border-width:3px}.top .kicker,.top h1{margin-right:76px}}
 </style>
-<header class="band top"><img class="emblem" src="emblem-mosaic.png?v=20261214d" alt="" width="180" height="180"><div class="wrap">
+<header class="band top"><img class="emblem" src="emblem-mosaic.png?v=20261214e" alt="" width="180" height="180"><div class="wrap">
 <span class="kicker" id="kicker">동아리 회식 · 밥약 장소 추천</span>
 <h1>모현 <em>회식</em> 맛집 찾기</h1>
-<p id="intro">학교 주변 식당을 동아리 회식과 선후배 밥약 조건으로 골라 드려요. 몇 명인지, 언제 가는지, 1인에 얼마쯤 쓸지 정하면 영업 여부와 매장, 가격, 거리를 따져 순위를 매기고, 밥 먹고 갈 카페까지 이어 드려요.</p>
+<p id="intro">학교 주변 회식·밥약 장소를 골라 드려요.</p>
 <div class="meta" id="meta"></div>
 </div></header>
 
@@ -71,9 +71,6 @@ select,input[type=number],input[type=time],input[type=month]{min-height:46px;bor
 [hidden]{display:none!important}
 .holinote{margin:-6px 0 0;padding:10px 14px;border-radius:10px;background:rgba(245,184,0,.14);font-size:15px}
 .holinote button{font:inherit;font-weight:700;border:0;background:none;color:var(--blue);cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px}
-.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:-6px}
-.presets button{min-height:36px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);cursor:pointer;font-size:14px}
-.presets button[aria-pressed=true]{border-color:var(--navy);color:var(--navy);font-weight:700}
 .types legend{font-weight:600;font-size:15px;margin-bottom:6px;padding:0}
 .types label{position:relative}
 .types input{position:absolute;opacity:0;inset:0;cursor:pointer}
@@ -97,20 +94,15 @@ select,input[type=number],input[type=time],input[type=month]{min-height:46px;bor
 <button type="button" data-m="group" aria-pressed="true">동아리 회식</button>
 <button type="button" data-m="bab" aria-pressed="false">밥약·동팅 <small>(1:1)</small></button>
 </div>
-<p class="modenote note" id="modeNote"></p>
 <div class="row3">
 <label>인원<input type="number" id="people" min="2" max="30" value="6" inputmode="numeric"></label>
 <label>날짜<select id="day"></select></label>
 <label>시작<input type="time" id="start" value="18:00" step="900"></label>
 </div>
-<div class="presets" id="presets" role="group" aria-label="시작 시각 빠르게 고르기">
-<button type="button" data-t="12:00">점심 12시</button><button type="button" data-t="16:30">방과후 4시 반</button><button type="button" data-t="18:00">저녁 6시</button>
-</div>
 <div class="row">
 <label>1인 예상 지출(원)<input type="number" id="budget" min="3000" step="1000" inputmode="numeric"></label>
 <label>학교에서 걸어서 최대<select id="walk"><option value="15">15분</option><option value="20" selected>20분</option><option value="30">30분</option><option value="99">상관없음</option></select></label>
 </div>
-<p class="note" id="durNote" style="margin:-6px 0 0"></p>
 <fieldset class="types" id="types"><legend id="typesLegend">먼저 볼 종류</legend><div class="chips" id="chips"></div></fieldset>
 <p class="holinote" id="holiNote" hidden></p>
 <label class="chk" id="needSeatRow"><input type="checkbox" id="needSeat"> 좁다는 후기가 있는 곳은 빼기</label>
@@ -129,8 +121,7 @@ select,input[type=number],input[type=time],input[type=month]{min-height:46px;bor
 .rank{font-family:"Black Han Sans",sans-serif;font-size:34px;line-height:1;color:var(--blue)}
 .card h3{font-size:20px;font-weight:800}
 .cat{color:var(--mute);font-size:14px;font-weight:400;margin-left:6px}
-.sc{text-align:right;white-space:nowrap;line-height:1.1}.sc b{font-size:26px;font-weight:800}.sc span{display:block;font-size:12px;color:var(--mute)}
-.facts{grid-column:2/4;margin-top:-18px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px}
+.facts{grid-column:2/4;margin-top:-4px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px}
 .facts span{white-space:nowrap}
 .badges{grid-column:2/4;display:flex;flex-wrap:wrap;gap:6px}
 .bd{font-size:13px;padding:3px 9px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
@@ -144,14 +135,14 @@ select,input[type=number],input[type=time],input[type=month]{min-height:46px;bor
 .more ul{margin:0;padding-left:18px;color:var(--mute)}
 .links{grid-column:2/4;display:flex;flex-wrap:wrap;gap:10px;font-size:14px}
 .links a{color:var(--ink);font-weight:600}
+.links .rvbtn{margin:0;border:0;background:none;padding:0;min-height:0;font:inherit;font-size:14px;color:var(--blue);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .empty{padding:28px;border:1.5px dashed var(--line);border-radius:14px;color:var(--mute)}
-@media(max-width:600px){.facts{margin-top:0}.card{grid-template-columns:40px minmax(0,1fr)}.sc{grid-column:2;text-align:left}.facts,.badges,.why,.guide,.more,.links{grid-column:1/3}.rank{font-size:28px}}
+@media(max-width:600px){.facts{margin-top:0}.card{grid-template-columns:40px minmax(0,1fr)}.facts,.badges,.why,.guide,.more,.links{grid-column:1/3}.rank{font-size:28px}}
 </style>
 <section class="band res"><div class="wrap">
 <h2 id="resTitle">추천 순위</h2>
 <div class="sum" id="sum"></div>
 <div class="list" id="list"></div>
-<p class="note" style="margin-top:14px">1인 비용과 거리는 어림값이에요. 가기 전에 전화로 자리와 영업시간을 꼭 확인하세요.</p>
 </div></section>
 
 <style>
@@ -197,7 +188,7 @@ select,input[type=number],input[type=time],input[type=month]{min-height:46px;bor
 </style>
 <section class="band rv" id="review"><div class="wrap">
 <h2>후기 남기기</h2>
-<p style="max-width:70ch;margin-top:0" id="rvIntro">로그인 없이 익명으로 남길 수 있어요. 관리자가 확인한 뒤 웹페이지에 반영되고, 모인 후기는 자리·실제 1인 비용·분위기 판단에 쓰여요. 전화번호, 이메일, 인터넷 주소는 자동으로 지워요.</p>
+<p style="max-width:70ch;margin-top:0" id="rvIntro">로그인 없이 익명으로 남길 수 있어요.</p>
 <form class="rvf" id="rvForm" novalidate>
 <label>가게<select id="rvPlace" required></select></label>
 <div><div style="font-weight:600;font-size:15px;margin-bottom:6px">별점</div><div class="stars" role="radiogroup" aria-label="별점" id="rvStars"></div></div>
@@ -217,30 +208,11 @@ select,input[type=number],input[type=time],input[type=month]{min-height:46px;bor
 </form>
 </div></section>
 
-<style>
-.gone{border-top:1px solid var(--line)}
-.gone table{width:100%;border-collapse:collapse;font-size:15px}
-.gone th,.gone td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-.gone th{font-size:13px;color:var(--mute);font-weight:600}
-.gone td:first-child{font-weight:600;white-space:nowrap}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
-</style>
-<section class="band gone"><div class="wrap">
-<h2>가이드엔 있지만 지도에서 찾지 못한 곳</h2>
-<p style="max-width:70ch;margin-top:0">'모현어제훈민정식' 가이드에 있던 곳 중 카카오맵에서 다시 찾지 못한 가게예요. 폐업했거나 이름을 바꿨거나 옮겼을 수 있어요. 공식 인허가 자료에서 같은 이름을 찾은 곳은 그 결과(폐업 날짜 등)를 상태에 적었어요.</p>
-<table class="stack"><thead><tr><th>가게</th><th>분류</th><th>가이드에 적힌 말</th><th>상태</th></tr></thead><tbody id="gone"></tbody></table>
-</div></section>
-
-<section class="band gone" id="adultBand" hidden><div class="wrap">
-<h2>모현읍에서 영업 중인 유흥·단란주점</h2>
-<p style="max-width:70ch;margin-top:0" id="adultNote"></p>
-<table class="stack"><thead><tr><th>업소</th><th>업종</th><th>주소</th><th>같은 건물 식당</th></tr></thead><tbody id="adult"></tbody></table>
-</div></section>
 
 
-<script src="data.js?v=20261214d"></script>
-<script src="score.js?v=20261214d"></script>
-<script src="config.js?v=20261214d"></script>
+<script src="data.js?v=20261214e"></script>
+<script src="score.js?v=20261214e"></script>
+<script src="config.js?v=20261214e"></script>
 <script>
 {
 const D = window.MOHYEON_DATA, S = window.MohyeonScore;
@@ -263,17 +235,18 @@ for (const w of "금토일") {
   DAY_OPTS.push({value: w, day: w, date: d, label: `${w}요일 (${md(d)})`, holiday: null, name: null});
 }
 DAY_OPTS.sort((a, b) => a.date - b.date);
-const HOLI_ICON = {christmas: "🎄", seollal: "🧧", chuseok: "🌕", holiday: "🎌"};
+const HOLI_ICON = {christmas: "🎄", seollal: "🎊", chuseok: "🌕", holiday: "📅"};
+const holiIcon = h => h.name === "신정" ? "🎉" : (HOLI_ICON[h.kind] || "📅");
 const upcomingHolidays = (D.holidays || []).map(h => ({...h, d: new Date(h.date + "T00:00:00")}))
   .filter(h => h.d >= today && (h.d - today) / 864e5 <= 60);
 for (const h of upcomingHolidays) DAY_OPTS.push({value: "H" + h.date, day: dowOf(h.d), date: h.d, holiday: h.kind, name: h.name,
-  label: `${HOLI_ICON[h.kind] || "🎌"} ${md(h.d)}(${dowOf(h.d)}) ${h.name}`});
+  label: `${holiIcon(h)} ${md(h.d)}(${dowOf(h.d)}) ${h.name}`});
 $("day").innerHTML = DAY_OPTS.map(o => `<option value="${o.value}">${esc(o.label)}</option>`).join("");
 $("day").value = DAY_OPTS.some(o => o.value === state.day) ? state.day : DAY_OPTS[0].value;
 if (upcomingHolidays.length) {
   const h = upcomingHolidays[0];
   $("holiNote").hidden = false;
-  $("holiNote").innerHTML = `${HOLI_ICON[h.kind] || "🎌"} 다가오는 공휴일: <b>${md(h.d)}(${dowOf(h.d)}) ${esc(h.name)}</b> · 예년 후기로 그날 영업하는지도 따져 드려요. <button type="button" id="holiPick">이 날로 보기</button>`;
+  $("holiNote").innerHTML = `${holiIcon(h)} <b>${md(h.d)}(${dowOf(h.d)}) ${esc(h.name)}</b> <button type="button" id="holiPick">이 날로 보기</button>`;
 }
 for (const k of ["people", "start", "walk"]) if (state[k] != null) $(k).value = state[k];
 $("needSeat").checked = !!state.needSeat;
@@ -296,16 +269,12 @@ state.mode = state.mode === "bab" ? "bab" : "group";
 function setMode(m, reset) {
   state.mode = m;
   document.querySelectorAll("#mode button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === m));
-  $("modeNote").textContent = MODES[m].note;
   if (reset) {
     $("people").value = MODES[m].people; $("budget").value = "";
   }
   // 고른 종류는 모드마다 따로 기억해요 (예전 버전의 'types'는 쓰지 않음)
   const saved = state["types_" + m];
   renderChips(m, Array.isArray(saved) ? saved.filter(t => MODES[m].types.includes(t)) : MODES[m].first);
-  $("durNote").textContent = m === "bab"
-    ? "밥약은 보통 30분~1시간이에요. 시작 시각만 고르면, 1시간 기준으로 가게 마감까지 여유가 있는지 카드에 알려 드려요."
-    : "회식은 길어야 2시간이에요. 시작 시각만 고르면, 2시간 기준으로 가게 마감까지 여유가 있는지 카드에 알려 드려요.";
   $("needSeatRow").hidden = m === "bab";  // 둘이 가는 밥약엔 매장 크기가 의미 없어요
   $("resTitle").textContent = MODES[m].title; $("cafeTitle").textContent = MODES[m].cafeTitle;
   $("budget").placeholder = MODES[m].budget.toLocaleString("ko-KR") + " (기본)";
@@ -334,10 +303,9 @@ function run() {
   ranked = scoredAll.filter(x => x.s.eligible && (x.r.walk_min || 99) <= o.walk && (!o.needSeat || !["caution", "unlikely"].includes(x.r.capacity.level)))
                     .sort((a, b) => (S.typePriority(b.r, o.types) - S.typePriority(a.r, o.types)) || b.s.score - a.s.score || a.r.walk_min - b.r.walk_min);
   const excluded = scoredAll.length - ranked.length;
-  $("sum").innerHTML = `<span><b>${ranked.length}</b> 곳이 조건에 맞아요</span><span class="note">${o.mode === "bab" ? "밥약·동팅 · " : ""}${o.types.length ? o.types.map(t => D.food_types[t]).join("·") + " 먼저 · " : ""}${o.people}명 · ${esc(o.dayLabel)} ${esc(o.start)} 시작(최대 ${durText(o.duration)} 기준) · 1인 예상 지출 ${won(o.budget)} · 술집과 그 시각에 문 닫은 곳 등 ${excluded}곳 제외${o.holiday ? " · 공휴일 영업은 영업 안내나 예년 후기가 있는 가게에만 표시했어요. 나머지는 전화로 확인하세요" : ""}</span>`;
+  $("sum").innerHTML = `<span><b>${ranked.length}</b>곳</span><span class="note">${esc(o.dayLabel)} ${esc(o.start)}${o.types.length ? " · " + o.types.map(t => D.food_types[t]).join("·") + " 먼저" : ""}${o.holiday ? " · 공휴일 영업은 근거가 있는 곳만 표시했어요" : ""}</span>`;
   $("list").innerHTML = ranked.length ? ranked.slice(0, 15).map((x, i) => card(x, i + 1)).join("") :
     `<div class="empty">조건에 맞는 곳이 없어요. 시간을 앞당기거나 걷는 거리를 늘려 보세요.</div>`;
-  document.querySelectorAll("#presets button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === o.start));
   if (!ranked.some(x => x.r.map_id === pickId)) pickId = null;
   renderCafes();
   draw();
@@ -364,12 +332,12 @@ function nearCafes(r, k) {  // 밥약은 분위기 단서가 있는 카페를 5�
 }
 function renderCafes() {
   const o = opts(), base = (ranked.find(x => x.r.map_id === pickId) || ranked[0] || {}).r;
-  if (!cafesOpen.length) { $("cafeLead").textContent = `${endTime(o)}쯤 여는 카페가 없어요. 시작 시각을 앞당겨 보세요.`; $("cafeList").innerHTML = ""; return; }
+  if (!cafesOpen.length) { $("cafeLead").textContent = `${endTime(o)}쯤 여는 카페가 없어요.`; $("cafeList").innerHTML = ""; return; }
   let list = cafesOpen.map(x => ({...x, w: base && base.lat ? walkBetween(base, x.r) : null})).filter(x => !x.w || x.w.min <= 15);
   // 밥약은 분위기 좋은 곳을 먼저, 회식은 가까운 곳을 먼저 (여럿이 이동하니까)
   const bonus = x => o.mode === "bab" && (x.r.mood || []).length ? 350 : 0;
   list.sort((a, b) => a.w && b.w ? (a.w.m - bonus(a)) - (b.w.m - bonus(b)) : b.s.score - a.s.score);
-  $("cafeLead").innerHTML = base ? `<b>${esc(base.name)}</b>에서 ${o.start}부터 ${durText(o.duration)} 머문 뒤(${endTime(o)}쯤) 문을 연 카페예요. 다른 식당 기준으로 보려면 식당 카드의 '이 식당 근처 카페 보기'를 누르세요.` : `${endTime(o)}쯤 문을 연 카페예요.`;
+  $("cafeLead").innerHTML = base ? `<b>${esc(base.name)}</b> 근처 · ${endTime(o)}쯤 여는 곳` : `${endTime(o)}쯤 여는 곳`;
   $("cafeList").innerHTML = list.slice(0, 8).map(({r, w}) => `<article class="cafe">
 <h3>${esc(r.name)}</h3>
 ${w ? `<span class="from">${esc(base.name)}에서 걸어서 약 ${w.min}분</span>` : ""}
@@ -386,20 +354,19 @@ function shareText(r, o) {
 function card({r, s}, n) {
   const g = r.guide ? `<p class="guide">가이드: ${esc(r.guide.note)}</p>` : "";
   const ev = (t, a) => a && a.length ? `<h4>${t}</h4><ul>${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
-  const close = r.weekday_close ? `평일 ${esc(r.weekday_close)} 마감` : "영업시간 미등록";
-  const off = r.closed_days ? ` · ${esc(r.closed_days)} 휴무` : "";
-  const rating = r.rating_combined != null ? `★ ${r.rating_combined} <span class="note">(네이버·후기 종합)</span>` : "별점 근거 부족";
+  const rating = r.rating_combined != null ? `<span>★ ${r.rating_combined}</span>` : "";
+  // 카드에는 꼭 필요한 것만: 걷는 시간·1인 비용과 겹치는 이유는 빼고, 상태·자리 배지는 눈여겨볼 때만 보여 줘요
+  const reasons = s.reasons.slice(1).filter(x => !/^학교에서 걸어서|^1인 약/.test(x));
   return `<article class="card" id="c${esc(r.map_id)}">
 <div class="rank">${n}</div>
 <div><h3>${esc(r.name)}<span class="cat">${esc(r.category)}</span></h3></div>
-<div class="sc"><b>${Math.round(s.score)}</b><span>점 / 100</span></div>
-<div class="facts"><span>1인 약 <strong>${won(S.estimateFor(r, opts().people, opts().start))}</strong></span><span>도보 ${r.walk_source === "kakao" ? "" : "약 "}${r.walk_min}분 · ${r.walk_source === "kakao" && r.walk_route_m ? (r.walk_route_m / 1000).toFixed(1) + "km" : "약 " + (r.distance_m * 1.35 / 1000).toFixed(1) + "km"}</span><span>${close}${off}</span><span>${rating}</span></div>
-<div class="badges">${r.food_type ? `<span class="bd g">${esc(D.food_types[r.food_type])}</span>` : ""}${badge(r.status.code, r.status.label, ST)}${badge(r.capacity.level, r.capacity.label.replace(/^\d+명/, opts().people + "명"), CAP)}${r.alcohol.level !== "low" ? badge(r.alcohol.level, r.alcohol.label, AL) : ""}${r.good_price_shop ? '<span class="bd g">착한가격업소</span>' : ""}</div>
+<div class="facts"><span${(S.estimateFor(r, opts().people, opts().start) || 0) > opts().budget ? ' class="w"' : ""}>1인 약 <strong>${won(S.estimateFor(r, opts().people, opts().start))}</strong></span><span>도보 ${r.walk_source === "kakao" ? "" : "약 "}${r.walk_min}분 · ${r.walk_source === "kakao" && r.walk_route_m ? (r.walk_route_m / 1000).toFixed(1) + "km" : "약 " + (r.distance_m * 1.35 / 1000).toFixed(1) + "km"}</span>${rating}</div>
+<div class="badges">${r.food_type ? `<span class="bd g">${esc(D.food_types[r.food_type])}</span>` : ""}${r.status.code !== "active" ? badge(r.status.code, r.status.label, ST) : ""}${opts().mode === "group" && ["caution", "unlikely", "confirmed"].includes(r.capacity.level) ? badge(r.capacity.level, r.capacity.label, CAP) : ""}${r.alcohol.level === "focused" || (opts().mode === "bab" && r.alcohol.level !== "low") ? badge(r.alcohol.level, r.alcohol.label, AL) : ""}${r.good_price_shop ? '<span class="bd g">착한가격업소</span>' : ""}</div>
 ${r.community ? `<p class="cm">승인된 후기 <b>${r.community.count}건</b>${r.community.rating_avg ? ` · ★ ${r.community.rating_avg}` : ""}${r.community.cost_median ? ` · 실제 1인 약 ${won(r.community.cost_median)}` : ""}</p>` : ""}
-<ul class="why">${s.reasons.slice(1).map(x => `<li>${esc(x)}</li>`).join("")}${s.cautions.filter(x => x !== r.status.label && x !== r.alcohol.label).map(x => `<li class="c">${esc(x)}</li>`).join("")}</ul>
+<ul class="why">${reasons.map(x => `<li>${esc(x)}</li>`).join("")}${s.cautions.filter(x => x !== r.status.label && x !== r.alcohol.label).filter(x => !/^1인/.test(x)).map(x => `<li class="c">${esc(x)}</li>`).join("")}</ul>
 ${g}
 ${r.lat && cafesOpen.length ? `<p class="near">${opts().mode === "bab" ? "밥 먹고 갈 카페" : "2차 카페"}: ${nearCafes(r, 2).map(x => `<b>${esc(x.r.name)}</b> 약 ${x.w.min}분`).join(" · ")} <button type="button" class="pickcafe" data-pick="${esc(r.map_id)}">이 식당 근처 카페 보기</button></p>` : ""}
-<details class="more"><summary>판단 근거와 메뉴 보기</summary>
+<details class="more"><summary>메뉴·영업시간 더 보기</summary>
 ${ev("영업 상태", r.status.evidence)}${r.location_source ? ev("위치", [r.location_source + " (카카오맵 장소 목록에 없어 직접 넣은 위치)"]) : ""}${ev("별점 근거", r.rating_sources)}${ev("자리", r.capacity.evidence)}${ev("술", r.alcohol.evidence)}
 <h4>가격</h4><ul><li>${esc(r.estimate.method)}</li>${(r.menu || "").split(";").filter(Boolean).map(m => { const i = m.lastIndexOf("="); return `<li>${esc(m.slice(0, i))} ${(+m.slice(i + 1)).toLocaleString("ko-KR")}원</li>`; }).join("")}</ul>
 <h4>영업시간</h4><ul><li>${esc(r.hours || "등록 안 됨")}</li></ul>
@@ -407,8 +374,7 @@ ${r.community ? `<h4>후기</h4><ul>${r.community.recent.map(v => `<li>${v.ratin
 ${r.parking ? `<h4>주차</h4><ul><li>${esc(r.parking)}</li></ul>` : ""}
 ${r.pay_options && r.pay_options.length ? `<h4>결제</h4><ul><li>${esc(r.pay_options.join(", "))}</li></ul>` : ""}
 </details>
-<button type="button" class="rvbtn" data-rv="${esc(r.map_id)}">이 가게 후기 남기기</button>
-<div class="links"><a href="${esc(r.map_url)}" target="_blank" rel="noopener">${r.kakao_id ? "카카오맵에서 보기" : "네이버 지도에서 보기"}</a><button type="button" class="share" data-share="${esc(r.map_id)}">공유하기</button>${r.tel ? `<span>전화 ${esc(r.tel)}</span>` : ""}<span class="note">${esc(r.address || "")}</span></div>
+<div class="links"><a href="${esc(r.map_url)}" target="_blank" rel="noopener">${r.kakao_id ? "카카오맵에서 보기" : "네이버 지도에서 보기"}</a><button type="button" class="share" data-share="${esc(r.map_id)}">공유하기</button>${r.tel ? `<a href="tel:${esc(r.tel)}">전화하기</a>` : ""}<button type="button" class="rvbtn" data-rv="${esc(r.map_id)}">후기 남기기</button></div>
 </article>`;
 }
 
@@ -513,18 +479,6 @@ svg.addEventListener("click", e => {
 const mapRO = new ResizeObserver(() => { if (!kmap) draw(); }); mapRO.observe(svg);
 loadKakao();
 
-$("gone").innerHTML = D.restaurants.filter(r => !r.map_id).map(r =>
-  `<tr><td data-l="가게">${esc(r.name)}</td><td data-l="분류">${esc(r.guide.section)}</td><td data-l="가이드">${esc(r.guide.note)}</td><td data-l="상태">${esc(r.status.label)}</td></tr>`).join("");
-
-if (D.adult_venues && D.license_checked) {
-  const same = b => D.restaurants.filter(r => (r.same_building_adult || []).some(v => b.includes(v.name))).map(r => r.name);
-  $("adultBand").hidden = false;
-  const kinds = D.license_kinds || [], missing = ["유흥주점", "단란주점"].filter(k => !kinds.includes(k));
-  $("adultNote").textContent = `공식 인허가 자료(행정안전부 식품 인허가 중 ${kinds.join("·")}, ${D.license_checked} 반영)에서`
-    + (missing.length ? ` 확인했어요. ${missing.join("·")} 자료는 아직 반영하지 않았어요. 아래는` : "")
-    + ` 모현읍 주소로 영업 중인 업소예요. 청소년이 들어갈 수 없는 곳이라 추천에 나오지 않아요. 같은 건물에 있는 식당은 다른 업소지만 카드에 주의로 표시해요.`;
-  $("adult").innerHTML = D.adult_venues.length ? D.adult_venues.map(v => `<tr><td data-l="업소">${esc(v.name)}</td><td data-l="업종">${esc(v.service)}${v.biz_type && v.biz_type !== v.service ? " · " + esc(v.biz_type) : ""}</td><td data-l="주소">${esc(v.address.split(" 경기도")[0])}</td><td data-l="같은 건물">${esc(same(v.name).join(", ") || "-")}</td></tr>`).join("") : `<tr><td colspan="4">모현읍 주소의 영업 중인 업소가 없어요.</td></tr>`;
-}
 
 // 후기 남기기
 const CFG = window.MOHYEON_CONFIG || {};
@@ -583,7 +537,6 @@ if (location.hash === "#review") setTimeout(() => $("review").scrollIntoView(), 
 
 for (const id of ["people", "day", "start", "budget", "walk", "needSeat"]) $(id).addEventListener("input", run);
 if ($("holiPick")) $("holiPick").addEventListener("click", () => { $("day").value = "H" + upcomingHolidays[0].date; run(); });
-$("presets").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { $("start").value = b.dataset.t; run(); } });
 $("list").addEventListener("click", async e => {
   const p = e.target.closest(".pickcafe");
   if (p) { pickId = p.dataset.pick; renderCafes(); $("cafeBand").scrollIntoView({behavior: "smooth", block: "start"}); return; }
