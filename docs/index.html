@@ -44,7 +44,7 @@ button,select,input{font:inherit;font-size:16px;color:var(--ink)}
 @media(max-width:700px){.top{position:static}.top .meta{display:none}.top .sep{display:none}.top .bar{gap:10px}.mode{width:100%}}
 </style>
 <header class="top"><div class="wrap bar">
-<img class="emblem" src="emblem-mosaic.png?v=20261214k" alt="" width="34" height="34">
+<img class="emblem" src="emblem-mosaic.png?v=20261214l" alt="" width="34" height="34">
 <h1>모현 맛집</h1>
 <i class="sep" aria-hidden="true"></i>
 <div class="mode" role="group" aria-label="모임 종류" id="mode">
@@ -100,7 +100,7 @@ select,input[type=number],input[type=time],input[type=month]{min-height:46px;bor
 <p class="holinote" id="holiNote" hidden></p>
 </form>
 <div class="mapbox"><div class="fig" id="map" aria-label="학교 기준 식당 위치 지도"><svg role="img" aria-label="학교 기준 식당 위치 지도"></svg><div class="kmap" id="kmap" hidden></div></div>
-<div class="legend"><span><i style="background:var(--blue)"></i>추천 순위</span><span><i style="background:var(--yel)"></i>조건에 맞음</span><span><i style="background:var(--line)"></i>조건 밖</span><span><i style="background:#8a5a2b"></i>식사 후 갈 수 있는 카페</span><span>원: 도보 약 5·10·15·20분</span></div></div>
+<div class="legend"><span><i style="background:var(--blue)"></i>추천 순위</span><span><i style="background:var(--yel)"></i>조건에 맞음</span><span><i style="background:var(--line)"></i>조건 밖</span><span id="cafeLegend"><i style="background:#8a5a2b"></i>식사 후 갈 수 있는 카페</span><span>원: 도보 약 5·10·15·20분</span></div></div>
 </div></section>
 
 <style>
@@ -149,7 +149,7 @@ select,input[type=number],input[type=time],input[type=month]{min-height:46px;bor
 .near button,.share,.pickcafe{font:inherit;font-size:14px;border:0;background:none;color:var(--blue);cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:600px){.near{grid-column:1/3}}
 </style>
-<section class="band cafes" id="cafeBand"><div class="wrap">
+<section class="band cafes" id="cafeBand" hidden><div class="wrap">
 <h2 id="cafeTitle">식사 후 카페</h2>
 <p class="lead" id="cafeLead"></p>
 <div class="cafegrid" id="cafeList"></div>
@@ -195,9 +195,9 @@ select,input[type=number],input[type=time],input[type=month]{min-height:46px;bor
 
 
 
-<script src="data.js?v=20261214k"></script>
-<script src="score.js?v=20261214k"></script>
-<script src="config.js?v=20261214k"></script>
+<script src="data.js?v=20261214l"></script>
+<script src="score.js?v=20261214l"></script>
+<script src="config.js?v=20261214l"></script>
 <script>
 {
 const D = window.MOHYEON_DATA, S = window.MohyeonScore;
@@ -270,6 +270,7 @@ function setMode(m, reset) {
   // 고른 종류는 모드마다 따로 기억해요 (예전 버전의 'types'는 쓰지 않음)
   const saved = state["types_" + m];
   renderChips(m, Array.isArray(saved) ? saved.filter(t => MODES[m].types.includes(t)) : MODES[m].first);
+  $("cafeLegend").hidden = m !== "bab";
   $("resTitle").textContent = MODES[m].title; $("cafeTitle").textContent = MODES[m].cafeTitle;
   $("budget").placeholder = MODES[m].budget.toLocaleString("ko-KR") + " (기본)";
 }
@@ -293,7 +294,7 @@ function run() {
   state["types_" + o.mode] = o.types;
   try { localStorage.setItem("mohyeon-opt", JSON.stringify({...state, mode: o.mode, ["types_" + o.mode]: o.types, people: o.people, day: o.dayValue, start: o.start, budget: $("budget").value})); } catch (e) {}
   scoredAll = D.restaurants.filter(r => r.map_id && r.food_type !== "cafe").map(r => ({r, s: S.score(r, o, D.weights)}));
-  cafesOpen = cafeCandidates(o); cafeSet = new Set(cafesOpen.map(x => x.r.map_id));
+  cafesOpen = o.mode === "bab" ? cafeCandidates(o) : []; cafeSet = new Set(cafesOpen.map(x => x.r.map_id));
   ranked = scoredAll.filter(x => x.s.eligible && (x.r.walk_min || 99) <= o.walk && !(o.mode === "group" && x.r.capacity.level === "unlikely"))
                     .sort((a, b) => (S.typePriority(b.r, o.types) - S.typePriority(a.r, o.types)) || b.s.score - a.s.score || a.r.walk_min - b.r.walk_min);
   const excluded = scoredAll.length - ranked.length;
@@ -324,6 +325,8 @@ function nearCafes(r, k) {  // 밥약은 분위기 단서가 있는 카페를 5�
   return cafesOpen.map(x => ({...x, w: walkBetween(r, x.r)})).sort((a, b) => (a.w.m - bonus(a)) - (b.w.m - bonus(b))).slice(0, k);
 }
 function renderCafes() {
+  $("cafeBand").hidden = state.mode !== "bab";
+  if (state.mode !== "bab") return;
   const o = opts(), base = (ranked.find(x => x.r.map_id === pickId) || ranked[0] || {}).r;
   if (!cafesOpen.length) { $("cafeLead").textContent = `${endTime(o)}쯤 여는 카페가 없어요.`; $("cafeList").innerHTML = ""; return; }
   let list = cafesOpen.map(x => ({...x, w: base && base.lat ? walkBetween(base, x.r) : null})).filter(x => !x.w || x.w.min <= 15);
@@ -411,7 +414,7 @@ function drawKakao() {
   const top = new Map(ranked.slice(0, 15).map((x, i) => [x.r.map_id, i + 1]));
   const okSet = new Set(ranked.map(x => x.r.map_id));
   for (const r of D.restaurants) {
-    if (!r.lat || !r.map_id || top.has(r.map_id)) continue;
+    if (!r.lat || !r.map_id || top.has(r.map_id) || (r.food_type === "cafe" && state.mode !== "bab")) continue;
     const d = node("", "kdot"); d.style.background = r.food_type === "cafe" ? (cafeSet.has(r.map_id) ? "#8a5a2b" : "#cdb8a3") : okSet.has(r.map_id) ? "#f5b800" : "#b9bcc4"; d.title = r.name;
     add(new K.CustomOverlay({position: new K.LatLng(r.lat, r.lon), content: d, zIndex: okSet.has(r.map_id) ? 2 : 1}));
   }
@@ -459,6 +462,7 @@ function draw() {
     const x = X(p.x), y = Y(p.y);
     if (x < -10 || x > W + 10 || y < -10 || y > H + 10) continue;
     const id = p.r.map_id, n = top.get(id);
+    if (p.r.food_type === "cafe" && state.mode !== "bab") continue;
     if (n) h += `<g class="pin" data-id="${esc(id)}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="${W < 520 ? 9 : 11}" fill="var(--btn)" stroke="var(--bg)" stroke-width="2"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="${W < 520 ? 10 : 12}" font-weight="800" fill="#fff">${n}</text><title>${esc(p.r.name)}</title></g>`;
     else h += `<circle cx="${x}" cy="${y}" r="4.5" fill="${p.r.food_type === "cafe" ? (cafeSet.has(id) ? "#8a5a2b" : "#cdb8a3") : okSet.has(id) ? "var(--yel)" : "var(--line)"}" stroke="var(--bg)"><title>${esc(p.r.name)}</title></circle>`;
   }
