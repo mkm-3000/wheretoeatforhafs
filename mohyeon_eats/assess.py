@@ -332,7 +332,7 @@ def score(rec: dict, people: int, day: str, start: str, duration_min: int | None
         duration_min = config.BAB_DURATION_MIN if mode == "bab" else config.GROUP_DURATION_MIN
     if mode == "bab":
         w = dataclasses.replace(w, capacity=config.BAB_CAPACITY_WEIGHT)
-    budget = budget or config.DEFAULT_BUDGET_PER_PERSON
+    budget = max(budget or config.DEFAULT_BUDGET_PER_PERSON, config.MIN_BUDGET_PER_PERSON)
     reasons, cautions = [], []
 
     st = rec["status"]["code"]

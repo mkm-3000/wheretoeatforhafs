@@ -127,7 +127,7 @@
 
   // opt.mode === "bab"(밥약·동팅): 매장 크기는 거의 보지 않고, 술 손님이 많은 곳은 조금 감점 (config.py 의 BAB_*)
   function score(rec, opt, weights) {
-    var budget = opt.budget || 15000, w = weights;
+    var budget = Math.max(opt.budget || 25000, 20000), w = weights;
     var duration = opt.duration || (opt.mode === "bab" ? 60 : 120);
     if (opt.mode === "bab") { w = Object.assign({}, weights, { capacity: 3 }); }
     var reasons = [], cautions = [], st = rec.status.code;

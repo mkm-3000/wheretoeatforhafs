@@ -44,7 +44,7 @@ button,select,input{font:inherit;font-size:16px;color:var(--ink)}
 @media(max-width:700px){.top{position:static}.top .meta{display:none}.top .sep{display:none}.top .bar{gap:10px}.mode{width:100%}}
 </style>
 <header class="top"><div class="wrap bar">
-<img class="emblem" src="emblem-mosaic.png?v=20261214m" alt="" width="34" height="34">
+<img class="emblem" src="emblem-mosaic.png?v=20261214n" alt="" width="34" height="34">
 <h1>모현 맛집</h1>
 <i class="sep" aria-hidden="true"></i>
 <div class="mode" role="group" aria-label="모임 종류" id="mode">
@@ -99,7 +99,7 @@ select,input[type=number],input[type=time],input[type=month]{min-height:46px;bor
 <label>인원<input type="number" id="people" min="2" max="30" value="6" inputmode="numeric"></label>
 <label class="wide">날짜<select id="day"></select></label>
 <label>시작<input type="time" id="start" value="18:00" step="900"></label>
-<label>1인 예상 지출<input type="number" id="budget" min="3000" step="1000" inputmode="numeric"></label>
+<label>1인 예상 지출<input type="number" id="budget" min="20000" step="1000" inputmode="numeric"></label>
 <fieldset class="types" id="types"><legend id="typesLegend">먼저 볼 종류</legend><div class="chips" id="chips"></div></fieldset>
 <p class="holinote" id="holiNote" hidden></p>
 </form>
@@ -199,9 +199,9 @@ select,input[type=number],input[type=time],input[type=month]{min-height:46px;bor
 
 
 
-<script src="data.js?v=20261214m"></script>
-<script src="score.js?v=20261214m"></script>
-<script src="config.js?v=20261214m"></script>
+<script src="data.js?v=20261214n"></script>
+<script src="score.js?v=20261214n"></script>
+<script src="config.js?v=20261214n"></script>
 <script>
 {
 const D = window.MOHYEON_DATA, S = window.MohyeonScore;
@@ -285,7 +285,7 @@ function opts() {
   const dsel = DAY_OPTS.find(x => x.value === $("day").value) || DAY_OPTS[0];
   return {people: Math.max(2, +$("people").value || 6), day: dsel.day, dayValue: dsel.value, holiday: dsel.holiday, holidayName: dsel.name,
           dayLabel: dsel.holiday ? `${md(dsel.date)}(${dsel.day}) ${dsel.name}` : dsel.school ? `${md(dsel.date)}(${dsel.day}) ${dsel.school}` : `${dsel.day}요일(${md(dsel.date)})`, start: $("start").value || "18:00",
-          duration: MODES[state.mode].dur, budget: +$("budget").value || MODES[state.mode].budget, walk: 30, mode: state.mode,
+          duration: MODES[state.mode].dur, budget: Math.max(+$("budget").value || MODES[state.mode].budget, D.min_budget || 20000), walk: 30, mode: state.mode,
           types: typeBoxes.filter(b => b.checked).map(b => b.value)};
 }
 

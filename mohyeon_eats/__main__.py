@@ -31,7 +31,7 @@ def main(argv=None) -> None:
     rc.add_argument("--day", default="금", help="요일 한 글자 (월~일)")
     rc.add_argument("--time", default="18:00", help="시작 시각 HH:MM")
     rc.add_argument("--hours", type=float, help="마감 여유를 따질 시간 (기본: 회식 2, 밥약 1)")
-    rc.add_argument("--budget", type=int, help="1인 예상 지출액(원). 기본: 회식 15,000원, 밥약 12,000원")
+    rc.add_argument("--budget", type=int, help="1인 예상 지출액(원). 기본: 회식 25,000원, 밥약 20,000원, 최소 20,000원")
     rc.add_argument("--first", default="meat",
                     help="먼저 볼 회식 종류 (쉼표로 여럿: meat=고깃집, chicken=치킨, tteok=떡볶이). 기본 meat")
     rc.add_argument("--no-meat-first", action="store_true", help="종류 구분 없이 점수 순서로만 봅니다")

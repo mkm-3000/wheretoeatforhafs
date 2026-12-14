@@ -6,6 +6,13 @@
 
 from __future__ import annotations
 
+# 회식 1인 비용 어림 (한국소비자원 참가격: 삼겹살 200g 외식 값이 서울 약 2만 1천 원, 식당 1인분은 150~180g이 흔해
+# 여럿이 가면 인원보다 고기를 더 시켜요)
+MEAT_GRAMS_PER_PERSON = 300
+MEAT_EXTRA = 4500      # 공기밥·냉면·된장찌개 + 음료
+SHARE_FACTOR = 1.2     # 고깃집이 아닌 곳: 1인 메뉴에 함께 나눠 먹는 사이드
+OTHER_EXTRA = 2000     # 음료·공기밥
+
 import math
 import re
 import statistics
@@ -116,14 +123,15 @@ def estimate_per_person(category: str, items: list[MenuItem], people: int = 6) -
         per = [p for p in (meat_serving_price(i) for i in items) if p]
         if per:
             base = min(per)
-            return Estimate(_round500(base * 1.3 + 2000), "가장 싼 고기 1인분 × 1.3 + 식사·음료 2천 원으로 계산" + note)
+            return Estimate(_round500(base * MEAT_GRAMS_PER_PERSON / 200 + MEAT_EXTRA),
+                            f"가장 싼 고기 200g 값 × {MEAT_GRAMS_PER_PERSON / 200:g}(1인 약 {MEAT_GRAMS_PER_PERSON}g) + 공기밥·냉면·찌개와 음료 {MEAT_EXTRA:,}원으로 계산" + note)
         return Estimate(None, "고기 1인분 가격을 찾지 못함")
 
     per_person = [i.price / servings(i.name, i.price) for i in items if i.price >= 2000]
     if not per_person:
         return Estimate(None, "1인 비용을 어림할 메뉴가 없음")
-    return Estimate(_round500(statistics.median(per_person) + 1000),
-                    "메뉴를 1인분으로 나눈 가격의 중앙값 + 음료·공기밥 1천 원으로 계산" + note)
+    return Estimate(_round500(statistics.median(per_person) * SHARE_FACTOR + OTHER_EXTRA),
+                    f"메뉴를 1인분으로 나눈 가격의 중앙값 × {SHARE_FACTOR:g}(함께 시키는 사이드) + 음료·공기밥 {OTHER_EXTRA:,}원으로 계산" + note)
 
 
 def price_band(per_person: int | None) -> str:

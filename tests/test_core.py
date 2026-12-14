@@ -41,7 +41,7 @@ class MenuTest(unittest.TestCase):
     def test_meat_uses_cheapest_serving(self):
         items = menu.parse("갈매기살 (200g)=12000;삼겹살 (200g)=9500;벌집껍데기 (200g)=12000")
         est = menu.estimate_per_person("육류,고기", items)
-        self.assertEqual(est.per_person, 14500)  # 9500 × 1.3 + 2000 = 14350 → 500원 단위 올림
+        self.assertEqual(est.per_person, 19000)  # 9500 × 1.5(300g) + 4500 = 18750 → 500원 단위 올림
 
     def test_kg_is_converted_to_200g(self):
         it = menu.MenuItem("돼지한마리수제양념갈비(1kg)", 65000)
@@ -812,3 +812,11 @@ def test_update_school_days_keeps_old_file_on_error(tmp_path, monkeypatch):
     def boom(*a, **k):
         raise OSError("down")
     assert refresh.update_school_days(get=boom) == -1
+
+
+def test_budget_never_below_minimum():
+    from mohyeon_eats import assess, config
+    r = _rec(category="육류,고기", menu="삼겹살 (200g)=12000")
+    low = assess.score(r, 6, "금", "18:00", budget=10000)
+    floor = assess.score(r, 6, "금", "18:00", budget=config.MIN_BUDGET_PER_PERSON)
+    assert low["score"] == floor["score"]

@@ -206,6 +206,7 @@ def page_payload(records: list[dict], report: dict | None = None) -> dict:
         "school": {"name": config.SCHOOL_NAME, "lat": config.SCHOOL_LAT, "lon": config.SCHOOL_LON},
         "default_budget": config.DEFAULT_BUDGET_PER_PERSON,
         "bab_budget": config.BAB_BUDGET_PER_PERSON,
+        "min_budget": config.MIN_BUDGET_PER_PERSON,
         "weights": config.Weights().__dict__,
         "food_types": config.FOOD_TYPES,
         "holidays": holidays_mod.load(),
